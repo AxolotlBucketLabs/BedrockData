@@ -7,3 +7,6 @@
 *.sum text eol=lf
 *.yml text eol=lf
 *.yaml text eol=lf
+
+# Preserve exact BDS module bytes because the vanilla exports store their checksums.
+data/versions/**/docs/vanilladata_modules/*.json -text -eol whitespace=cr-at-eol
