@@ -1,6 +1,6 @@
 # BedrockData
 
-[![Collect Bedrock data](https://github.com/AxolotlBucketLabs/BedrockData/actions/workflows/update.yml/badge.svg)](https://github.com/AxolotlBucketLabs/BedrockData/actions/workflows/update.yml)
+[![Collect Bedrock data](https://github.com/AxolotlBucketLabs/BedrockData/actions/workflows/update.yml/badge.svg)](https://github.com/AxolotlBucketLabs/BedrockData/actions/workflows/update.yml) [![Discord](https://img.shields.io/discord/1568295845374206052?label=Discord&logo=discord&logoColor=white&color=5865F2)](https://discord.gg/Pk4FrNvHnM)
 
 BedrockData collects versioned data from Minecraft Bedrock Dedicated Server for server implementations and tools such as Customies. Each snapshot keeps its source version, download checksum, and raw BDS documentation so consumers can trace where a value came from.
 
