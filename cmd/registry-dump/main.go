@@ -65,6 +65,8 @@ type exportMetadata struct {
 	EntityIdentifierCount int    `json:"EntityIdentifierCount"`
 }
 
+const microsoftRefreshTokenEnvironmentVariable = "BEDROCKDATA_MICROSOFT_REFRESH_TOKEN"
+
 func main() {
 	log.SetFlags(0)
 
@@ -72,6 +74,8 @@ func main() {
 	transport := flag.String("transport", "nethernet", "Connection transport: nethernet or raknet")
 	output := flag.String("out", "Code", "Output directory")
 	useAuth := flag.Bool("auth", false, "Use a saved Microsoft login or start device-code sign-in")
+	refreshTokenOnly := flag.Bool("refresh-token-only", false, "Refresh the Microsoft login from BEDROCKDATA_MICROSOFT_REFRESH_TOKEN without connecting to a server")
+	refreshTokenOutput := flag.String("refresh-token-out", "", "Write an updated Microsoft refresh token to this file for secret rotation")
 	timeout := flag.Duration("timeout", 10*time.Minute, "Maximum time allowed for authentication, login, and spawn")
 	flag.Usage = func() {
 		fmt.Fprintf(flag.CommandLine.Output(), "Export Bedrock item, entity, and custom block registries from a server using Gophertunnel %s.\n\n", gophertunnelVersion())
@@ -92,6 +96,24 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), *timeout)
 	defer cancel()
+	if *refreshTokenOnly {
+		refreshToken := strings.TrimSpace(os.Getenv(microsoftRefreshTokenEnvironmentVariable))
+		if refreshToken == "" {
+			fatalf("%s is required for Microsoft token refresh", microsoftRefreshTokenEnvironmentVariable)
+		}
+		if *refreshTokenOutput == "" {
+			fatalf("-refresh-token-out is required for Microsoft token refresh")
+		}
+		refreshedToken, err := refreshMicrosoftToken(refreshToken)
+		if err != nil {
+			fatalf("could not refresh Microsoft login: %v", err)
+		}
+		if err := writeRefreshToken(*refreshTokenOutput, refreshedToken.RefreshToken); err != nil {
+			fatalf("could not save updated Microsoft login: %v", err)
+		}
+		log.Print("Microsoft login was refreshed.")
+		return
+	}
 	pingCtx, cancelPing := context.WithTimeout(ctx, 5*time.Second)
 	serverPong, err := pingServer(pingCtx, *transport, *address)
 	cancelPing()
@@ -112,31 +134,54 @@ func main() {
 	}
 	dialer := minecraft.Dialer{}
 	if *useAuth {
-		liveToken, err := loadTokenCache()
-		if err != nil {
-			log.Print("Saved Microsoft login could not be loaded. A new device sign-in is required.")
-			liveToken = nil
-		}
-		if liveToken != nil {
-			refreshedToken, err := auth.RefreshTokenSourceWriter(liveToken, io.Discard).Token()
+		if refreshToken := strings.TrimSpace(os.Getenv(microsoftRefreshTokenEnvironmentVariable)); refreshToken != "" {
+			if *refreshTokenOutput == "" {
+				fatalf("-refresh-token-out is required when %s is set", microsoftRefreshTokenEnvironmentVariable)
+			}
+			liveToken, err := refreshMicrosoftToken(refreshToken)
 			if err != nil {
-				log.Print("Saved Microsoft login could not be refreshed. A new device sign-in is required.")
+				fatalf("could not refresh Microsoft login: %v", err)
+			}
+			if err := writeRefreshToken(*refreshTokenOutput, liveToken.RefreshToken); err != nil {
+				fatalf("could not save updated Microsoft login: %v", err)
+			}
+			log.Print("Using the configured Microsoft refresh token.")
+			dialer.TokenSource = &persistentTokenSource{
+				source: auth.RefreshTokenSourceWriter(liveToken, io.Discard),
+				persist: func(token *oauth2.Token) error {
+					return writeRefreshToken(*refreshTokenOutput, token.RefreshToken)
+				},
+			}
+		} else {
+			liveToken, err := loadTokenCache()
+			if err != nil {
+				log.Print("Saved Microsoft login could not be loaded. A new device sign-in is required.")
 				liveToken = nil
-			} else {
-				liveToken = refreshedToken
-				log.Print("Using the saved Microsoft login.")
+			}
+			if liveToken != nil {
+				refreshedToken, err := auth.RefreshTokenSourceWriter(liveToken, io.Discard).Token()
+				if err != nil {
+					log.Print("Saved Microsoft login could not be refreshed. A new device sign-in is required.")
+					liveToken = nil
+				} else {
+					liveToken = refreshedToken
+					log.Print("Using the saved Microsoft login.")
+				}
+			}
+			if liveToken == nil {
+				liveToken, err = auth.RequestLiveTokenContext(ctx, os.Stdout)
+				if err != nil {
+					fatalf("Microsoft device-code login failed: %v", err)
+				}
+			}
+			if err := saveTokenCache(liveToken); err != nil {
+				log.Printf("Could not save the encrypted Microsoft login cache: %v", err)
+			}
+			dialer.TokenSource = &persistentTokenSource{
+				source:  auth.RefreshTokenSourceWriter(liveToken, io.Discard),
+				persist: saveTokenCache,
 			}
 		}
-		if liveToken == nil {
-			liveToken, err = auth.RequestLiveTokenContext(ctx, os.Stdout)
-			if err != nil {
-				fatalf("Microsoft device-code login failed: %v", err)
-			}
-		}
-		if err := saveTokenCache(liveToken); err != nil {
-			log.Printf("Could not save the encrypted Microsoft login cache: %v", err)
-		}
-		dialer.TokenSource = &persistentTokenSource{source: auth.RefreshTokenSourceWriter(liveToken, os.Stdout)}
 	}
 	conn, err := dialer.DialContext(ctx, *transport, *address)
 	if err != nil {
@@ -171,8 +216,9 @@ func main() {
 }
 
 type persistentTokenSource struct {
-	mu     sync.Mutex
-	source oauth2.TokenSource
+	mu      sync.Mutex
+	source  oauth2.TokenSource
+	persist func(*oauth2.Token) error
 }
 
 func (source *persistentTokenSource) Token() (*oauth2.Token, error) {
@@ -182,10 +228,70 @@ func (source *persistentTokenSource) Token() (*oauth2.Token, error) {
 	if err != nil {
 		return nil, err
 	}
-	if err := saveTokenCache(token); err != nil {
-		log.Printf("Could not update the encrypted Microsoft login cache: %v", err)
+	if source.persist != nil {
+		if err := source.persist(token); err != nil {
+			log.Printf("Could not persist the refreshed Microsoft login: %v", err)
+		}
 	}
 	return token, nil
+}
+
+func refreshMicrosoftToken(refreshToken string) (*oauth2.Token, error) {
+	token, err := auth.RefreshTokenSourceWriter(&oauth2.Token{RefreshToken: refreshToken}, io.Discard).Token()
+	if err != nil {
+		return nil, err
+	}
+	if token.RefreshToken == "" {
+		token.RefreshToken = refreshToken
+	}
+	return token, nil
+}
+
+func writeRefreshToken(path string, refreshToken string) error {
+	if strings.TrimSpace(path) == "" {
+		return fmt.Errorf("refresh-token output path is empty")
+	}
+	if refreshToken == "" {
+		return fmt.Errorf("Microsoft login did not contain a refresh token")
+	}
+	absolutePath, err := filepath.Abs(path)
+	if err != nil {
+		return fmt.Errorf("resolve refresh-token output path: %w", err)
+	}
+	directory := filepath.Dir(absolutePath)
+	if err := os.MkdirAll(directory, 0o700); err != nil {
+		return fmt.Errorf("create refresh-token output directory: %w", err)
+	}
+	temporaryFile, err := os.CreateTemp(directory, "bedrockdata-refresh-token-*.tmp")
+	if err != nil {
+		return fmt.Errorf("create temporary refresh-token file: %w", err)
+	}
+	temporaryPath := temporaryFile.Name()
+	defer os.Remove(temporaryPath)
+	if err := temporaryFile.Chmod(0o600); err != nil {
+		_ = temporaryFile.Close()
+		return fmt.Errorf("restrict temporary refresh-token file permissions: %w", err)
+	}
+	secret := []byte(refreshToken)
+	defer clear(secret)
+	if _, err := temporaryFile.Write(secret); err != nil {
+		_ = temporaryFile.Close()
+		return fmt.Errorf("write temporary refresh-token file: %w", err)
+	}
+	if err := temporaryFile.Sync(); err != nil {
+		_ = temporaryFile.Close()
+		return fmt.Errorf("flush temporary refresh-token file: %w", err)
+	}
+	if err := temporaryFile.Close(); err != nil {
+		return fmt.Errorf("close temporary refresh-token file: %w", err)
+	}
+	if err := os.Remove(absolutePath); err != nil && !os.IsNotExist(err) {
+		return fmt.Errorf("replace previous refresh-token file: %w", err)
+	}
+	if err := os.Rename(temporaryPath, absolutePath); err != nil {
+		return fmt.Errorf("install updated refresh-token file: %w", err)
+	}
+	return nil
 }
 
 func readEntityIdentifiers(ctx context.Context, conn *minecraft.Conn) (map[string]any, []byte, error) {

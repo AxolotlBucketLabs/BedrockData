@@ -96,7 +96,7 @@ try {
     }
     $propertiesPath = Join-Path $bdsRoot 'server.properties'
     Set-ServerProperty $propertiesPath 'server-name' 'BedrockData collector'
-    Set-ServerProperty $propertiesPath 'online-mode' 'false'
+    Set-ServerProperty $propertiesPath 'online-mode' 'true'
     Set-ServerProperty $propertiesPath 'allow-list' 'false'
     Set-ServerProperty $propertiesPath 'server-port' '19132'
     Set-ServerProperty $propertiesPath 'server-portv6' '19133'
@@ -248,6 +248,10 @@ try {
     $registryStatus = 'unavailable'
     $registryFailure = ''
     $exportMetadata = $null
+    $refreshTokenFile = $env:BEDROCKDATA_MICROSOFT_REFRESH_TOKEN_FILE
+    if ([string]::IsNullOrWhiteSpace($refreshTokenFile) -or -not (Test-Path -LiteralPath $refreshTokenFile -PathType Leaf)) {
+        throw 'The Microsoft refresh-token file is missing. The authenticated registry collector cannot run.'
+    }
     try {
         $serverProcess = Start-Process -FilePath $serverExe -WorkingDirectory $bdsRoot -PassThru -WindowStyle Hidden `
             -RedirectStandardOutput $registryLog -RedirectStandardError $registryError
@@ -266,7 +270,17 @@ try {
             throw 'BDS did not report that the registry server started within two minutes.'
         }
 
-        $registryOutput = @(& $registryDumper --address 'http://127.0.0.1:19132' --transport nethernet --timeout 4m --out $registryRoot 2>&1)
+        $refreshToken = [IO.File]::ReadAllText($refreshTokenFile).Trim()
+        if ([string]::IsNullOrWhiteSpace($refreshToken)) {
+            throw 'The Microsoft refresh-token file is empty.'
+        }
+        $env:BEDROCKDATA_MICROSOFT_REFRESH_TOKEN = $refreshToken
+        try {
+            $registryOutput = @(& $registryDumper --auth --refresh-token-out $refreshTokenFile --address 'http://127.0.0.1:19132' --transport nethernet --timeout 4m --out $registryRoot 2>&1)
+        } finally {
+            Remove-Item Env:BEDROCKDATA_MICROSOFT_REFRESH_TOKEN -ErrorAction SilentlyContinue
+            $refreshToken = $null
+        }
         $registryExitCode = $LASTEXITCODE
         if ($registryExitCode -ne 0) {
             $registryDetails = ($registryOutput | ForEach-Object { $_.ToString() }) -join ' '
@@ -276,7 +290,7 @@ try {
         $registryStatus = 'complete'
     } catch {
         $registryFailure = $_.Exception.Message
-        Write-Warning "Network registry capture is unavailable for $Channel/$Version. The BDS documentation will still be kept. $registryFailure"
+        throw "Authenticated network registry capture failed for $Channel/$Version. $registryFailure"
     } finally {
         Stop-Server $serverProcess
     }

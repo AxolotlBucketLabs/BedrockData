@@ -24,6 +24,7 @@ jobs:
   collect:
     runs-on: windows-latest
     timeout-minutes: 45
+    if: github.repository == 'AxolotlBucketLabs/BedrockData' && github.ref == 'refs/heads/main'
     permissions:
       contents: read
     outputs:
@@ -40,6 +41,30 @@ jobs:
           ref: latest
           path: latest-data
           persist-credentials: false
+
+      - name: Check Microsoft login configuration
+        shell: pwsh
+        env:
+          BEDROCKDATA_MICROSOFT_REFRESH_TOKEN: ${{ secrets.BEDROCKDATA_MICROSOFT_REFRESH_TOKEN }}
+          BEDROCKDATA_APP_PRIVATE_KEY: ${{ secrets.BEDROCKDATA_APP_PRIVATE_KEY }}
+          BEDROCKDATA_APP_CLIENT_ID: ${{ vars.BEDROCKDATA_APP_CLIENT_ID }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:BEDROCKDATA_MICROSOFT_REFRESH_TOKEN)) {
+            throw 'Set the BEDROCKDATA_MICROSOFT_REFRESH_TOKEN Actions secret.'
+          }
+          if ([string]::IsNullOrWhiteSpace($env:BEDROCKDATA_APP_PRIVATE_KEY) -or [string]::IsNullOrWhiteSpace($env:BEDROCKDATA_APP_CLIENT_ID)) {
+            throw 'Set the BedrockData secret-writer GitHub App private key and client ID.'
+          }
+
+      - name: Create repository-scoped token for secret rotation
+        id: secret-writer
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          client-id: ${{ vars.BEDROCKDATA_APP_CLIENT_ID }}
+          private-key: ${{ secrets.BEDROCKDATA_APP_PRIVATE_KEY }}
+          owner: AxolotlBucketLabs
+          repositories: BedrockData
+          permission-secrets: write
 
       - name: Restore latest snapshot cache
         shell: pwsh
@@ -58,6 +83,34 @@ jobs:
           go-version: stable
           cache-dependency-path: cmd/registry-dump/go.sum
 
+      - name: Update Gophertunnel and build the registry collector
+        working-directory: cmd/registry-dump
+        shell: pwsh
+        run: |
+          go get github.com/sandertv/gophertunnel@latest
+          if ($LASTEXITCODE -ne 0) { throw 'Could not update Gophertunnel.' }
+          go mod tidy
+          if ($LASTEXITCODE -ne 0) { throw 'Could not tidy the Go module.' }
+          go build -trimpath -o registry-dump.exe .
+          if ($LASTEXITCODE -ne 0) { throw 'Could not build the registry collector.' }
+
+      - name: Refresh Microsoft login
+        id: refresh-token
+        shell: pwsh
+        env:
+          BEDROCKDATA_MICROSOFT_REFRESH_TOKEN: ${{ secrets.BEDROCKDATA_MICROSOFT_REFRESH_TOKEN }}
+        run: |
+          $tokenFile = Join-Path $env:RUNNER_TEMP 'bedrockdata-microsoft-refresh-token'
+          & ./cmd/registry-dump/registry-dump.exe --refresh-token-only --refresh-token-out $tokenFile
+          if ($LASTEXITCODE -ne 0) { throw 'Could not refresh the Microsoft login. A new device sign-in may be required.' }
+
+      - name: Store refreshed Microsoft login
+        if: steps.refresh-token.outcome == 'success'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ steps.secret-writer.outputs.token }}
+        run: ./scripts/update_microsoft_refresh_secret.ps1
+
       - name: Find new stable and preview builds
         id: versions
         shell: pwsh
@@ -69,28 +122,24 @@ jobs:
           python scripts/refresh_versions.py @arguments
           if ($LASTEXITCODE -ne 0) { throw 'Could not refresh the BDS version index.' }
 
-      - name: Update Gophertunnel and build the registry collector
-        if: steps.versions.outputs.has_pending == 'true'
-        working-directory: cmd/registry-dump
-        shell: pwsh
-        run: |
-          go get github.com/sandertv/gophertunnel@latest
-          if ($LASTEXITCODE -ne 0) { throw 'Could not update Gophertunnel.' }
-          go mod tidy
-          if ($LASTEXITCODE -ne 0) { throw 'Could not tidy the Go module.' }
-          go build -trimpath -o registry-dump.exe .
-          if ($LASTEXITCODE -ne 0) { throw 'Could not build the registry collector.' }
-
       - name: Collect pending snapshots
         if: steps.versions.outputs.has_pending == 'true'
         shell: pwsh
         env:
           BEDROCK_MATRIX: ${{ steps.versions.outputs.matrix }}
           FORCE_COLLECTION: ${{ inputs.force }}
+          BEDROCKDATA_MICROSOFT_REFRESH_TOKEN_FILE: ${{ runner.temp }}\bedrockdata-microsoft-refresh-token
         run: |
           $arguments = @{ Matrix = $env:BEDROCK_MATRIX }
           if ($env:FORCE_COLLECTION -eq 'true') { $arguments.Force = $true }
           ./scripts/collect_pending.ps1 @arguments
+
+      - name: Store any token refreshed during collection
+        if: always() && steps.refresh-token.outcome == 'success' && steps.secret-writer.outcome == 'success'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ steps.secret-writer.outputs.token }}
+        run: ./scripts/update_microsoft_refresh_secret.ps1
 
       - name: Validate current stable and preview snapshots
         shell: pwsh
