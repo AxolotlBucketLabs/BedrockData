@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "channel": "preview",
+  "version": "1.27.0.20",
+  "platform": "windows",
+  "collectedAt": "2026-12-03T14:28:12Z",
+  "source": {
+    "name": "Minecraft Bedrock Dedicated Server",
+    "versionIndex": "https://raw.githubusercontent.com/Bedrock-OSS/BDS-Versions/main/versions.json",
+    "metadataUrl": "https://raw.githubusercontent.com/Bedrock-OSS/BDS-Versions/main/windows_preview/1.27.0.20.json",
+    "downloadUrl": "https://www.minecraft.net/bedrockdedicatedserver/bin-win-preview/bedrock-server-1.27.0.20.zip",
+    "sha1": "309accf2834ba8ec20ad127a42e36b9316072985",
+    "sizeInBytes": 105341625
+  },
+  "registry": {
+    "status": "unavailable",
+    "attemptedAt": "2026-12-03T14:28:12Z",
+    "reason": "Gophertunnel registry collection failed with exit code 1. Error: server reports Bedrock 1.27.0 protocol 2269, but Gophertunnel v1.63.0 supports Bedrock 1.26.60 protocol 2225"
+  },
+  "addon": {
+    "status": "complete",
+    "attemptedAt": "2026-12-03T14:28:01Z",
+    "blockStateCount": 173,
+    "blockTypeCount": 1507,
+    "itemTypeCount": 1651,
+    "entityTypeCount": 131
+  },
+  "vanillaDataTypeCount": 12,
+  "vanillaRecordCount": 3539,
+  "documentationFileCount": 2515,
+  "schemaFileCount": 2426
+}

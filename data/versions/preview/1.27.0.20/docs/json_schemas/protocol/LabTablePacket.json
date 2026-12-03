@@ -1,0 +1,13 @@
+{
+    "title": "LabTablePacket",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/LabTablePacket.json",
+    "x-format-version": "MISSING VERSION",
+    "x-minecraft-version": "1.27.0-beta.20",
+    "x-protocol-version": 2269,
+    "$ref": "./LabTablePacketPayload.json",
+    "$metaProperties": {
+        "[cereal:packet]": 109,
+        "[cereal:packet_details]": "The packet can be fired from the client through the UI or from the server during updates."
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "title": "UpdatePlayerGameTypePacket",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/UpdatePlayerGameTypePacket.json",
+    "x-format-version": "MISSING VERSION",
+    "x-minecraft-version": "1.27.0-beta.20",
+    "x-protocol-version": 2269,
+    "$ref": "./UpdatePlayerGameTypePacketPayload.json",
+    "$metaProperties": {
+        "[cereal:packet]": 151,
+        "[cereal:packet_details]": ""
+    }
+}

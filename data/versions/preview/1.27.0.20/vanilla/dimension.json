@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "vanillaDataType": "dimension",
+  "sourceVersion": "1.27.0-beta.20",
+  "source": {
+    "file": "docs/vanilladata_modules/mojang-dimensions.json",
+    "sha256": "c3cd3ee7b009900146b8e7454efb6b98449205ddb4686cd884798d680a98a40a"
+  },
+  "metadata": {
+    "minecraft_version": "1.27.0-beta.20",
+    "module_type": "vanilla_data",
+    "name": "mojang-dimension"
+  },
+  "records": [
+    {
+      "name": "minecraft:nether"
+    },
+    {
+      "name": "minecraft:overworld"
+    },
+    {
+      "name": "minecraft:the_end"
+    }
+  ]
+}

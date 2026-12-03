@@ -1,0 +1,19 @@
+{
+    "title": "restriction_type",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/server/entity/1.26.50/restriction_type.json",
+    "x-format-version": "1.26.50",
+    "x-minecraft-version": "1.27.0-beta.20",
+    "type": "string",
+    "enum": [
+        "none",
+        "all_movement",
+        "random_movement"
+    ],
+    "x-underlying-type": "uint32",
+    "x-enum-binary-value": [
+        0,
+        2,
+        1
+    ]
+}

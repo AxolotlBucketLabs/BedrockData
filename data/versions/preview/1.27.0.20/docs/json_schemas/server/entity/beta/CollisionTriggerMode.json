@@ -1,0 +1,17 @@
+{
+    "title": "CollisionTriggerMode",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/server/entity/beta/CollisionTriggerMode.json",
+    "x-format-version": "beta",
+    "x-minecraft-version": "1.27.0-beta.20",
+    "type": "string",
+    "enum": [
+        "once_per_contact",
+        "continuous"
+    ],
+    "x-underlying-type": "uint8",
+    "x-enum-binary-value": [
+        0,
+        1
+    ]
+}

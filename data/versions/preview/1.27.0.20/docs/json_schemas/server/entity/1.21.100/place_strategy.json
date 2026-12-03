@@ -1,0 +1,19 @@
+{
+    "title": "place_strategy",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/server/entity/1.21.100/place_strategy.json",
+    "x-format-version": "1.21.100",
+    "x-minecraft-version": "1.27.0-beta.20",
+    "type": "string",
+    "enum": [
+        "any",
+        "with_matching",
+        "with_matching_or_empty"
+    ],
+    "x-underlying-type": "int32",
+    "x-enum-binary-value": [
+        0,
+        1,
+        2
+    ]
+}

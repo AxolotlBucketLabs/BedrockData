@@ -1,0 +1,8 @@
+{
+    "title": "Cereal Component Storage",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/client_server/common/1.21.10/Cereal%20Component%20Storage.json",
+    "x-format-version": "1.21.10",
+    "x-minecraft-version": "1.27.0-beta.20",
+    "type": "object"
+}

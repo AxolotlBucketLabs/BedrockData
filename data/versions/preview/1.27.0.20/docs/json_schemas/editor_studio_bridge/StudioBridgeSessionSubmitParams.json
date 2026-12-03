@@ -1,0 +1,31 @@
+{
+    "title": "StudioBridgeSessionSubmitParams",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/StudioBridgeSessionSubmitParams.json",
+    "x-format-version": "MISSING VERSION",
+    "x-minecraft-version": "1.27.0-beta.20",
+    "type": "object",
+    "properties": {
+        "contentType": {
+            "$ref": "./StudioBridgeContentTypes.json"
+        },
+        "contentVersion": {
+            "$ref": "./SemVersion.json"
+        },
+        "editSessionId": {
+            "type": "string",
+            "default": ""
+        },
+        "snapshot": {
+            "$ref": "./StudioBridgeSnapshot.json"
+        }
+    },
+    "required": [
+        "contentType",
+        "contentVersion",
+        "snapshot"
+    ],
+    "$metaProperties": {
+        "[studio_bridge:request_params]": "editor-bridge.session.submit"
+    }
+}

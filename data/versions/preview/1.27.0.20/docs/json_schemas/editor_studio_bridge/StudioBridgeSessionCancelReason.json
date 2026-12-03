@@ -1,0 +1,16 @@
+{
+    "title": "StudioBridgeSessionCancelReason",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/StudioBridgeSessionCancelReason.json",
+    "x-format-version": "MISSING VERSION",
+    "x-minecraft-version": "1.27.0-beta.20",
+    "type": "string",
+    "enum": [
+        "user_initiated",
+        "test"
+    ],
+    "x-enum-binary-value": [
+        0,
+        1
+    ]
+}

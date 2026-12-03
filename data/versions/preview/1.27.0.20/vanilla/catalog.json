@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "sourceDirectory": "docs/vanilladata_modules",
+  "datasetCount": 12,
+  "recordCount": 3539,
+  "datasets": [
+    {
+      "vanillaDataType": "biome",
+      "file": "biome.json",
+      "sourceFile": "docs/vanilladata_modules/mojang-biomes.json",
+      "sha256": "5334ce3bcf59085a45a8aae47c62ff790c8b0ddd6438425ad3c6fd6538d028cf",
+      "recordCount": 90
+    },
+    {
+      "vanillaDataType": "block",
+      "file": "block.json",
+      "sourceFile": "docs/vanilladata_modules/mojang-blocks.json",
+      "sha256": "187defb3b1e7da5871dfde45734e801583c92b7e18eee068431e527ba2168239",
+      "recordCount": 1493
+    },
+    {
+      "vanillaDataType": "cameraPresets",
+      "file": "cameraPresets.json",
+      "sourceFile": "docs/vanilladata_modules/mojang-camera-presets.json",
+      "sha256": "5d0db09cfb4337c0457d8d144c7f2111ff21fdcaa9ca444877cff903f2db4429",
+      "recordCount": 7
+    },
+    {
+      "vanillaDataType": "cooldownCategory",
+      "file": "cooldownCategory.json",
+      "sourceFile": "docs/vanilladata_modules/mojang-cooldown-category.json",
+      "sha256": "4238236ba8c0bb6b2bcbefd101196870d4a50350f502d87ea6ca17a9a3e221e5",
+      "recordCount": 7
+    },
+    {
+      "vanillaDataType": "dimension",
+      "file": "dimension.json",
+      "sourceFile": "docs/vanilladata_modules/mojang-dimensions.json",
+      "sha256": "c3cd3ee7b009900146b8e7454efb6b98449205ddb4686cd884798d680a98a40a",
+      "recordCount": 3
+    },
+    {
+      "vanillaDataType": "effect",
+      "file": "effect.json",
+      "sourceFile": "docs/vanilladata_modules/mojang-effects.json",
+      "sha256": "c8f9c162bc8ffff4ea6a00916a1641ded2df866088a6afd4d08662db070342e3",
+      "recordCount": 38
+    },
+    {
+      "vanillaDataType": "enchantment",
+      "file": "enchantment.json",
+      "sourceFile": "docs/vanilladata_modules/mojang-enchantments.json",
+      "sha256": "a5e99000795393b6d61af3a0f1751447fb94ac891ae8ae707cfa15e7c115ddaf",
+      "recordCount": 42
+    },
+    {
+      "vanillaDataType": "entity",
+      "file": "entity.json",
+      "sourceFile": "docs/vanilladata_modules/mojang-entities.json",
+      "sha256": "87d94542eed388ad094746bc3f77bd33dff696dea0965abef1e57f61eaa914c8",
+      "recordCount": 131
+    },
+    {
+      "vanillaDataType": "feature",
+      "file": "feature.json",
+      "sourceFile": "docs/vanilladata_modules/mojang-features.json",
+      "sha256": "bf73309ab06119ba4d50bc0f932f1d1ac546c07267399a74e9766907461ac3ae",
+      "recordCount": 25
+    },
+    {
+      "vanillaDataType": "item",
+      "file": "item.json",
+      "sourceFile": "docs/vanilladata_modules/mojang-items.json",
+      "sha256": "5a9346c55742dd25d9a0f60f19f64933b487a560b881fb42820bb84db7cadd6c",
+      "recordCount": 1651
+    },
+    {
+      "vanillaDataType": "potionEffect",
+      "file": "potionEffect.json",
+      "sourceFile": "docs/vanilladata_modules/mojang-potion-effects.json",
+      "sha256": "40e6c161a5c1a2abf6062d991778e5b63a60d71d4a609daf2bdb13755521cde1",
+      "recordCount": 49
+    },
+    {
+      "vanillaDataType": "potionDelivery",
+      "file": "potionDelivery.json",
+      "sourceFile": "docs/vanilladata_modules/mojang-potion-types.json",
+      "sha256": "21e7c1df58c6da220fe7c19d2e1e23c8860d93acc543237d3e5c7ef3dda0bbac",
+      "recordCount": 3
+    }
+  ]
+}
