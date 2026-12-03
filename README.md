@@ -1,5 +1,7 @@
 # BedrockData
 
+[![Collect Bedrock data](https://github.com/AxolotlBucketLabs/BedrockData/actions/workflows/update.yml/badge.svg)](https://github.com/AxolotlBucketLabs/BedrockData/actions/workflows/update.yml)
+
 BedrockData collects versioned data from Minecraft Bedrock Dedicated Server for server implementations and tools such as Customies. Each snapshot keeps its source version, download checksum, and raw BDS documentation so consumers can trace where a value came from.
 
 The collector targets the latest Windows stable and preview builds. It saves BDS generated documentation, API metadata, and vanilla data modules. A BDS Script API add-on exports block state definitions, block and item types, item tags and component type identifiers, and entity types. Gophertunnel can collect the network registry when BDS accepts the client identity.
