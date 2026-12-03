@@ -1,9 +1,0 @@
-{
-    "title": "TextureFile FileReference",
-    "$schema": "http://json-schema.org/draft-07/schema#",
-    "$id": "/client_server/common/legacy/FileReference%2021.json",
-    "x-format-version": "legacy",
-    "x-minecraft-version": "1.26.70-beta.26",
-    "type": "string",
-    "maxLength": 256
-}

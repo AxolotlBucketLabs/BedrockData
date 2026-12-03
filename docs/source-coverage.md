@@ -1,6 +1,6 @@
 # Source coverage
 
-This table tracks data observed in local snapshots. A project being listed does not mean its full data set has been reproduced.
+This table tracks data observed in the current snapshots published on the `latest` branch. A project being listed does not mean its full data set has been reproduced.
 
 | Dataset or project | Current evidence | Remaining work |
 | --- | --- | --- |

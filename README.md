@@ -8,13 +8,15 @@ The collector targets the latest Windows stable and preview builds. It saves BDS
 
 ## Automatic updates
 
-GitHub Actions checks the Bedrock-OSS BDS version index daily. When a stable or preview build changes, it downloads the official server archive, checks its SHA-1 against the version index, collects the data, validates the snapshot, and commits the result. The workflow can also be started manually to rebuild the latest versions. If the network registry is unavailable, other collected data is retained and the registry is retried after seven days.
+GitHub Actions checks the Bedrock-OSS BDS version index daily. When a stable or preview build changes, it downloads the official server archive, checks its SHA-1 against the version index, collects and validates the data, and publishes it to the `latest` branch. That branch keeps one current stable snapshot and one current preview snapshot. A new channel version also gets its own GitHub Release. Stable versions are regular releases, and preview versions are prereleases. Rebuilding the same version refreshes the branch without creating a duplicate release. If the network registry is unavailable, other collected data is retained and the registry is retried after seven days.
 
 The workflow does not store Microsoft account credentials or require repository secrets. Current BDS builds may require an authenticated identity for NetherNet registry connections. In that case the manifest records the registry as unavailable. The registry dumper has an optional `--auth` mode for a local interactive collection, but scheduled Actions do not use it.
 
 ## Data layout
 
-Each captured build is stored in `data/versions/<channel>/<version>/`. The directory contains the raw BDS documentation, normalized vanilla modules, Script API data when available, and a manifest with source and collection metadata. A successful network capture also contains registry output and the Customies item data export.
+The `latest` branch contains `catalog/versions.json` and the current snapshots at `data/versions/stable/<version>/` and `data/versions/preview/<version>/`. Each snapshot contains raw BDS documentation, normalized vanilla modules, Script API data when available, and a manifest with source and collection metadata. A successful network capture also contains registry output and the Customies item data export.
+
+Each versioned release includes a ZIP archive of that snapshot and a SHA-256 checksum file. Release tags use `stable-<version>` and `preview-<version>`. The `main` branch contains the collector, schemas, and workflow source.
 
 The version index and snapshot manifest describe their formats in `schemas/`. The `docs/source-coverage.md` file records which parts of the referenced data projects are covered and which still need adapters.
 

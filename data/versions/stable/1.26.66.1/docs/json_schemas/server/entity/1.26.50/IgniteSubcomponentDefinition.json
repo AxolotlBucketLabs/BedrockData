@@ -1,8 +1,0 @@
-{
-    "title": "IgniteSubcomponentDefinition",
-    "$schema": "http://json-schema.org/draft-07/schema#",
-    "$id": "/server/entity/1.26.50/IgniteSubcomponentDefinition.json",
-    "x-format-version": "1.26.50",
-    "x-minecraft-version": "1.26.66",
-    "type": "object"
-}

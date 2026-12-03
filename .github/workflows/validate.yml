@@ -6,18 +6,26 @@ on:
       - main
   pull_request:
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   validate:
-    name: Validate BedrockData
+    name: Validate latest Bedrock data
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
+
+      - name: Check out latest snapshots
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: latest
+          path: latest-data
           persist-credentials: false
 
       - name: Set up Python
@@ -25,25 +33,5 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Validate current snapshots
-        run: |
-          python - <<'PY'
-          import json
-          import subprocess
-
-          with open("catalog/versions.json", encoding="utf-8") as source:
-              index = json.load(source)
-
-          for channel, build in index["channels"].items():
-              version = build["version"]
-              subprocess.run(
-                  [
-                      "python",
-                      "scripts/validate_snapshot.py",
-                      f"data/versions/{channel}/{version}",
-                      channel,
-                      version,
-                  ],
-                  check=True,
-              )
-          PY
+      - name: Validate latest stable and preview snapshots
+        run: python scripts/validate_publication.py latest-data

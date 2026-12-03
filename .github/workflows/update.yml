@@ -14,8 +14,7 @@ on:
   schedule:
     - cron: '15 17 * * *'
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: bedrock-data-collection-${{ github.ref }}
@@ -29,12 +28,24 @@ jobs:
       contents: read
     outputs:
       has_data: ${{ steps.versions.outputs.has_data }}
-      has_pending: ${{ steps.versions.outputs.has_pending }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Check out latest snapshots
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: latest
+          path: latest-data
+          persist-credentials: false
+
+      - name: Restore latest snapshot cache
+        shell: pwsh
+        run: |
+          Copy-Item -Path latest-data/catalog -Destination . -Recurse -Force
+          Copy-Item -Path latest-data/data -Destination . -Recurse -Force
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -81,6 +92,10 @@ jobs:
           if ($env:FORCE_COLLECTION -eq 'true') { $arguments.Force = $true }
           ./scripts/collect_pending.ps1 @arguments
 
+      - name: Validate current stable and preview snapshots
+        shell: pwsh
+        run: python scripts/validate_publication.py . --allow-extra-snapshots
+
       - name: Upload collected data
         if: steps.versions.outputs.has_data == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -111,25 +126,111 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ github.sha }}
+          persist-credentials: false
 
-      - name: Download collected snapshots
+      - name: Check out previous latest snapshots
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: latest
+          path: latest-data
+          persist-credentials: false
+
+      - name: Download collected data
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: bedrock-data-snapshots
-          path: .
+          path: publication-input
 
-      - name: Commit validated snapshots
-        shell: bash
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.x'
+
+      - name: Prepare latest branch and release assets
         env:
-          TARGET_BRANCH: ${{ github.ref_name }}
+          RUNNER_TEMP: ${{ runner.temp }}
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add catalog/versions.json data/versions
-          if git diff --cached --quiet; then
-            echo 'No data changes to publish.'
-            exit 0
-          fi
-          git commit -m 'Update Bedrock data snapshots'
-          git push origin "HEAD:${TARGET_BRANCH}"
+          python scripts/prepare_latest.py \
+            --catalog publication-input/catalog/versions.json \
+            --snapshot-root publication-input/data/versions \
+            --previous-root latest-data \
+            --output-root "$RUNNER_TEMP/bedrockdata-latest" \
+            --release-root "$RUNNER_TEMP/bedrockdata-releases"
+
+      - name: Validate publication
+        env:
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: python scripts/validate_publication.py "$RUNNER_TEMP/bedrockdata-latest"
+
+      - name: Create versioned releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          TARGET_SHA: ${{ github.sha }}
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          plan="$RUNNER_TEMP/bedrockdata-releases/release-plan.json"
+          while IFS= read -r release; do
+            tag=$(jq -r '.tag' <<< "$release")
+            title=$(jq -r '.title' <<< "$release")
+            channel=$(jq -r '.channel' <<< "$release")
+            archive=$(jq -r '.archive' <<< "$release")
+            checksum=$(jq -r '.checksum' <<< "$release")
+            notes=$(jq -r '.notes' <<< "$release")
+            archive_name=$(basename "$archive")
+            checksum_name=$(basename "$checksum")
+
+            if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              create_args=("$tag" --title "$title" --notes-file "$notes" --target "$TARGET_SHA")
+              if [[ "$channel" == "preview" ]]; then
+                create_args+=(--prerelease --latest=false)
+              else
+                create_args+=(--latest)
+              fi
+              gh release create "${create_args[@]}" --repo "$GITHUB_REPOSITORY"
+            fi
+
+            assets=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '[.assets[].name]')
+            if ! jq -e --arg name "$archive_name" 'index($name) != null' <<< "$assets" >/dev/null; then
+              gh release upload "$tag" "$archive" --repo "$GITHUB_REPOSITORY"
+            fi
+
+            download_dir="$RUNNER_TEMP/bedrockdata-release-assets/$tag"
+            mkdir -p "$download_dir"
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$archive_name" --dir "$download_dir"
+            digest=$(sha256sum "$download_dir/$archive_name" | cut -d ' ' -f 1)
+            printf '%s  %s\n' "$digest" "$archive_name" > "$download_dir/$checksum_name"
+
+            assets=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '[.assets[].name]')
+            if jq -e --arg name "$checksum_name" 'index($name) != null' <<< "$assets" >/dev/null; then
+              checksum_dir="$RUNNER_TEMP/bedrockdata-release-checksums/$tag"
+              mkdir -p "$checksum_dir"
+              gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$checksum_name" --dir "$checksum_dir"
+              if ! cmp -s "$download_dir/$checksum_name" "$checksum_dir/$checksum_name"; then
+                gh release upload "$tag" "$download_dir/$checksum_name" --repo "$GITHUB_REPOSITORY" --clobber
+              fi
+            else
+              gh release upload "$tag" "$download_dir/$checksum_name" --repo "$GITHUB_REPOSITORY"
+            fi
+          done < <(jq -c '.[]' "$plan")
+
+      - name: Update latest branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          branch_repo="$RUNNER_TEMP/bedrockdata-latest-git"
+          mkdir -p "$branch_repo"
+          cp -R "$RUNNER_TEMP/bedrockdata-latest/." "$branch_repo/"
+          git -C "$branch_repo" init --initial-branch=latest
+          git -C "$branch_repo" config user.name 'github-actions[bot]'
+          git -C "$branch_repo" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C "$branch_repo" add --all
+          git -C "$branch_repo" commit -m 'Update latest Bedrock data'
+          gh auth setup-git --hostname github.com
+          git -C "$branch_repo" remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git -C "$branch_repo" push --force origin HEAD:refs/heads/latest

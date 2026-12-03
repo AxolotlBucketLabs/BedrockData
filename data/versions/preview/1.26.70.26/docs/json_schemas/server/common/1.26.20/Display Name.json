@@ -1,9 +1,0 @@
-{
-    "title": "Display Name",
-    "$schema": "http://json-schema.org/draft-07/schema#",
-    "$id": "/server/common/1.26.20/Display%20Name.json",
-    "x-format-version": "1.26.20",
-    "x-minecraft-version": "1.26.70-beta.26",
-    "type": "string",
-    "maxLength": 256
-}
