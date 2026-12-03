@@ -16,6 +16,7 @@ from pathlib import Path
 VERSION_PATTERN = re.compile(r"^\d+(?:\.\d+){2,3}$")
 CHANNELS = ("stable", "preview")
 ZIP_TIMESTAMP = (1980, 1, 1, 0, 0, 0)
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def read_json(path: Path) -> dict:
@@ -90,6 +91,7 @@ def prepare(args: argparse.Namespace) -> list[dict]:
     catalog_output = args.output_root / "catalog" / "versions.json"
     catalog_output.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(args.catalog, catalog_output)
+    shutil.copy2(ROOT / ".gitattributes", args.output_root / ".gitattributes")
 
     release_plan = []
     for channel, version in current_versions.items():

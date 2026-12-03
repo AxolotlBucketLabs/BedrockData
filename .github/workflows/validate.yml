@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - latest
   pull_request:
 
 permissions: {}
