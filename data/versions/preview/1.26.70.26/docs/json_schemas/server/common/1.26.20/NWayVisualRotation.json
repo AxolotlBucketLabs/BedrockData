@@ -1,0 +1,28 @@
+{
+    "title": "NWayVisualRotation",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/server/common/1.26.20/NWayVisualRotation.json",
+    "x-format-version": "1.26.20",
+    "x-minecraft-version": "1.26.70-beta.26",
+    "type": "object",
+    "properties": {
+        "x": {
+            "type": "string",
+            "default": "",
+            "x-ordinal-index": 0,
+            "maxLength": 256
+        },
+        "y": {
+            "type": "string",
+            "default": "",
+            "x-ordinal-index": 1,
+            "maxLength": 256
+        },
+        "z": {
+            "type": "string",
+            "default": "",
+            "x-ordinal-index": 2,
+            "maxLength": 256
+        }
+    }
+}

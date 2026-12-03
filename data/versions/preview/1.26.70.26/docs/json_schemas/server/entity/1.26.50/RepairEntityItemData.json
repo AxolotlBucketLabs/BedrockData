@@ -1,0 +1,21 @@
+{
+    "title": "RepairEntityItemData",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/server/entity/1.26.50/RepairEntityItemData.json",
+    "x-format-version": "1.26.50",
+    "x-minecraft-version": "1.26.70-beta.26",
+    "type": "object",
+    "properties": {
+        "amount": {
+            "type": "integer",
+            "default": 1,
+            "x-underlying-type": "int32",
+            "x-ordinal-index": 1,
+            "exclusiveMinimum": 0.0
+        },
+        "slot": {
+            "type": "string",
+            "x-ordinal-index": 0
+        }
+    }
+}

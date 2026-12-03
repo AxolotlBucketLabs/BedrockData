@@ -1,0 +1,17 @@
+{
+    "title": "particle_appearance_tinting",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/client/particles/1.21.10/particle_appearance_tinting.json",
+    "x-format-version": "1.21.10",
+    "x-minecraft-version": "1.26.66",
+    "type": "object",
+    "properties": {
+        "color": {
+            "$ref": "./particle_appearance_tinting%20color_data.json",
+            "x-ordinal-index": 0
+        }
+    },
+    "required": [
+        "color"
+    ]
+}

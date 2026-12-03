@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AxolotlBucketLabs/BedrockData/blob/main/schemas/snapshot.schema.json",
+  "title": "BedrockData snapshot manifest",
+  "type": "object",
+  "required": ["schemaVersion", "channel", "version", "platform", "collectedAt", "source", "registry", "addon", "vanillaDataTypeCount", "vanillaRecordCount", "documentationFileCount", "schemaFileCount"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "channel": {"enum": ["stable", "preview"]},
+    "version": {"type": "string", "pattern": "^\\d+(?:\\.\\d+){2,3}$"},
+    "platform": {"const": "windows"},
+    "collectedAt": {"type": "string", "format": "date-time"},
+    "source": {
+      "type": "object",
+      "required": ["name", "versionIndex", "metadataUrl", "downloadUrl", "sha1", "sizeInBytes"],
+      "properties": {
+        "name": {"type": "string"},
+        "versionIndex": {"type": "string", "format": "uri"},
+        "metadataUrl": {"type": "string", "format": "uri"},
+        "downloadUrl": {"type": "string", "format": "uri"},
+        "sha1": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+        "sizeInBytes": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "registry": {
+      "type": "object",
+      "required": ["status", "attemptedAt"],
+      "properties": {
+        "status": {"enum": ["complete", "unavailable"]},
+        "attemptedAt": {"type": "string", "format": "date-time"},
+        "reason": {"type": "string"},
+        "gophertunnel": {"type": "string"},
+        "clientVersion": {"type": "string"},
+        "clientProtocol": {"type": "integer"},
+        "serverBaseGameVersion": {"type": ["string", "null"]},
+        "itemCount": {"type": "integer", "minimum": 1},
+        "itemDataCount": {"type": "integer", "minimum": 0},
+        "customBlockCount": {"type": "integer", "minimum": 0},
+        "entityIdentifierCount": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "complete"}}},
+          "then": {"required": ["gophertunnel", "clientVersion", "clientProtocol", "itemCount", "itemDataCount", "customBlockCount", "entityIdentifierCount"]}
+        },
+        {
+          "if": {"properties": {"status": {"const": "unavailable"}}},
+          "then": {"required": ["reason"]}
+        }
+      ]
+    },
+    "addon": {
+      "type": "object",
+      "required": ["status", "attemptedAt"],
+      "properties": {
+        "status": {"enum": ["complete", "unavailable"]},
+        "attemptedAt": {"type": "string", "format": "date-time"},
+        "reason": {"type": "string"},
+        "blockStateCount": {"type": "integer", "minimum": 1},
+        "blockTypeCount": {"type": "integer", "minimum": 1},
+        "itemTypeCount": {"type": "integer", "minimum": 1},
+        "entityTypeCount": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "complete"}}},
+          "then": {"required": ["blockStateCount", "blockTypeCount", "itemTypeCount", "entityTypeCount"]}
+        },
+        {
+          "if": {"properties": {"status": {"const": "unavailable"}}},
+          "then": {"required": ["reason"]}
+        }
+      ]
+    },
+    "vanillaDataTypeCount": {"type": "integer", "minimum": 1},
+    "vanillaRecordCount": {"type": "integer", "minimum": 1},
+    "documentationFileCount": {"type": "integer", "minimum": 1},
+    "schemaFileCount": {"type": "integer", "minimum": 1}
+  },
+  "additionalProperties": false
+}

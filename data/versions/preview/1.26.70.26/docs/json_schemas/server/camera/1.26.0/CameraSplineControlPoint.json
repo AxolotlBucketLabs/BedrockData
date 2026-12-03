@@ -1,0 +1,17 @@
+{
+    "title": "CameraSplineControlPoint",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/server/camera/1.26.0/CameraSplineControlPoint.json",
+    "x-format-version": "1.26.0",
+    "x-minecraft-version": "1.26.70-beta.26",
+    "type": "object",
+    "properties": {
+        "position": {
+            "$ref": "../../../client_server/common/1.21.100/vec3.json",
+            "x-ordinal-index": 0
+        }
+    },
+    "required": [
+        "position"
+    ]
+}

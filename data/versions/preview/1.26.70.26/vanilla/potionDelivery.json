@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "vanillaDataType": "potionDelivery",
+  "sourceVersion": "1.26.70-beta.26",
+  "source": {
+    "file": "docs/vanilladata_modules/mojang-potion-types.json",
+    "sha256": "ade336b6b09bad364a39c6ed1f2d7237aa6b77a508ad15ec2c9d6cdeecc96d50"
+  },
+  "metadata": {
+    "minecraft_version": "1.26.70-beta.26",
+    "module_type": "vanilla_data",
+    "name": "mojang-potionDelivery"
+  },
+  "records": [
+    {
+      "name": "Consume"
+    },
+    {
+      "name": "ThrownLingering"
+    },
+    {
+      "name": "ThrownSplash"
+    }
+  ]
+}

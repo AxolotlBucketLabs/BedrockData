@@ -1,0 +1,18 @@
+{
+    "title": "MobEffectSubcomponentDefinition",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/server/entity/1.26.50/MobEffectSubcomponentDefinition.json",
+    "x-format-version": "1.26.50",
+    "x-minecraft-version": "1.26.66",
+    "type": "object",
+    "properties": {
+        "effects": {
+            "type": "array",
+            "default": [],
+            "items": {
+                "$ref": "./MobEffectInstance.json"
+            },
+            "x-ordinal-index": 0
+        }
+    }
+}

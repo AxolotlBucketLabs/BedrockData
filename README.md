@@ -1,0 +1,23 @@
+# BedrockData
+
+BedrockData collects versioned data from Minecraft Bedrock Dedicated Server for server implementations and tools such as Customies. Each snapshot keeps its source version, download checksum, and raw BDS documentation so consumers can trace where a value came from.
+
+The collector targets the latest Windows stable and preview builds. It saves BDS generated documentation, API metadata, and vanilla data modules. A BDS Script API add-on exports block state definitions, block and item types, item tags and component type identifiers, and entity types. Gophertunnel can collect the network registry when BDS accepts the client identity.
+
+## Automatic updates
+
+GitHub Actions checks the Bedrock-OSS BDS version index daily. When a stable or preview build changes, it downloads the official server archive, checks its SHA-1 against the version index, collects the data, validates the snapshot, and commits the result. The workflow can also be started manually to rebuild the latest versions. If the network registry is unavailable, other collected data is retained and the registry is retried after seven days.
+
+The workflow does not store Microsoft account credentials or require repository secrets. Current BDS builds may require an authenticated identity for NetherNet registry connections. In that case the manifest records the registry as unavailable. The registry dumper has an optional `--auth` mode for a local interactive collection, but scheduled Actions do not use it.
+
+## Data layout
+
+Each captured build is stored in `data/versions/<channel>/<version>/`. The directory contains the raw BDS documentation, normalized vanilla modules, Script API data when available, and a manifest with source and collection metadata. A successful network capture also contains registry output and the Customies item data export.
+
+The version index and snapshot manifest describe their formats in `schemas/`. The `docs/source-coverage.md` file records which parts of the referenced data projects are covered and which still need adapters.
+
+## Current scope
+
+This is an early collection foundation, not yet a drop-in replacement for the referenced projects. Creative inventory, recipes, protocol enums, complete block permutations, upgrade mappings, and several gameplay datasets remain uncollected or unverified. See `docs/source-coverage.md` for measured coverage and gaps.
+
+See `docs/source-coverage.md` before treating a dataset as complete for a consumer.

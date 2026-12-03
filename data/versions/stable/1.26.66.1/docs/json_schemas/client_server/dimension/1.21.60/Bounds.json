@@ -1,0 +1,30 @@
+{
+    "title": "Bounds",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/client_server/dimension/1.21.60/Bounds.json",
+    "x-format-version": "1.21.60",
+    "x-minecraft-version": "1.26.66",
+    "type": "object",
+    "properties": {
+        "max": {
+            "type": "integer",
+            "x-underlying-type": "int32",
+            "x-ordinal-index": 1,
+            "multipleOf": 16.0,
+            "minimum": -512.0,
+            "maximum": 512.0
+        },
+        "min": {
+            "type": "integer",
+            "x-underlying-type": "int32",
+            "x-ordinal-index": 0,
+            "multipleOf": 16.0,
+            "minimum": -512.0,
+            "maximum": 512.0
+        }
+    },
+    "required": [
+        "max",
+        "min"
+    ]
+}

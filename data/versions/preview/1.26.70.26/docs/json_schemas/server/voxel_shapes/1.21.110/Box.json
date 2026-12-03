@@ -1,0 +1,22 @@
+{
+    "title": "Box",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/server/voxel_shapes/1.21.110/Box.json",
+    "x-format-version": "1.21.110",
+    "x-minecraft-version": "1.26.70-beta.26",
+    "type": "object",
+    "properties": {
+        "max": {
+            "$ref": "../../../client_server/common/1.21.100/vec3.json",
+            "x-ordinal-index": 1
+        },
+        "min": {
+            "$ref": "../../../client_server/common/1.21.100/vec3.json",
+            "x-ordinal-index": 0
+        }
+    },
+    "required": [
+        "max",
+        "min"
+    ]
+}

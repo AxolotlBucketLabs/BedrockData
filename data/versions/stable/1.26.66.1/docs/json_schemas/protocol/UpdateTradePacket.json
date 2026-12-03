@@ -1,0 +1,13 @@
+{
+    "title": "UpdateTradePacket",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/UpdateTradePacket.json",
+    "x-format-version": "MISSING VERSION",
+    "x-minecraft-version": "1.26.66",
+    "x-protocol-version": 2225,
+    "$ref": "./UpdateTradePacketPayload.json",
+    "$metaProperties": {
+        "[cereal:packet]": 80,
+        "[cereal:packet_details]": ""
+    }
+}

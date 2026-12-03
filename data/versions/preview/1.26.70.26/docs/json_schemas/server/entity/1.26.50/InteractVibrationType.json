@@ -1,0 +1,23 @@
+{
+    "title": "InteractVibrationType",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/server/entity/1.26.50/InteractVibrationType.json",
+    "x-format-version": "1.26.50",
+    "x-minecraft-version": "1.26.70-beta.26",
+    "type": "string",
+    "enum": [
+        "none",
+        "entity_act",
+        "entity_die",
+        "entity_interact",
+        "shear"
+    ],
+    "x-underlying-type": "uint32",
+    "x-enum-binary-value": [
+        0,
+        1,
+        2,
+        3,
+        4
+    ]
+}

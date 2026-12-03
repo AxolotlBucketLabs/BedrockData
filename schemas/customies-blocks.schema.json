@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AxolotlBucketLabs/BedrockData/blob/main/schemas/customies-blocks.schema.json",
+  "title": "Customies-oriented Bedrock block data",
+  "type": "object",
+  "required": ["schema", "schemaVersion", "source", "records"],
+  "properties": {
+    "schema": {"type": "string", "format": "uri-reference"},
+    "schemaVersion": {"const": 1},
+    "source": {"type": "string"},
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "properties"],
+        "properties": {
+          "name": {"type": "string"},
+          "properties": {"type": "object"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

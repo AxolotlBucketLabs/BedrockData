@@ -1,0 +1,32 @@
+{
+    "title": "container",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/server/common/1.26.20/container.json",
+    "x-format-version": "1.26.20",
+    "x-minecraft-version": "1.26.70-beta.26",
+    "type": "object",
+    "properties": {
+        "show_ui_on_interaction": {
+            "type": "boolean",
+            "default": true,
+            "x-underlying-type": "boolean",
+            "x-ordinal-index": 2
+        },
+        "slot_count": {
+            "type": "integer",
+            "x-underlying-type": "uint8",
+            "x-ordinal-index": 0,
+            "minimum": 1.0,
+            "maximum": 54.0
+        },
+        "title": {
+            "type": "string",
+            "x-ordinal-index": 1,
+            "minLength": 1,
+            "maxLength": 256
+        }
+    },
+    "required": [
+        "slot_count"
+    ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "vanillaDataType": "cooldownCategory",
+  "sourceVersion": "1.26.66",
+  "source": {
+    "file": "docs/vanilladata_modules/mojang-cooldown-category.json",
+    "sha256": "e5b8f7a34335dc8252fe3c9a22bc6516c686bd6713f4501bffc76491822ec465"
+  },
+  "metadata": {
+    "minecraft_version": "1.26.66",
+    "module_type": "vanilla_data",
+    "name": "mojang-cooldownCategory"
+  },
+  "records": [
+    {
+      "name": "minecraft:chorusfruit"
+    },
+    {
+      "name": "minecraft:ender_pearl"
+    },
+    {
+      "name": "minecraft:goat_horn"
+    },
+    {
+      "name": "minecraft:shield"
+    },
+    {
+      "name": "minecraft:spear"
+    },
+    {
+      "name": "minecraft:wind_charge"
+    }
+  ]
+}

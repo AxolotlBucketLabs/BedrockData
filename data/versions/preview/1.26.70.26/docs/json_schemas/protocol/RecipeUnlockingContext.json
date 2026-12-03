@@ -1,0 +1,22 @@
+{
+    "title": "RecipeUnlockingContext",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/RecipeUnlockingContext.json",
+    "x-format-version": "MISSING VERSION",
+    "x-minecraft-version": "1.26.70-beta.26",
+    "x-protocol-version": 2259,
+    "type": "string",
+    "enum": [
+        "None",
+        "AlwaysUnlocked",
+        "PlayerInWater",
+        "PlayerHasManyItems"
+    ],
+    "x-underlying-type": "int32",
+    "x-enum-binary-value": [
+        0,
+        1,
+        2,
+        3
+    ]
+}

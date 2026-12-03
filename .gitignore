@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.exe
+*.zip
+.venv/
+data/.staging/
+cmd/registry-dump/.token-cache/

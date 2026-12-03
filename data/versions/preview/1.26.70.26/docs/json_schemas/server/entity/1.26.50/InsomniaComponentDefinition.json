@@ -1,0 +1,16 @@
+{
+    "title": "minecraft:insomnia",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/server/entity/1.26.50/InsomniaComponentDefinition.json",
+    "x-format-version": "1.26.50",
+    "x-minecraft-version": "1.26.70-beta.26",
+    "type": "object",
+    "properties": {
+        "days_until_insomnia": {
+            "type": "number",
+            "default": 3.0,
+            "x-underlying-type": "float",
+            "x-ordinal-index": 0
+        }
+    }
+}
