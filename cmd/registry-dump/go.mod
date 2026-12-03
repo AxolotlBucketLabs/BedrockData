@@ -3,7 +3,7 @@ module github.com/AxolotlBucketLabs/BedrockData/cmd/registry-dump
 go 1.25.0
 
 require (
-	github.com/sandertv/go-raknet v1.15.2-0.20260705184311-0d1fd09e2cf6
+	github.com/sandertv/go-raknet v1.15.2
 	github.com/sandertv/gophertunnel v1.63.0
 	golang.org/x/oauth2 v0.36.0
 	golang.org/x/sys v0.41.0
