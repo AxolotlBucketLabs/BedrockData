@@ -5,7 +5,7 @@ go 1.26.0
 require (
 	github.com/sandertv/go-raknet v1.15.2
 	github.com/sandertv/gophertunnel v1.63.0
-	golang.org/x/oauth2 v0.36.0
+	golang.org/x/oauth2 v0.38.0
 	golang.org/x/sys v0.50.0
 )
 
