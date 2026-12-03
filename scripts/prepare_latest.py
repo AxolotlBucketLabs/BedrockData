@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble the latest-only branch tree and versioned release assets."""
+"""Assemble current channel branch trees and versioned release assets."""
 
 from __future__ import annotations
 
@@ -70,8 +70,8 @@ def release_notes(channel: str, version: str, manifest: dict) -> str:
         f"- BDS archive SHA-1: `{source_sha1}`.\n"
         f"- Script API add-on capture: `{addon}`.\n"
         f"- Network registry capture: `{registry}`. See `manifest.json` for details.\n\n"
-        f"The rolling copy is available on the [`latest` branch]("
-        f"https://github.com/AxolotlBucketLabs/BedrockData/tree/latest/"
+        f"The rolling copy is available on the [`latest-{channel}` branch]("
+        f"https://github.com/AxolotlBucketLabs/BedrockData/tree/latest-{channel}/"
         f"data/versions/{channel}/{version}).\n"
     )
 

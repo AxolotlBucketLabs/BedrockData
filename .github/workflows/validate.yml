@@ -4,8 +4,10 @@ on:
   push:
     branches:
       - main
-      - latest
+      - latest-stable
+      - latest-preview
   pull_request:
+  workflow_dispatch:
 
 permissions: {}
 
@@ -22,12 +24,27 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check out latest snapshots
+      - name: Check out latest stable snapshots
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: latest
-          path: latest-data
+          ref: latest-stable
+          path: latest-stable-data
           persist-credentials: false
+
+      - name: Check out latest preview snapshots
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: latest-preview
+          path: latest-preview-data
+          persist-credentials: false
+
+      - name: Assemble latest stable and preview snapshots
+        run: |
+          mkdir -p latest-data/catalog latest-data/data/versions/stable latest-data/data/versions/preview
+          cp -R latest-stable-data/catalog/. latest-data/catalog/
+          cp latest-stable-data/.gitattributes latest-data/.gitattributes
+          cp -R latest-stable-data/data/versions/stable/. latest-data/data/versions/stable/
+          cp -R latest-preview-data/data/versions/preview/. latest-data/data/versions/preview/
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0

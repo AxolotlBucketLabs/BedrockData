@@ -35,11 +35,18 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check out latest snapshots
+      - name: Check out latest stable snapshots
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: latest
-          path: latest-data
+          ref: latest-stable
+          path: latest-stable-data
+          persist-credentials: false
+
+      - name: Check out latest preview snapshots
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: latest-preview
+          path: latest-preview-data
           persist-credentials: false
 
       - name: Check Microsoft login configuration
@@ -66,11 +73,13 @@ jobs:
           repositories: BedrockData
           permission-secrets: write
 
-      - name: Restore latest snapshot cache
+      - name: Restore latest stable and preview snapshots
         shell: pwsh
         run: |
-          Copy-Item -Path latest-data/catalog -Destination . -Recurse -Force
-          Copy-Item -Path latest-data/data -Destination . -Recurse -Force
+          Copy-Item -Path latest-stable-data/catalog -Destination . -Recurse -Force
+          New-Item -ItemType Directory -Path data\versions\stable, data\versions\preview -Force | Out-Null
+          Copy-Item -Path latest-stable-data\data\versions\stable\* -Destination data\versions\stable -Recurse -Force
+          Copy-Item -Path latest-preview-data\data\versions\preview\* -Destination data\versions\preview -Recurse -Force
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -178,12 +187,27 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
 
-      - name: Check out previous latest snapshots
+      - name: Check out previous latest stable snapshots
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: latest
-          path: latest-data
+          ref: latest-stable
+          path: latest-stable-data
           persist-credentials: false
+
+      - name: Check out previous latest preview snapshots
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: latest-preview
+          path: latest-preview-data
+          persist-credentials: false
+
+      - name: Assemble previous stable and preview snapshots
+        run: |
+          mkdir -p latest-data/catalog latest-data/data/versions/stable latest-data/data/versions/preview
+          cp -R latest-stable-data/catalog/. latest-data/catalog/
+          cp latest-stable-data/.gitattributes latest-data/.gitattributes
+          cp -R latest-stable-data/data/versions/stable/. latest-data/data/versions/stable/
+          cp -R latest-preview-data/data/versions/preview/. latest-data/data/versions/preview/
 
       - name: Download collected data
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -196,7 +220,7 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Prepare latest branch and release assets
+      - name: Prepare latest channel data and release assets
         env:
           RUNNER_TEMP: ${{ runner.temp }}
         run: |
@@ -265,21 +289,27 @@ jobs:
             fi
           done < <(jq -c '.[]' "$plan")
 
-      - name: Update latest branch
+      - name: Update latest stable and preview branches
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           RUNNER_TEMP: ${{ runner.temp }}
         run: |
           set -euo pipefail
-          branch_repo="$RUNNER_TEMP/bedrockdata-latest-git"
-          mkdir -p "$branch_repo"
-          cp -R "$RUNNER_TEMP/bedrockdata-latest/." "$branch_repo/"
-          git -C "$branch_repo" init --initial-branch=latest
-          git -C "$branch_repo" config user.name 'github-actions[bot]'
-          git -C "$branch_repo" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git -C "$branch_repo" add --all
-          git -C "$branch_repo" commit -m 'Update latest Bedrock data'
           gh auth setup-git --hostname github.com
-          git -C "$branch_repo" remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
-          git -C "$branch_repo" push --force origin HEAD:refs/heads/latest
+          for channel in stable preview; do
+            branch="latest-$channel"
+            branch_repo="$RUNNER_TEMP/bedrockdata-$branch-git"
+            mkdir -p "$branch_repo"
+            cp -R "$RUNNER_TEMP/bedrockdata-latest/catalog" "$branch_repo/catalog"
+            cp "$RUNNER_TEMP/bedrockdata-latest/.gitattributes" "$branch_repo/.gitattributes"
+            mkdir -p "$branch_repo/data/versions/$channel"
+            cp -R "$RUNNER_TEMP/bedrockdata-latest/data/versions/$channel/." "$branch_repo/data/versions/$channel/"
+            git -C "$branch_repo" init --initial-branch="$branch"
+            git -C "$branch_repo" config user.name 'github-actions[bot]'
+            git -C "$branch_repo" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git -C "$branch_repo" add --all
+            git -C "$branch_repo" commit -m "Update $branch Bedrock data"
+            git -C "$branch_repo" remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+            git -C "$branch_repo" push --force origin "HEAD:refs/heads/$branch"
+          done
