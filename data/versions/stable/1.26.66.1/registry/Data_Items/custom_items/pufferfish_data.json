@@ -1,0 +1,46 @@
+{
+  "components": {
+    "minecraft:food": {
+      "can_always_eat": 0,
+      "cooldown_time": 0,
+      "cooldown_type": "",
+      "effects": [
+        {
+          "amplifier": 1,
+          "chance": 1,
+          "descriptionId": "potion.poison",
+          "duration": 60,
+          "id": 19,
+          "name": "poison"
+        },
+        {
+          "amplifier": 0,
+          "chance": 1,
+          "descriptionId": "potion.confusion",
+          "duration": 15,
+          "id": 9,
+          "name": "nausea"
+        },
+        {
+          "amplifier": 2,
+          "chance": 1,
+          "descriptionId": "potion.hunger",
+          "duration": 15,
+          "id": 17,
+          "name": "hunger"
+        }
+      ],
+      "nutrition": 1,
+      "on_use_action": -1,
+      "on_use_range": [
+        8,
+        8,
+        8
+      ],
+      "saturation_modifier": 0.1,
+      "using_converts_to": ""
+    },
+    "minecraft:stacked_by_data": 1,
+    "minecraft:use_duration": 32
+  }
+}

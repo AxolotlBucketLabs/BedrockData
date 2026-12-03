@@ -1,0 +1,970 @@
+{ // Compound
+	idlist: [ // List<Compound>
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:fireworks_rocket" // String,
+			rid: 72 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:goat" // String,
+			rid: 128 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:item" // String,
+			rid: 64 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:tnt" // String,
+			rid: 65 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:falling_block" // String,
+			rid: 66 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:sheep" // String,
+			rid: 13 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:fishing_hook" // String,
+			rid: 77 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:xp_orb" // String,
+			rid: 69 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:allay" // String,
+			rid: 134 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:eye_of_ender_signal" // String,
+			rid: 70 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:ender_crystal" // String,
+			rid: 71 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:painting" // String,
+			rid: 83 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:leash_knot" // String,
+			rid: 88 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:chest_boat" // String,
+			rid: 218 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:cushion" // String,
+			rid: 154 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:boat" // String,
+			rid: 90 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:llama" // String,
+			rid: 29 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:lightning_bolt" // String,
+			rid: 93 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:area_effect_cloud" // String,
+			rid: 95 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:blaze" // String,
+			rid: 43 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:balloon" // String,
+			rid: 107 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:ominous_item_spawner" // String,
+			rid: 145 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:npc" // String,
+			rid: 51 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:elder_guardian_ghost" // String,
+			rid: 120 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:agent" // String,
+			rid: 56 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:strider" // String,
+			rid: 125 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:armor_stand" // String,
+			rid: 61 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:tripod_camera" // String,
+			rid: 62 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:bee" // String,
+			rid: 122 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:ravager" // String,
+			rid: 59 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:piglin" // String,
+			rid: 123 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:piglin_brute" // String,
+			rid: 127 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:copper_golem" // String,
+			rid: 148 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:iron_golem" // String,
+			rid: 20 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:snow_golem" // String,
+			rid: 21 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:shulker" // String,
+			rid: 54 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:wandering_trader" // String,
+			rid: 118 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:sulfur_cube" // String,
+			rid: 153 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:creeper" // String,
+			rid: 33 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:slime" // String,
+			rid: 37 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:enderman" // String,
+			rid: 38 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:vex" // String,
+			rid: 105 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:ghast" // String,
+			rid: 41 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:magma_cube" // String,
+			rid: 42 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:witch" // String,
+			rid: 45 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:panda" // String,
+			rid: 113 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:guardian" // String,
+			rid: 49 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:pillager" // String,
+			rid: 114 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:elder_guardian" // String,
+			rid: 50 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:ender_dragon" // String,
+			rid: 53 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:fox" // String,
+			rid: 121 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:vindicator" // String,
+			rid: 57 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:evocation_illager" // String,
+			rid: 104 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:warden" // String,
+			rid: 131 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:pig" // String,
+			rid: 12 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:breeze" // String,
+			rid: 140 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:rabbit" // String,
+			rid: 18 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:creaking" // String,
+			rid: 146 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:turtle" // String,
+			rid: 74 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:chicken" // String,
+			rid: 10 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:cow" // String,
+			rid: 11 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:mooshroom" // String,
+			rid: 16 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:polar_bear" // String,
+			rid: 28 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:hoglin" // String,
+			rid: 124 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:axolotl" // String,
+			rid: 130 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:frog" // String,
+			rid: 132 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:camel" // String,
+			rid: 138 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:sniffer" // String,
+			rid: 139 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:armadillo" // String,
+			rid: 142 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:happy_ghast" // String,
+			rid: 147 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:trader_llama" // String,
+			rid: 157 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:squid" // String,
+			rid: 17 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:dolphin" // String,
+			rid: 31 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:pufferfish" // String,
+			rid: 108 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:salmon" // String,
+			rid: 109 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:tropicalfish" // String,
+			rid: 111 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:cod" // String,
+			rid: 112 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:glow_squid" // String,
+			rid: 129 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:tadpole" // String,
+			rid: 133 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:nautilus" // String,
+			rid: 149 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:wolf" // String,
+			rid: 14 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:ocelot" // String,
+			rid: 22 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:parrot" // String,
+			rid: 30 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:cat" // String,
+			rid: 75 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:bat" // String,
+			rid: 19 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:zombie_pigman" // String,
+			rid: 36 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:wither" // String,
+			rid: 52 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:phantom" // String,
+			rid: 58 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:zoglin" // String,
+			rid: 126 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:camel_husk" // String,
+			rid: 152 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:zombie_nautilus" // String,
+			rid: 150 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:zombie" // String,
+			rid: 32 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:zombie_villager" // String,
+			rid: 44 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:husk" // String,
+			rid: 47 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:drowned" // String,
+			rid: 110 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:zombie_villager_v2" // String,
+			rid: 116 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:spider" // String,
+			rid: 35 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:silverfish" // String,
+			rid: 39 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:cave_spider" // String,
+			rid: 40 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:endermite" // String,
+			rid: 55 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:minecart" // String,
+			rid: 84 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:hopper_minecart" // String,
+			rid: 96 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:tnt_minecart" // String,
+			rid: 97 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:chest_minecart" // String,
+			rid: 98 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:command_block_minecart" // String,
+			rid: 100 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:skeleton" // String,
+			rid: 34 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:stray" // String,
+			rid: 46 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:wither_skeleton" // String,
+			rid: 48 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:bogged" // String,
+			rid: 144 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:parched" // String,
+			rid: 151 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:horse" // String,
+			rid: 23 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:donkey" // String,
+			rid: 24 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:mule" // String,
+			rid: 25 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:skeleton_horse" // String,
+			rid: 26 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:zombie_horse" // String,
+			rid: 27 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:xp_bottle" // String,
+			rid: 68 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:shulker_bullet" // String,
+			rid: 76 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:dragon_fireball" // String,
+			rid: 79 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:snowball" // String,
+			rid: 81 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:egg" // String,
+			rid: 82 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:fireball" // String,
+			rid: 85 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:splash_potion" // String,
+			rid: 86 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:ender_pearl" // String,
+			rid: 87 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:wither_skull" // String,
+			rid: 89 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:wither_skull_dangerous" // String,
+			rid: 91 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:small_fireball" // String,
+			rid: 94 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:lingering_potion" // String,
+			rid: 101 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:llama_spit" // String,
+			rid: 102 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:evocation_fang" // String,
+			rid: 103 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:ice_bomb" // String,
+			rid: 106 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:breeze_wind_charge_projectile" // String,
+			rid: 141 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:wind_charge_projectile" // String,
+			rid: 143 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:ice_ball" // String,
+			rid: 156 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:thrown_trident" // String,
+			rid: 73 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:arrow" // String,
+			rid: 80 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:villager" // String,
+			rid: 15 // Int,
+			summonable: 1b // Byte
+		},
+		{ // Compound
+			bid: "" // String,
+			hasspawnegg: 1b // Byte,
+			id: "minecraft:villager_v2" // String,
+			rid: 115 // Int,
+			summonable: 0b // Byte
+		},
+		{ // Compound
+			bid: "minecraft:" // String,
+			hasspawnegg: 0b // Byte,
+			id: "minecraft:player" // String,
+			rid: 257 // Int,
+			summonable: 0b // Byte
+		}
+	]
+}

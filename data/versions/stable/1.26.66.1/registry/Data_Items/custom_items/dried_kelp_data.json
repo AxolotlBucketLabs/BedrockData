@@ -1,0 +1,19 @@
+{
+  "components": {
+    "minecraft:food": {
+      "can_always_eat": 0,
+      "cooldown_time": 0,
+      "cooldown_type": "",
+      "nutrition": 1,
+      "on_use_action": -1,
+      "on_use_range": [
+        8,
+        8,
+        8
+      ],
+      "saturation_modifier": 0.1,
+      "using_converts_to": ""
+    },
+    "minecraft:use_duration": 16
+  }
+}

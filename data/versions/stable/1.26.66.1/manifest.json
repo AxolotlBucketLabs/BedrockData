@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "channel": "stable",
+  "version": "1.26.66.1",
+  "platform": "windows",
+  "collectedAt": "2026-12-03T14:27:43Z",
+  "source": {
+    "name": "Minecraft Bedrock Dedicated Server",
+    "versionIndex": "https://raw.githubusercontent.com/Bedrock-OSS/BDS-Versions/main/versions.json",
+    "metadataUrl": "https://raw.githubusercontent.com/Bedrock-OSS/BDS-Versions/main/windows/1.26.66.1.json",
+    "downloadUrl": "https://www.minecraft.net/bedrockdedicatedserver/bin-win/bedrock-server-1.26.66.1.zip",
+    "sha1": "2497434b8e395c249cf0819418493fa1a76ce8f0",
+    "sizeInBytes": 88757286
+  },
+  "registry": {
+    "status": "complete",
+    "attemptedAt": "2026-12-03T14:27:43Z",
+    "gophertunnel": "v1.63.0",
+    "clientVersion": "1.26.60",
+    "clientProtocol": 2225,
+    "serverBaseGameVersion": "*",
+    "itemCount": 2080,
+    "itemDataCount": 122,
+    "customBlockCount": 98,
+    "entityIdentifierCount": 138
+  },
+  "addon": {
+    "status": "complete",
+    "attemptedAt": "2026-12-03T14:27:19Z",
+    "blockStateCount": 161,
+    "blockTypeCount": 1480,
+    "itemTypeCount": 1623,
+    "entityTypeCount": 129
+  },
+  "vanillaDataTypeCount": 12,
+  "vanillaRecordCount": 3487,
+  "documentationFileCount": 2287,
+  "schemaFileCount": 2154
+}

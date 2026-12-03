@@ -1,0 +1,31 @@
+{ // Compound
+	blockTags: [ // List<String>
+		"minecraft:is_shears_item_destructible" // String
+	],
+	components: { // Compound
+		minecraft:destructible_by_mining: { // Compound
+			value: 0.8f // Float
+		},
+		minecraft:redstone_conductivity: { // Compound
+			allowsWireToStepDown: 1b // Byte,
+			redstoneConductor: 1b // Byte
+		}
+	},
+	menu_category: { // Compound
+		category: "none" // String,
+		group: "" // String,
+		is_hidden_in_commands: 1b // Byte
+	},
+	molangVersion: 13 // Int,
+	vanilla_block_data: { // Compound
+		block_archetype: { // Compound
+			double_slab_block: "minecraft:gray_wool_slab" // String,
+			is_double: 1b // Byte,
+			type: "slab_block" // String
+		},
+		block_id: 1438 // Int,
+		can_dampen_vibrations: 1b // Byte,
+		can_occlude_vibrations: 1b // Byte,
+		material: "solid" // String
+	}
+}

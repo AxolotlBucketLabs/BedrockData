@@ -1,0 +1,143 @@
+{
+  "components": {
+    "item_properties": {
+      "allow_off_hand": 0,
+      "can_destroy_in_creative": 1,
+      "creative_category": 3,
+      "creative_group": "",
+      "damage": 3,
+      "enchantable_slot": "melee_spear",
+      "enchantable_value": 14,
+      "foil": 0,
+      "frame_count": 1,
+      "hand_equipped": 1,
+      "hidden_in_commands": 2,
+      "liquid_clipped": 0,
+      "max_stack_size": 1,
+      "minecraft:icon": {
+        "textures": {
+          "default": "iron_spear"
+        }
+      },
+      "mining_speed": 1,
+      "should_despawn": 1,
+      "stacked_by_data": 0,
+      "use_animation": 0,
+      "use_duration": 1440000
+    },
+    "item_tags": [
+      "minecraft:iron_tier",
+      "minecraft:is_spear"
+    ],
+    "minecraft:cooldown": {
+      "category": "spear",
+      "duration": 0.95,
+      "type": "attack"
+    },
+    "minecraft:damage": {
+      "value": 3
+    },
+    "minecraft:display_name": {
+      "value": "item.iron_spear.name"
+    },
+    "minecraft:durability": {
+      "damage_chance": {
+        "max": 100,
+        "min": 0
+      },
+      "max_durability": 250
+    },
+    "minecraft:enchantable": {
+      "slot": "melee_spear",
+      "value": 14
+    },
+    "minecraft:hand_equipped": {
+      "value": 1
+    },
+    "minecraft:kinetic_weapon": {
+      "minecraft:kinetic_weapon": {
+        "creative_reach": {
+          "max": 7.5,
+          "min": 2
+        },
+        "damage_conditions": {
+          "max_duration": 225,
+          "min_relative_speed": 4.6,
+          "min_speed": 0
+        },
+        "damage_modifier": 0,
+        "damage_multiplier": 0.95,
+        "delay": 12,
+        "dismount_conditions": {
+          "max_duration": 50,
+          "min_relative_speed": 0,
+          "min_speed": 11
+        },
+        "hitbox_margin": 0.25,
+        "knockback_conditions": {
+          "max_duration": 135,
+          "min_relative_speed": 0,
+          "min_speed": 5.1
+        },
+        "reach": {
+          "max": 4.5,
+          "min": 2
+        }
+      }
+    },
+    "minecraft:max_stack_size": {
+      "value": 1
+    },
+    "minecraft:piercing_weapon": {
+      "creative_reach": {
+        "max": 7.5,
+        "min": 2
+      },
+      "hitbox_margin": 0.25,
+      "reach": {
+        "max": 4.5,
+        "min": 2
+      }
+    },
+    "minecraft:repairable": {
+      "repair_items": [
+        {
+          "items": [
+            {
+              "name": "minecraft:iron_spear"
+            }
+          ],
+          "repair_amount": "context.other-\u003equery.remaining_durability"
+        },
+        {
+          "items": [
+            {
+              "name": "minecraft:iron_ingot"
+            }
+          ],
+          "repair_amount": "query.max_durability * 0.25"
+        }
+      ]
+    },
+    "minecraft:swing_duration": {
+      "value": 0.95
+    },
+    "minecraft:swing_sounds": {
+      "attack_hit": "item.iron_spear.attack_hit",
+      "attack_miss": "item.iron_spear.attack_miss"
+    },
+    "minecraft:tags": {
+      "tags": [
+        "minecraft:iron_tier",
+        "minecraft:is_spear"
+      ]
+    },
+    "minecraft:use_modifiers": {
+      "emit_vibrations": 0,
+      "movement_modifier": 1,
+      "start_sound": "item.iron_spear.use",
+      "start_using": "always",
+      "use_duration": 72000
+    }
+  }
+}

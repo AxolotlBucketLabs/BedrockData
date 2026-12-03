@@ -1,0 +1,48 @@
+{ // Compound
+	blockTags: [ // List<String>
+		"minecraft:is_shears_item_destructible" // String
+	],
+	components: { // Compound
+		minecraft:destructible_by_mining: { // Compound
+			value: 0.8f // Float
+		},
+		minecraft:destruction_particles: { // Compound
+			particle_count: 48 // Int,
+			texture: "" // String,
+			tint_method: "none" // String
+		},
+		minecraft:liquid_detection: { // Compound
+			detectionRules: [ // List<Compound>
+				{ // Compound
+					canContainLiquid: 1b // Byte,
+					liquidType: "water" // String,
+					onLiquidTouches: "blocking" // String,
+					stopsLiquidFromDirection: 0b // Byte,
+					use_liquid_clipping: 0b // Byte
+				}
+			]
+		},
+		minecraft:redstone_conductivity: { // Compound
+			allowsWireToStepDown: 1b // Byte,
+			redstoneConductor: 0b // Byte
+		}
+	},
+	menu_category: { // Compound
+		category: "construction" // String,
+		group: "minecraft:itemGroup.name.slab" // String,
+		is_hidden_in_commands: 0b // Byte
+	},
+	molangVersion: 13 // Int,
+	vanilla_block_data: { // Compound
+		block_archetype: { // Compound
+			double_slab_block: "minecraft:gray_wool_double_slab" // String,
+			is_double: 0b // Byte,
+			type: "slab_block" // String
+		},
+		block_id: 1422 // Int,
+		can_dampen_vibrations: 1b // Byte,
+		can_occlude_vibrations: 1b // Byte,
+		material: "solid" // String,
+		translucency: 0.8f // Float
+	}
+}

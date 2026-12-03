@@ -1,0 +1,50 @@
+{ // Compound
+	components: { // Compound
+		item_properties: { // Compound
+			allow_off_hand: 0b // Byte,
+			can_destroy_in_creative: 1b // Byte,
+			creative_category: 3 // Int,
+			creative_group: "" // String,
+			damage: 0 // Int,
+			enchantable_slot: "none" // String,
+			enchantable_value: 0 // Int,
+			foil: 0b // Byte,
+			frame_count: 1 // Int,
+			hand_equipped: 0b // Byte,
+			hidden_in_commands: 2b // Byte,
+			liquid_clipped: 0b // Byte,
+			max_stack_size: 64 // Int,
+			minecraft:icon: { // Compound
+				textures: { // Compound
+					default: "wind_charge" // String
+				}
+			},
+			mining_speed: 1f // Float,
+			should_despawn: 1b // Byte,
+			stacked_by_data: 0b // Byte,
+			use_animation: 0 // Int,
+			use_duration: 0 // Int
+		},
+		item_tags: [] // List,
+		minecraft:cooldown: { // Compound
+			category: "wind_charge" // String,
+			duration: 0.5f // Float,
+			type: "use" // String
+		},
+		minecraft:display_name: { // Compound
+			value: "item.wind_charge.name" // String
+		},
+		minecraft:projectile: { // Compound
+			minimum_critical_power: 0f // Float,
+			projectile_entity: "minecraft:wind_charge_projectile<>" // String
+		},
+		minecraft:throwable: { // Compound
+			do_swing_animation: 1b // Byte,
+			launch_power_scale: 1.5f // Float,
+			max_draw_duration: 0f // Float,
+			max_launch_power: 1.5f // Float,
+			min_draw_duration: 0f // Float,
+			scale_power_by_draw_duration: 0b // Byte
+		}
+	}
+}
