@@ -290,7 +290,11 @@ try {
         $registryStatus = 'complete'
     } catch {
         $registryFailure = $_.Exception.Message
-        throw "Authenticated network registry capture failed for $Channel/$Version. $registryFailure"
+        $unsupportedPreviewProtocol = $Channel -eq 'preview' -and $registryFailure -match 'server reports Bedrock .* protocol \d+, but Gophertunnel .* supports Bedrock .* protocol \d+'
+        if (-not $unsupportedPreviewProtocol) {
+            throw "Authenticated network registry capture failed for $Channel/$Version. $registryFailure"
+        }
+        Write-Warning "Gophertunnel does not support the preview protocol for $Version yet. Keeping the extracted BDS data and marking network registry data unavailable."
     } finally {
         Stop-Server $serverProcess
     }
