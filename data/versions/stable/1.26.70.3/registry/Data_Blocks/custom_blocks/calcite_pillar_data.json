@@ -1,0 +1,25 @@
+{
+  "blockTags": [
+    "minecraft:is_pickaxe_item_destructible"
+  ],
+  "components": {
+    "minecraft:destructible_by_mining": {
+      "value": 0.75
+    },
+    "minecraft:destruction_particles": {
+      "particle_count": 100,
+      "texture": "",
+      "tint_method": "none"
+    }
+  },
+  "menu_category": {
+    "category": "construction",
+    "group": "",
+    "is_hidden_in_commands": 0
+  },
+  "molangVersion": 13,
+  "vanilla_block_data": {
+    "block_id": 1525,
+    "material": "solid"
+  }
+}

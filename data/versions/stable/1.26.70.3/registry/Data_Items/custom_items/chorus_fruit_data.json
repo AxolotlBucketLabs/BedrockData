@@ -1,0 +1,19 @@
+{
+  "components": {
+    "minecraft:food": {
+      "can_always_eat": 1,
+      "cooldown_time": 20,
+      "cooldown_type": "chorusfruit",
+      "nutrition": 4,
+      "on_use_action": 0,
+      "on_use_range": [
+        8,
+        8,
+        8
+      ],
+      "saturation_modifier": 0.3,
+      "using_converts_to": ""
+    },
+    "minecraft:use_duration": 32
+  }
+}

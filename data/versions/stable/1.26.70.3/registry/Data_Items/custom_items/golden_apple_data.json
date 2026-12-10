@@ -1,0 +1,38 @@
+{
+  "components": {
+    "minecraft:food": {
+      "can_always_eat": 1,
+      "cooldown_time": 0,
+      "cooldown_type": "",
+      "effects": [
+        {
+          "amplifier": 1,
+          "chance": 1,
+          "descriptionId": "potion.regeneration",
+          "duration": 5,
+          "id": 10,
+          "name": "regeneration"
+        },
+        {
+          "amplifier": 0,
+          "chance": 1,
+          "descriptionId": "potion.absorption",
+          "duration": 120,
+          "id": 22,
+          "name": "absorption"
+        }
+      ],
+      "nutrition": 4,
+      "on_use_action": -1,
+      "on_use_range": [
+        8,
+        8,
+        8
+      ],
+      "saturation_modifier": 1.2,
+      "using_converts_to": ""
+    },
+    "minecraft:stacked_by_data": 1,
+    "minecraft:use_duration": 32
+  }
+}

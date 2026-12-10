@@ -1,0 +1,48 @@
+{ // Compound
+	components: { // Compound
+		item_properties: { // Compound
+			allow_off_hand: 0b // Byte,
+			can_destroy_in_creative: 1b // Byte,
+			creative_category: 3 // Int,
+			creative_group: "" // String,
+			damage: 0 // Int,
+			enchantable_slot: "none" // String,
+			enchantable_value: 0 // Int,
+			foil: 0b // Byte,
+			frame_count: 1 // Int,
+			hand_equipped: 0b // Byte,
+			hidden_in_commands: 2b // Byte,
+			liquid_clipped: 0b // Byte,
+			max_stack_size: 16 // Int,
+			minecraft:icon: { // Compound
+				textures: { // Compound
+					default: "ice_ball" // String
+				}
+			},
+			mining_speed: 1f // Float,
+			should_despawn: 1b // Byte,
+			stacked_by_data: 0b // Byte,
+			use_animation: 0 // Int,
+			use_duration: 0 // Int
+		},
+		item_tags: [] // List,
+		minecraft:display_name: { // Compound
+			value: "item.ice_ball.name" // String
+		},
+		minecraft:max_stack_size: { // Compound
+			value: 16b // Byte
+		},
+		minecraft:projectile: { // Compound
+			minimum_critical_power: -1f // Float,
+			projectile_entity: "minecraft:ice_ball<>" // String
+		},
+		minecraft:throwable: { // Compound
+			do_swing_animation: 1b // Byte,
+			launch_power_scale: 1f // Float,
+			max_draw_duration: 0f // Float,
+			max_launch_power: 1f // Float,
+			min_draw_duration: 0f // Float,
+			scale_power_by_draw_duration: 0b // Byte
+		}
+	}
+}

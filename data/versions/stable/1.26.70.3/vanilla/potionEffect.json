@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "vanillaDataType": "potionEffect",
+  "sourceVersion": "1.26.70",
+  "source": {
+    "file": "docs/vanilladata_modules/mojang-potion-effects.json",
+    "sha256": "1e953eed2c08cbad346da2ea892da3266c6a4d84312ecccf689fd8105944552a"
+  },
+  "metadata": {
+    "minecraft_version": "1.26.70",
+    "module_type": "vanilla_data",
+    "name": "mojang-potionEffect"
+  },
+  "records": [
+    {
+      "name": "minecraft:awkward"
+    },
+    {
+      "name": "minecraft:fire_resistance"
+    },
+    {
+      "name": "minecraft:freezing"
+    },
+    {
+      "name": "minecraft:harming"
+    },
+    {
+      "name": "minecraft:healing"
+    },
+    {
+      "name": "minecraft:infested"
+    },
+    {
+      "name": "minecraft:invisibility"
+    },
+    {
+      "name": "minecraft:leaping"
+    },
+    {
+      "name": "minecraft:long_fire_resistance"
+    },
+    {
+      "name": "minecraft:long_freezing"
+    },
+    {
+      "name": "minecraft:long_invisibility"
+    },
+    {
+      "name": "minecraft:long_leaping"
+    },
+    {
+      "name": "minecraft:long_mundane"
+    },
+    {
+      "name": "minecraft:long_nightvision"
+    },
+    {
+      "name": "minecraft:long_poison"
+    },
+    {
+      "name": "minecraft:long_regeneration"
+    },
+    {
+      "name": "minecraft:long_slow_falling"
+    },
+    {
+      "name": "minecraft:long_slowness"
+    },
+    {
+      "name": "minecraft:long_strength"
+    },
+    {
+      "name": "minecraft:long_swiftness"
+    },
+    {
+      "name": "minecraft:long_turtle_master"
+    },
+    {
+      "name": "minecraft:long_water_breathing"
+    },
+    {
+      "name": "minecraft:long_weakness"
+    },
+    {
+      "name": "minecraft:mundane"
+    },
+    {
+      "name": "minecraft:nightvision"
+    },
+    {
+      "name": "minecraft:oozing"
+    },
+    {
+      "name": "minecraft:poison"
+    },
+    {
+      "name": "minecraft:regeneration"
+    },
+    {
+      "name": "minecraft:slow_falling"
+    },
+    {
+      "name": "minecraft:slowness"
+    },
+    {
+      "name": "minecraft:strength"
+    },
+    {
+      "name": "minecraft:strong_harming"
+    },
+    {
+      "name": "minecraft:strong_healing"
+    },
+    {
+      "name": "minecraft:strong_leaping"
+    },
+    {
+      "name": "minecraft:strong_poison"
+    },
+    {
+      "name": "minecraft:strong_regeneration"
+    },
+    {
+      "name": "minecraft:strong_slowness"
+    },
+    {
+      "name": "minecraft:strong_strength"
+    },
+    {
+      "name": "minecraft:strong_swiftness"
+    },
+    {
+      "name": "minecraft:strong_turtle_master"
+    },
+    {
+      "name": "minecraft:swiftness"
+    },
+    {
+      "name": "minecraft:thick"
+    },
+    {
+      "name": "minecraft:turtle_master"
+    },
+    {
+      "name": "minecraft:water"
+    },
+    {
+      "name": "minecraft:water_breathing"
+    },
+    {
+      "name": "minecraft:weakness"
+    },
+    {
+      "name": "minecraft:weaving"
+    },
+    {
+      "name": "minecraft:wind_charged"
+    },
+    {
+      "name": "minecraft:wither"
+    }
+  ]
+}

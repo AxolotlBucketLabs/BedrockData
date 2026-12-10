@@ -1,0 +1,45 @@
+{ // Compound
+	components: { // Compound
+		item_properties: { // Compound
+			allow_off_hand: 0b // Byte,
+			can_destroy_in_creative: 1b // Byte,
+			creative_category: 2 // Int,
+			creative_group: "" // String,
+			damage: 0 // Int,
+			enchantable_slot: "none" // String,
+			enchantable_value: 0 // Int,
+			foil: 0b // Byte,
+			frame_count: 1 // Int,
+			hand_equipped: 0b // Byte,
+			hidden_in_commands: 2b // Byte,
+			liquid_clipped: 0b // Byte,
+			max_stack_size: 64 // Int,
+			minecraft:icon: { // Compound
+				textures: { // Compound
+					default: "ice_crystal" // String
+				}
+			},
+			mining_speed: 1f // Float,
+			should_despawn: 1b // Byte,
+			stacked_by_data: 0b // Byte,
+			use_animation: 0 // Int,
+			use_duration: 0 // Int
+		},
+		item_tags: [ // List<String>
+			"minecraft:is_pickaxe_item_destructible" // String
+		],
+		minecraft:block_placer: { // Compound
+			alignedPlacement: 0b // Byte,
+			block: "minecraft:ice_crystal" // String,
+			canUseBlockAsIcon: 1b // Byte,
+			replaceBlockItem: 1b // Byte,
+			use_on: [] // List
+		},
+		minecraft:display_name: { // Compound
+			value: "tile.ice_crystal.name" // String
+		},
+		minecraft:publisher_on_use_on: { // Compound
+			autoSucceedOnClient: 0b // Byte
+		}
+	}
+}

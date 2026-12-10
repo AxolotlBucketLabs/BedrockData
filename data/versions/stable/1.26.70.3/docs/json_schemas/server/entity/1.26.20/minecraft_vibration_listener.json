@@ -1,0 +1,8 @@
+{
+    "title": "minecraft:vibration_listener",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/server/entity/1.26.20/minecraft_vibration_listener.json",
+    "x-format-version": "1.26.20",
+    "x-minecraft-version": "1.26.70",
+    "type": "object"
+}
