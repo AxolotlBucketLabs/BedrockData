@@ -1,0 +1,22 @@
+{
+    "title": "ItemStackRequestPacketPayload",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/ItemStackRequestPacketPayload.json",
+    "x-format-version": "MISSING VERSION",
+    "x-minecraft-version": "1.27.0-beta.22",
+    "x-protocol-version": 2272,
+    "type": "object",
+    "properties": {
+        "Requests": {
+            "type": "array",
+            "items": {
+                "$ref": "./ItemStackRequest.json"
+            },
+            "x-ordinal-index": 0,
+            "maxItems": 100
+        }
+    },
+    "required": [
+        "Requests"
+    ]
+}
