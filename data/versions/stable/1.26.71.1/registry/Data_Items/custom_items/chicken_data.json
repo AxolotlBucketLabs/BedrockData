@@ -1,0 +1,29 @@
+{
+  "components": {
+    "minecraft:food": {
+      "can_always_eat": 0,
+      "cooldown_time": 0,
+      "cooldown_type": "",
+      "effects": [
+        {
+          "amplifier": 0,
+          "chance": 0.3,
+          "descriptionId": "potion.hunger",
+          "duration": 30,
+          "id": 17,
+          "name": "hunger"
+        }
+      ],
+      "nutrition": 2,
+      "on_use_action": -1,
+      "on_use_range": [
+        8,
+        8,
+        8
+      ],
+      "saturation_modifier": 0.3,
+      "using_converts_to": ""
+    },
+    "minecraft:use_duration": 32
+  }
+}

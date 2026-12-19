@@ -1,0 +1,46 @@
+{ // Compound
+	components: { // Compound
+		minecraft:food: { // Compound
+			can_always_eat: 0b // Byte,
+			cooldown_time: 0 // Int,
+			cooldown_type: "" // String,
+			effects: [ // List<Compound>
+				{ // Compound
+					amplifier: 1 // Int,
+					chance: 1f // Float,
+					descriptionId: "potion.poison" // String,
+					duration: 60 // Int,
+					id: 19 // Int,
+					name: "poison" // String
+				},
+				{ // Compound
+					amplifier: 0 // Int,
+					chance: 1f // Float,
+					descriptionId: "potion.confusion" // String,
+					duration: 15 // Int,
+					id: 9 // Int,
+					name: "nausea" // String
+				},
+				{ // Compound
+					amplifier: 2 // Int,
+					chance: 1f // Float,
+					descriptionId: "potion.hunger" // String,
+					duration: 15 // Int,
+					id: 17 // Int,
+					name: "hunger" // String
+				}
+			],
+			nutrition: 1 // Int,
+			on_use_action: -1 // Int,
+			on_use_range: [ // List<Float>
+				8f // Float,
+				8f // Float,
+				8f // Float
+			],
+			saturation_modifier: 0.1f // Float,
+			using_converts_to: "" // String
+		},
+		minecraft:stacked_by_data: 1b // Byte,
+		minecraft:use_duration: 32 // Int
+	}
+}

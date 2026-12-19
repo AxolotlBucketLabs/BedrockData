@@ -1,0 +1,12 @@
+{
+  "menu_category": {
+    "category": "none",
+    "group": "",
+    "is_hidden_in_commands": 0
+  },
+  "molangVersion": 13,
+  "vanilla_block_data": {
+    "block_id": 1514,
+    "material": "solid"
+  }
+}

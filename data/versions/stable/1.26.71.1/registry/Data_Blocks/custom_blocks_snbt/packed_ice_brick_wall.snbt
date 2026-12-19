@@ -1,0 +1,12 @@
+{ // Compound
+	menu_category: { // Compound
+		category: "none" // String,
+		group: "" // String,
+		is_hidden_in_commands: 0b // Byte
+	},
+	molangVersion: 13 // Int,
+	vanilla_block_data: { // Compound
+		block_id: 1514 // Int,
+		material: "solid" // String
+	}
+}

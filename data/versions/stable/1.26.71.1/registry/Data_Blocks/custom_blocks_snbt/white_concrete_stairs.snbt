@@ -1,0 +1,48 @@
+{ // Compound
+	blockTags: [ // List<String>
+		"minecraft:is_pickaxe_item_destructible" // String
+	],
+	components: { // Compound
+		minecraft:destructible_by_mining: { // Compound
+			value: 1.8f // Float
+		},
+		minecraft:destruction_particles: { // Compound
+			particle_count: 48 // Int,
+			texture: "" // String,
+			tint_method: "none" // String
+		},
+		minecraft:liquid_detection: { // Compound
+			detectionRules: [ // List<Compound>
+				{ // Compound
+					canContainLiquid: 1b // Byte,
+					liquidType: "water" // String,
+					onLiquidTouches: "blocking" // String,
+					stopsLiquidFromDirection: 0b // Byte,
+					use_liquid_clipping: 0b // Byte
+				}
+			]
+		},
+		minecraft:redstone_conductivity: { // Compound
+			allowsWireToStepDown: 1b // Byte,
+			redstoneConductor: 0b // Byte
+		},
+		minecraft:support: { // Compound
+			shape: "stair" // String
+		}
+	},
+	menu_category: { // Compound
+		category: "construction" // String,
+		group: "minecraft:itemGroup.name.stairs" // String,
+		is_hidden_in_commands: 0b // Byte
+	},
+	molangVersion: 13 // Int,
+	vanilla_block_data: { // Compound
+		block_archetype: { // Compound
+			base_block: "minecraft:white_concrete" // String,
+			type: "stair_block" // String
+		},
+		block_id: 1455 // Int,
+		material: "solid" // String,
+		requires_correct_tool_for_drops: 1b // Byte
+	}
+}
