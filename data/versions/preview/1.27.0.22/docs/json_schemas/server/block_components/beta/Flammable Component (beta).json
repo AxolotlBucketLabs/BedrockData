@@ -1,0 +1,18 @@
+{
+    "title": "Flammable Component (beta)",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/server/block_components/beta/Flammable%20Component%20(beta).json",
+    "x-format-version": "beta",
+    "x-minecraft-version": "1.27.0-beta.22",
+    "oneOf": [
+        {
+            "type": "boolean",
+            "x-underlying-type": "boolean",
+            "x-ordinal-index": 0
+        },
+        {
+            "$ref": "./Detailed%20Flammable%20(beta).json",
+            "x-runtime-constraint-description": "When `infinite_burning` is true, `destroy_chance_modifier` must be 0."
+        }
+    ]
+}
