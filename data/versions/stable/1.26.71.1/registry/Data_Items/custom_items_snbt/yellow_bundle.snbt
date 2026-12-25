@@ -1,0 +1,57 @@
+{ // Compound
+	components: { // Compound
+		item_properties: { // Compound
+			allow_off_hand: 0b // Byte,
+			can_destroy_in_creative: 1b // Byte,
+			creative_category: 3 // Int,
+			creative_group: "" // String,
+			damage: 0 // Int,
+			enchantable_slot: "none" // String,
+			enchantable_value: 0 // Int,
+			foil: 0b // Byte,
+			frame_count: 1 // Int,
+			hand_equipped: 0b // Byte,
+			hidden_in_commands: 2b // Byte,
+			liquid_clipped: 0b // Byte,
+			max_stack_size: 1 // Int,
+			minecraft:icon: { // Compound
+				textures: { // Compound
+					bundle_open_back: "bundle_yellow_open_back" // String,
+					bundle_open_front: "bundle_yellow_open_front" // String,
+					default: "bundle_yellow" // String
+				}
+			},
+			mining_speed: 1f // Float,
+			should_despawn: 1b // Byte,
+			stacked_by_data: 0b // Byte,
+			use_animation: 0 // Int,
+			use_duration: 0 // Int
+		},
+		item_tags: [] // List,
+		minecraft:bundle_interaction: { // Compound
+			num_viewable_slots: 12 // Int
+		},
+		minecraft:max_stack_size: { // Compound
+			value: 1b // Byte
+		},
+		minecraft:storage_item: { // Compound
+			allow_nested_storage_items: 1b // Byte,
+			allowed_items: [] // List,
+			banned_items: [ // List<Compound>
+				{ // Compound
+					name: "minecraft:shulker_box" // String
+				},
+				{ // Compound
+					name: "minecraft:undyed_shulker_box" // String
+				}
+			],
+			max_slots: 64 // Int
+		},
+		minecraft:storage_weight_limit: { // Compound
+			max_weight_limit: 64 // Int
+		},
+		minecraft:storage_weight_modifier: { // Compound
+			weight_in_storage_item: 4 // Int
+		}
+	}
+}

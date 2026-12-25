@@ -1,0 +1,57 @@
+{
+  "blockTags": [
+    "minecraft:is_pickaxe_item_destructible"
+  ],
+  "components": {
+    "minecraft:destructible_by_mining": {
+      "value": 0.75
+    },
+    "minecraft:destruction_particles": {
+      "particle_count": 100,
+      "texture": "",
+      "tint_method": "none"
+    },
+    "minecraft:geometry": {
+      "bone_visibility": {},
+      "culling": "",
+      "culling_layer": "minecraft:culling_layer.undefined",
+      "culling_shape": "",
+      "identifier": "minecraft:geometry.full_block",
+      "ignoreGeometryForIsSolid": 0,
+      "isV1Fullblock": 0,
+      "needsLegacyTopRotation": 0,
+      "useBlockTypeLightAbsorption": 0,
+      "uv_lock": 0
+    },
+    "minecraft:light_dampening": {
+      "lightLevel": 15
+    },
+    "minecraft:material_instances": {
+      "mappings": {},
+      "materials": {
+        "*": {
+          "ambient_occlusion": 1,
+          "packed_bools": 5,
+          "render_method": "opaque",
+          "texture": "polished_calcite_bricks",
+          "tint_method": "none"
+        }
+      }
+    },
+    "minecraft:redstone_conductivity": {
+      "allowsWireToStepDown": 1,
+      "redstoneConductor": 1
+    }
+  },
+  "menu_category": {
+    "category": "construction",
+    "group": "",
+    "is_hidden_in_commands": 0
+  },
+  "molangVersion": 13,
+  "vanilla_block_data": {
+    "block_id": 1535,
+    "material": "solid",
+    "requires_correct_tool_for_drops": 1
+  }
+}

@@ -1,0 +1,57 @@
+{ // Compound
+	blockTags: [ // List<String>
+		"minecraft:is_shovel_item_destructible" // String
+	],
+	components: { // Compound
+		minecraft:destructible_by_mining: { // Compound
+			value: 0.5f // Float
+		},
+		minecraft:destruction_particles: { // Compound
+			particle_count: 100 // Int,
+			texture: "" // String,
+			tint_method: "none" // String
+		},
+		minecraft:geometry: { // Compound
+			bone_visibility: {} // Compound,
+			culling: "" // String,
+			culling_layer: "minecraft:culling_layer.undefined" // String,
+			culling_shape: "" // String,
+			identifier: "minecraft:geometry.full_block" // String,
+			ignoreGeometryForIsSolid: 0b // Byte,
+			isV1Fullblock: 0b // Byte,
+			needsLegacyTopRotation: 0b // Byte,
+			useBlockTypeLightAbsorption: 0b // Byte,
+			uv_lock: 0b // Byte
+		},
+		minecraft:light_dampening: { // Compound
+			lightLevel: 15b // Byte
+		},
+		minecraft:material_instances: { // Compound
+			mappings: {} // Compound,
+			materials: { // Compound
+				"*": { // Compound
+					ambient_occlusion: 1f // Float,
+					packed_bools: 5b // Byte,
+					render_method: "opaque" // String,
+					texture: "snow_bricks" // String,
+					tint_method: "none" // String
+				}
+			}
+		},
+		minecraft:redstone_conductivity: { // Compound
+			allowsWireToStepDown: 1b // Byte,
+			redstoneConductor: 1b // Byte
+		}
+	},
+	menu_category: { // Compound
+		category: "nature" // String,
+		group: "" // String,
+		is_hidden_in_commands: 0b // Byte
+	},
+	molangVersion: 13 // Int,
+	vanilla_block_data: { // Compound
+		block_id: 1516 // Int,
+		material: "solid" // String,
+		requires_correct_tool_for_drops: 1b // Byte
+	}
+}

@@ -1,0 +1,48 @@
+{
+  "blockTags": [
+    "minecraft:is_shears_item_destructible"
+  ],
+  "components": {
+    "minecraft:destructible_by_mining": {
+      "value": 0.8
+    },
+    "minecraft:destruction_particles": {
+      "particle_count": 48,
+      "texture": "",
+      "tint_method": "none"
+    },
+    "minecraft:liquid_detection": {
+      "detectionRules": [
+        {
+          "canContainLiquid": 1,
+          "liquidType": "water",
+          "onLiquidTouches": "blocking",
+          "stopsLiquidFromDirection": 0,
+          "use_liquid_clipping": 0
+        }
+      ]
+    },
+    "minecraft:redstone_conductivity": {
+      "allowsWireToStepDown": 1,
+      "redstoneConductor": 0
+    },
+    "minecraft:support": {
+      "shape": "stair"
+    }
+  },
+  "menu_category": {
+    "category": "construction",
+    "group": "minecraft:itemGroup.name.stairs",
+    "is_hidden_in_commands": 0
+  },
+  "molangVersion": 13,
+  "vanilla_block_data": {
+    "block_archetype": {
+      "base_block": "minecraft:red_wool",
+      "type": "stair_block"
+    },
+    "block_id": 1404,
+    "material": "solid",
+    "translucency": 0.8
+  }
+}

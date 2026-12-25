@@ -1,0 +1,19 @@
+{ // Compound
+	components: { // Compound
+		minecraft:food: { // Compound
+			can_always_eat: 1b // Byte,
+			cooldown_time: 20 // Int,
+			cooldown_type: "chorusfruit" // String,
+			nutrition: 4 // Int,
+			on_use_action: 0 // Int,
+			on_use_range: [ // List<Float>
+				8f // Float,
+				8f // Float,
+				8f // Float
+			],
+			saturation_modifier: 0.3f // Float,
+			using_converts_to: "" // String
+		},
+		minecraft:use_duration: 32 // Int
+	}
+}

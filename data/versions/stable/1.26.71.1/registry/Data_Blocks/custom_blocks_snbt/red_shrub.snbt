@@ -1,0 +1,92 @@
+{ // Compound
+	components: { // Compound
+		minecraft:collision_box: { // Compound
+			boxes: [] // List,
+			enabled: 0b // Byte,
+			shape: "" // String,
+			useVoxelShapes: 0b // Byte
+		},
+		minecraft:connection_rule: { // Compound
+			accepts_connections_from: "none" // String,
+			enabled_directions: [ // List<String>
+				"south" // String,
+				"north" // String,
+				"east" // String,
+				"west" // String
+			]
+		},
+		minecraft:destructible_by_mining: { // Compound
+			value: 0f // Float
+		},
+		minecraft:destruction_particles: { // Compound
+			particle_count: 48 // Int,
+			texture: "" // String,
+			tint_method: "none" // String
+		},
+		minecraft:geometry: { // Compound
+			bone_visibility: {} // Compound,
+			culling: "" // String,
+			culling_layer: "minecraft:culling_layer.undefined" // String,
+			culling_shape: "" // String,
+			identifier: "minecraft:geometry.cross" // String,
+			ignoreGeometryForIsSolid: 0b // Byte,
+			isV1Fullblock: 0b // Byte,
+			needsLegacyTopRotation: 0b // Byte,
+			useBlockTypeLightAbsorption: 0b // Byte,
+			uv_lock: 0b // Byte
+		},
+		minecraft:liquid_detection: { // Compound
+			detectionRules: [ // List<Compound>
+				{ // Compound
+					canContainLiquid: 0b // Byte,
+					liquidType: "water" // String,
+					onLiquidTouches: "popped" // String,
+					stopsLiquidFromDirection: 0b // Byte,
+					use_liquid_clipping: 0b // Byte
+				}
+			]
+		},
+		minecraft:material_instances: { // Compound
+			mappings: {} // Compound,
+			materials: { // Compound
+				"*": { // Compound
+					ambient_occlusion: 0f // Float,
+					packed_bools: 5b // Byte,
+					render_method: "alpha_test_single_sided" // String,
+					texture: "red_shrub" // String,
+					tint_method: "none" // String
+				}
+			}
+		},
+		minecraft:precipitation_interactions: { // Compound
+			precipitation_behavior: "snowlogging" // String
+		},
+		minecraft:replaceable: {} // Compound,
+		minecraft:selection_box: { // Compound
+			enabled: 1b // Byte,
+			origin: [ // List<Float>
+				-8f // Float,
+				0f // Float,
+				-8f // Float
+			],
+			size: [ // List<Float>
+				16f // Float,
+				16f // Float,
+				16f // Float
+			]
+		}
+	},
+	menu_category: { // Compound
+		category: "nature" // String,
+		group: "" // String,
+		is_hidden_in_commands: 0b // Byte
+	},
+	molangVersion: 13 // Int,
+	vanilla_block_data: { // Compound
+		block_archetype: { // Compound
+			type: "bush_block" // String
+		},
+		block_id: 1403 // Int,
+		material: "plant" // String
+	}
+}
