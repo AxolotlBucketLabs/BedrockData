@@ -1,0 +1,13 @@
+{
+    "title": "AddActorPacket",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/AddActorPacket.json",
+    "x-format-version": "MISSING VERSION",
+    "x-minecraft-version": "1.27.0-beta.22",
+    "x-protocol-version": 2272,
+    "$ref": "./AddActorPacketPayload.json",
+    "$metaProperties": {
+        "[cereal:packet]": 13,
+        "[cereal:packet_details]": "Newly created entities on server use AddActorPacket to notify clients that they exist."
+    }
+}

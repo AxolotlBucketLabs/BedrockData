@@ -1,0 +1,8 @@
+{
+    "title": "Enchantment Power Transmitter",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/server/block_components/1.26.60/Enchantment%20Power%20Transmitter.json",
+    "x-format-version": "1.26.60",
+    "x-minecraft-version": "1.27.0-beta.22",
+    "type": "boolean"
+}
