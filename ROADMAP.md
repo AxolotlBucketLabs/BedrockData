@@ -10,13 +10,15 @@ The compatibility export is a separate output. The existing BDS snapshots remain
 
 The pinned stable candidate builds reproducibly and passes the local
 translation, manipulation and Golem connection checks described in
-[the compatibility guide](docs/easyedit.md). The candidate is unpublished.
+[the compatibility guide](docs/easyedit.md). The stable export is published on
+[`easyedit-v3.1`](https://github.com/AxolotlBucketLabs/BedrockData/tree/easyedit-v3.1)
+and integrated through [EasyEdit PR 1](https://github.com/AxolotlBucketLabs/EasyEdit/pull/1).
 The [runtime comparison](docs/easyedit-differential.json) records differences
 against the same-version reference, 2,121 intentional reverse fallbacks and
 61 documented reverse recoveries.
 BedrockEngineeringSuite verifies protocol and serialized schematic behavior.
 Retail-client visual inspection, unresolved mappings and historical behavior
-remain open. The EasyEdit default has not changed. The historical inventory
+remain open. The EasyEdit default now uses the stable BedrockData index. The historical inventory
 contains nine pinned archives and two blocked versions.
 
 ## Compatibility scope
@@ -63,23 +65,23 @@ Validate every file against the target consumer. Compare with EasyEdit-Data only
 ## 4. Publish an index and versioned data
 
 - [x] Generate `dataRepo.json` with a cache version, `latest`, exact block state version keys and URLs for all seven files. Obtain the state version from the target server's data contract.
-- [ ] Publish a generated `easyedit-v3.1` branch with the index and seven files at its root for use as the `resources/repo` submodule. Include provenance and license notices with the export.
-- [ ] Give each published data revision durable URLs, for example through versioned release assets. Keep older URLs available when the branch advances and avoid replacing published bytes under the same revision.
-- [ ] Upload the data files before updating the rolling index. Download and verify every indexed file before promoting the index and branch. Change the cache version when the indexed data changes.
+- [x] Publish a generated `easyedit-v3.1` branch with the index and seven files at its root for use as the `resources/repo` submodule. Include provenance and license notices with the export.
+- [x] Give each published data revision versioned URLs. Keep older URLs available when the branch advances and avoid replacing published bytes under the same revision.
+- [x] Upload the data files before updating the rolling index. Download and verify every indexed file before promoting the index and branch. Change the cache version when the indexed data changes.
 - [x] Keep stable and preview selection explicit. The pinned candidate contains only the stable version.
 
 Verify that a clean checkout can read the bundled files and that the target plugin can download the same data through the index. Test exact-version selection and fallback separately.
 
 ## 5. Integrate with AxolotlBucketLabs/EasyEdit
 
-- [ ] Change `resources/repo` in `.gitmodules` to BedrockData and pin a verified export commit. Update the submodule branch setting to `easyedit-v3.1`.
-- [ ] Change the default `data-source` to the published BedrockData index after it is available. Preserve operator configuration and document how existing installations can opt in.
+- [x] Change `resources/repo` in `.gitmodules` to BedrockData and pin a verified export commit. Update the submodule branch setting to `easyedit-v3.1`.
+- [x] Change the default `data-source` to the published BedrockData index after it is available. Preserve operator configuration and document how existing installations can opt in.
 - [x] Run `tests/conversion-data.php`, `tests/item-conversion.php`, `tests/repo-manifest.php` and `tests/offline-repo-version.php` with the pinned Axolotl-PM checkout.
 - [x] Add behavior tests for both block conversion directions, tile data, legacy IDs, item damage, rotation, mirroring and tag lookup. Test representative states and documented exceptions.
 - [x] Test unavailable URLs and invalid data. Update the plugin to fall back to a coherent bundled dataset.
 - [x] Build the PHAR with DevTools and verify its bundled resources. Run schematic import and export on a disposable Axolotl-PM server with downloads enabled and disabled.
 - [x] Before switching the default, connect BedrockEngineeringSuite to the disposable server. Verify reconnection, schematic rotation and mirroring, serialized block entities and container items in all data modes. Record the suite and server versions and remaining visual limitations.
-- [ ] Update the plugin documentation and CI to use the verified source. Remove obsolete links to the former data repository after migration.
+- [x] Update the plugin documentation and CI to use the verified source. Remove obsolete links to the former data repository after migration.
 
 Promote the plugin change only after the bundled and online paths pass against the same target revision and the recorded suite evidence matches. Existing tests cover selected cases, so record any remaining runtime gaps.
 

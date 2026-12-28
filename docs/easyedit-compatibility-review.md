@@ -3,7 +3,7 @@
 The [comparison summary](easyedit-differential.json) covers the pinned target
 and the same block state version from EasyEdit-Data. The
 [suite record](easyedit-suite-validation.json) covers the exact candidate and
-integration patches. The proposed release scope is the pinned stable target.
+integration patches. The published release scope is the pinned stable target.
 
 The comparison found no lost outputs among states the reference could decode.
 Both implementations could not decode 5,032 palette states. Of the 3,859 changed

@@ -27,5 +27,5 @@ This is an early collection foundation, not yet a drop-in replacement for the re
 See `docs/source-coverage.md` before treating a dataset as complete for a consumer.
 
 The [EasyEdit compatibility guide](docs/easyedit.md) describes the reproducible
-review export, integration patches and BedrockEngineeringSuite checks. The
-default EasyEdit source remains unchanged until the reviewed export is published.
+stable export, integration patches and BedrockEngineeringSuite checks.
+EasyEdit now defaults to the published BedrockData index.
