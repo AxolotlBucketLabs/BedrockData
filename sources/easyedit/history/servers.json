@@ -1,0 +1,51 @@
+{
+  "repository": "https://github.com/axolotl-pm/PocketMine-MP.git",
+  "schemaVersion": 1,
+  "versions": {
+    "1.19.80.11": {
+      "blockStateSourceSha256": "2a2798d76e20188b4ffcce1fd02dd807eb3f9131f5d5b3ac55515c4b01a551f1",
+      "commit": "b16cc69974d4e805d21e6328ab77c0e17cd7116d",
+      "tag": "5.0.0"
+    },
+    "1.20.0.33": {
+      "blockStateSourceSha256": "0283a23043e7b4d0ecb05b9d988ac003118a420116b3e4a3fd47a99713dad16b",
+      "commit": "4a3b17546823fa2c220ddc3b19291700a7aded78",
+      "tag": "5.1.1"
+    },
+    "1.20.10.32": {
+      "blockStateSourceSha256": "e38d5ff7b077f22565c4ddb1d7d277c364a8d52bf3c80b5bc382d10515f5f341",
+      "commit": "d630b3af7bbdd5754dedd1ca4dd6e486fd3012ef",
+      "tag": "5.3.0"
+    },
+    "1.20.30.50": {
+      "blockStateSourceSha256": "9e0adf72f1069f1d9cfc182af40b3f1c59a3e765db1d5558b8a210d51cacc9f3",
+      "commit": "338bb3fe6d70f093fc8dc01d1d3c3b4b3656fcf8",
+      "tag": "5.6.0"
+    },
+    "1.20.40.3": {
+      "blockStateSourceSha256": "8fa6b26d547de564ea9132f933859022dc1b59ff8141f21c5b898de8613f6bc5",
+      "commit": "22b9e70372ff1c766a7c90af7ef1ecdcc6d920d1",
+      "tag": "5.7.0"
+    },
+    "1.20.50.1": {
+      "blockStateSourceSha256": "b6ea48319ef1e49d664708401b32f06ccc36fbf4bb205be8afd5833d5262412e",
+      "commit": "46307973e33e569e3730117a6a0a976c11438fe5",
+      "tag": "5.9.0"
+    },
+    "1.20.60.1": {
+      "blockStateSourceSha256": "63965f2521bbaafe68c59088e53a761bef68a8018185686d31b1adc4aec6fce4",
+      "commit": "ce8fecc6ecd62433d28090f4bae1b5cb3e6b9710",
+      "tag": "5.11.0"
+    },
+    "1.20.70.4": {
+      "blockStateSourceSha256": "4c280bfe7437727f3b3e29c5dea6fe11f71172171cdbffb1a3abf8c82d8f3bbe",
+      "commit": "f193a990b0bae8892637cb7fb2bdf862c8a1a759",
+      "tag": "5.13.0"
+    },
+    "1.20.80.3": {
+      "blockStateSourceSha256": "befe91177c815701d072111b70cfe22ad7f52e9ce61a1f44a6af4a1ed068129c",
+      "commit": "d273ccf87ca2e7ac52b4c6091576336930720edc",
+      "tag": "5.15.0"
+    }
+  }
+}

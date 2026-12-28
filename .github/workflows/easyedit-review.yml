@@ -1,0 +1,207 @@
+name: Review generated EasyEdit mappings
+
+on:
+  workflow_run:
+    workflows: ["Collect Bedrock data"]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - scripts/easyedit/**
+      - sources/easyedit/**
+      - integration/easyedit/**
+      - tests/easyedit/**
+      - docs/easyedit-differential.json
+      - docs/easyedit-suite-validation.json
+      - .github/workflows/easyedit-review.yml
+  pull_request:
+    paths:
+      - scripts/easyedit/**
+      - sources/easyedit/**
+      - integration/easyedit/**
+      - tests/easyedit/**
+      - docs/easyedit-differential.json
+      - docs/easyedit-suite-validation.json
+      - .github/workflows/easyedit-review.yml
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish only if the recorded suite evidence and review match
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: easyedit-review-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  coverage:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       github.repository == 'AxolotlBucketLabs/BedrockData')
+    runs-on: ubuntu-24.04
+    outputs:
+      covered: ${{ steps.result.outputs.covered }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event_name == 'workflow_run'
+        with:
+          ref: latest-stable
+          path: .collected-stable
+          persist-credentials: false
+      - name: Check collected versions against pinned inputs
+        id: result
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [[ "$EVENT" == workflow_run ]]; then
+            python3 scripts/easyedit/report_coverage.py --catalog .collected-stable/catalog/versions.json
+          else
+            python3 scripts/easyedit/history.py verify
+            echo 'covered=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check upstream release versions
+        if: github.event_name == 'workflow_run'
+        continue-on-error: true
+        run: python3 scripts/easyedit/check_upstream.py
+  review:
+    needs: coverage
+    if: needs.coverage.outputs.covered == 'true'
+    runs-on: ubuntu-24.04
+    outputs:
+      publish: ${{ steps.gate.outputs.publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Determine whether a reviewed publication was requested
+        id: gate
+        env:
+          REQUESTED: ${{ inputs.publish }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/heads/main && "$GITHUB_REPOSITORY" == AxolotlBucketLabs/BedrockData ]] &&
+            { [[ "$REQUESTED" == true ]] || { [[ "$GITHUB_EVENT_NAME" == push ]] && [[ -f sources/easyedit/approval.json ]]; }; }; then
+            echo 'publish=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'publish=false' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.x'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: axolotl-pm/setup-php-action@b8c3f9add4f2ad4a5e2624a1112aba899ee8db0e # 1.0.0
+        with:
+          php-version: '8.4'
+          pm-version-major: '5'
+          install-path: .php-bin
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: axolotl-pm/PocketMine-MP
+          ref: 6f76778a7bed75ca75046d2f0c185bef1ed59ae9
+          path: .axolotl-pm-check
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: AxolotlBucketLabs/EasyEdit
+          ref: f7f4b5c93c01976d5f61e90ab240a8c6318c2746
+          path: .easyedit-check
+          persist-credentials: false
+      - name: Prepare and check the review bundle
+        env:
+          AXOLOTL_PM_DIR: ${{ github.workspace }}/.axolotl-pm-check
+        run: |
+          set -euo pipefail
+          composer install --working-dir=.axolotl-pm-check --no-interaction --prefer-dist --no-scripts
+          python scripts/easyedit/history.py check-target --server .axolotl-pm-check --plugin .easyedit-check
+          lock=sources/easyedit/geyser-26.3-1.26.70.json
+          python scripts/easyedit/prepare_inputs.py --lock "$lock" --output "$RUNNER_TEMP/inputs" \
+            --java java --axolotl-pm .axolotl-pm-check
+          for name in first second; do
+            python scripts/easyedit/build_candidate.py --inputs "$RUNNER_TEMP/inputs" --lock "$lock" \
+              --output "$RUNNER_TEMP/$name"
+          done
+          diff -r "$RUNNER_TEMP/first" "$RUNNER_TEMP/second"
+          python scripts/easyedit/verify_suite.py --source "$RUNNER_TEMP/first"
+          python scripts/easyedit/report_coverage.py --candidate "$RUNNER_TEMP/first"
+          python scripts/easyedit/verify_integration_local.py --plugin .easyedit-check --source "$RUNNER_TEMP/first"
+          git -C .easyedit-check apply "$GITHUB_WORKSPACE/integration/easyedit/canonical-tile-names.patch"
+          git -C .easyedit-check apply "$GITHUB_WORKSPACE/integration/easyedit/coherent-dataset.patch"
+          git -C .easyedit-check apply "$GITHUB_WORKSPACE/integration/easyedit/legacy-item-name.patch"
+          php -d memory_limit=1G tests/easyedit/verify_dataset.php .axolotl-pm-check .easyedit-check "$RUNNER_TEMP/first"
+          python scripts/easyedit/generate.py --source "$RUNNER_TEMP/first" --allow-unverified \
+            --output "$RUNNER_TEMP/export" --public-base-url https://example.org/easyedit
+          mkdir -p .easyedit-check/resources/repo
+          cp -R "$RUNNER_TEMP/export/." .easyedit-check/resources/repo/
+          for test in conversion-data item-conversion repo-manifest offline-repo-version; do
+            php ".easyedit-check/tests/$test.php"
+          done
+          (cd .easyedit-check && php -d memory_limit=2G "$AXOLOTL_PM_DIR/vendor/bin/phpstan.phar" analyse -c phpstan.neon --no-progress)
+          php -d memory_limit=1G tests/easyedit/verify_translations.php .axolotl-pm-check .easyedit-check \
+            "$RUNNER_TEMP/first" "$RUNNER_TEMP/inputs/geyser-blocks.json"
+          php -d memory_limit=1G tests/easyedit/verify_manipulation.php .axolotl-pm-check .easyedit-check \
+            "$RUNNER_TEMP/first" "$RUNNER_TEMP/inputs/palette.json"
+          php -d memory_limit=1G tests/easyedit/verify_compatibility_rules.php .axolotl-pm-check .easyedit-check \
+            "$RUNNER_TEMP/first" sources/easyedit/rules/1.21.60.33.json \
+            sources/easyedit/rules/reverse-fallbacks-1.21.60.33.json \
+            sources/easyedit/rules/reverse-recoveries-1.21.60.33.json
+          php -d memory_limit=1G tests/easyedit/compare_reference.php .axolotl-pm-check .easyedit-check \
+            sources/easyedit/1.21.60.33 "$RUNNER_TEMP/first" "$RUNNER_TEMP/inputs/geyser-blocks.json" \
+            "$RUNNER_TEMP/inputs/palette.json" "$RUNNER_TEMP/reference-differences.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          python scripts/easyedit/summarize_reference.py --report "$RUNNER_TEMP/reference-differences.json" \
+            --output "$RUNNER_TEMP/reference-summary.json"
+          diff -u docs/easyedit-differential.json "$RUNNER_TEMP/reference-summary.json"
+          echo 'Review checks passed. Recorded suite evidence and an approved reference review are required before promotion.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: easyedit-reference-differences
+          path: ${{ runner.temp }}/reference-differences.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Validate the recorded suite evidence and review
+        if: steps.gate.outputs.publish == 'true'
+        run: |
+          python scripts/easyedit/promote.py --source "$RUNNER_TEMP/first" \
+            --approval sources/easyedit/approval.json --output "$RUNNER_TEMP/approved-export" \
+            --public-base-url https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit-v3.1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: steps.gate.outputs.publish == 'true'
+        with:
+          name: reviewed-easyedit-candidate
+          path: ${{ runner.temp }}/first
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: review
+    if: needs.review.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.x'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: reviewed-easyedit-candidate
+          path: ${{ runner.temp }}/candidate
+      - name: Publish the reviewed export
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/easyedit/publish.sh "$RUNNER_TEMP/candidate" sources/easyedit/approval.json

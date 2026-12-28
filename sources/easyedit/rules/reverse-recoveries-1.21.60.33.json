@@ -1,0 +1,253 @@
+{
+  "comparisonCandidateSha256": "8df7409c8b463735069e0dcc35a18c58a537c59dd663c93deea4165d2087f403",
+  "comparisonReportSha256": "13e2948ae5b04edfbb807c02924beba0d5315e21dbf1da0134bf9c4d0d570c17",
+  "referenceRevision": "270c97608f713689001679b6f7fb610060737169",
+  "schemaVersion": 1,
+  "stateVersion": "1.21.60.33",
+  "states": {
+    "minecraft:brown_mushroom_block[huge_mushroom_bits=10]": {
+      "javaState": "minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=false,west=true]",
+      "reason": "Preserve the reference face properties using the current Java mushroom stem state."
+    },
+    "minecraft:brown_mushroom_block[huge_mushroom_bits=15]": {
+      "javaState": "minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]",
+      "reason": "Preserve the reference face properties using the current Java mushroom stem state."
+    },
+    "minecraft:flowing_lava[liquid_depth=0]": {
+      "javaState": "minecraft:lava[level=0]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:flowing_water[liquid_depth=0]": {
+      "javaState": "minecraft:water[level=0]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:invisible_bedrock": {
+      "javaState": "minecraft:barrier[waterlogged=false]",
+      "reason": "Use a barrier for the Bedrock invisible barrier block, matching the reference."
+    },
+    "minecraft:lava[liquid_depth=10]": {
+      "javaState": "minecraft:lava[level=10]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:lava[liquid_depth=11]": {
+      "javaState": "minecraft:lava[level=11]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:lava[liquid_depth=12]": {
+      "javaState": "minecraft:lava[level=12]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:lava[liquid_depth=13]": {
+      "javaState": "minecraft:lava[level=13]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:lava[liquid_depth=14]": {
+      "javaState": "minecraft:lava[level=14]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:lava[liquid_depth=15]": {
+      "javaState": "minecraft:lava[level=15]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:lava[liquid_depth=1]": {
+      "javaState": "minecraft:lava[level=1]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:lava[liquid_depth=2]": {
+      "javaState": "minecraft:lava[level=2]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:lava[liquid_depth=3]": {
+      "javaState": "minecraft:lava[level=3]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:lava[liquid_depth=4]": {
+      "javaState": "minecraft:lava[level=4]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:lava[liquid_depth=5]": {
+      "javaState": "minecraft:lava[level=5]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:lava[liquid_depth=6]": {
+      "javaState": "minecraft:lava[level=6]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:lava[liquid_depth=7]": {
+      "javaState": "minecraft:lava[level=7]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:lava[liquid_depth=8]": {
+      "javaState": "minecraft:lava[level=8]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:lava[liquid_depth=9]": {
+      "javaState": "minecraft:lava[level=9]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:portal[portal_axis=unknown]": {
+      "javaState": "minecraft:nether_portal[axis=x]",
+      "reason": "Use the Java x axis when the Bedrock portal axis is unknown."
+    },
+    "minecraft:powered_comparator[minecraft:cardinal_direction=east,output_lit_bit=false,output_subtract_bit=false]": {
+      "javaState": "minecraft:comparator[facing=east,mode=compare,powered=false]",
+      "reason": "Preserve facing, mode and power using the current Java comparator state. Bedrock lighting and block names can differ."
+    },
+    "minecraft:powered_comparator[minecraft:cardinal_direction=east,output_lit_bit=false,output_subtract_bit=true]": {
+      "javaState": "minecraft:comparator[facing=east,mode=subtract,powered=false]",
+      "reason": "Preserve facing, mode and power using the current Java comparator state. Bedrock lighting and block names can differ."
+    },
+    "minecraft:powered_comparator[minecraft:cardinal_direction=north,output_lit_bit=false,output_subtract_bit=false]": {
+      "javaState": "minecraft:comparator[facing=north,mode=compare,powered=false]",
+      "reason": "Preserve facing, mode and power using the current Java comparator state. Bedrock lighting and block names can differ."
+    },
+    "minecraft:powered_comparator[minecraft:cardinal_direction=north,output_lit_bit=false,output_subtract_bit=true]": {
+      "javaState": "minecraft:comparator[facing=north,mode=subtract,powered=false]",
+      "reason": "Preserve facing, mode and power using the current Java comparator state. Bedrock lighting and block names can differ."
+    },
+    "minecraft:powered_comparator[minecraft:cardinal_direction=south,output_lit_bit=false,output_subtract_bit=false]": {
+      "javaState": "minecraft:comparator[facing=south,mode=compare,powered=false]",
+      "reason": "Preserve facing, mode and power using the current Java comparator state. Bedrock lighting and block names can differ."
+    },
+    "minecraft:powered_comparator[minecraft:cardinal_direction=south,output_lit_bit=false,output_subtract_bit=true]": {
+      "javaState": "minecraft:comparator[facing=south,mode=subtract,powered=false]",
+      "reason": "Preserve facing, mode and power using the current Java comparator state. Bedrock lighting and block names can differ."
+    },
+    "minecraft:powered_comparator[minecraft:cardinal_direction=west,output_lit_bit=false,output_subtract_bit=false]": {
+      "javaState": "minecraft:comparator[facing=west,mode=compare,powered=false]",
+      "reason": "Preserve facing, mode and power using the current Java comparator state. Bedrock lighting and block names can differ."
+    },
+    "minecraft:powered_comparator[minecraft:cardinal_direction=west,output_lit_bit=false,output_subtract_bit=true]": {
+      "javaState": "minecraft:comparator[facing=west,mode=subtract,powered=false]",
+      "reason": "Preserve facing, mode and power using the current Java comparator state. Bedrock lighting and block names can differ."
+    },
+    "minecraft:red_mushroom_block[huge_mushroom_bits=10]": {
+      "javaState": "minecraft:mushroom_stem[down=false,east=true,north=true,south=true,up=false,west=true]",
+      "reason": "Preserve the reference face properties using the current Java mushroom stem state."
+    },
+    "minecraft:red_mushroom_block[huge_mushroom_bits=15]": {
+      "javaState": "minecraft:mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]",
+      "reason": "Preserve the reference face properties using the current Java mushroom stem state."
+    },
+    "minecraft:structure_block[structure_block_type=export]": {
+      "javaState": "minecraft:structure_block[mode=save]",
+      "reason": "Map the unsupported Bedrock structure mode to the nearest Java mode."
+    },
+    "minecraft:structure_block[structure_block_type=invalid]": {
+      "javaState": "minecraft:structure_block[mode=data]",
+      "reason": "Map the unsupported Bedrock structure mode to the nearest Java mode."
+    },
+    "minecraft:sweet_berry_bush[growth=4]": {
+      "javaState": "minecraft:sweet_berry_bush[age=3]",
+      "reason": "Clamp the Bedrock growth value to the maximum Java age."
+    },
+    "minecraft:sweet_berry_bush[growth=5]": {
+      "javaState": "minecraft:sweet_berry_bush[age=3]",
+      "reason": "Clamp the Bedrock growth value to the maximum Java age."
+    },
+    "minecraft:sweet_berry_bush[growth=6]": {
+      "javaState": "minecraft:sweet_berry_bush[age=3]",
+      "reason": "Clamp the Bedrock growth value to the maximum Java age."
+    },
+    "minecraft:sweet_berry_bush[growth=7]": {
+      "javaState": "minecraft:sweet_berry_bush[age=3]",
+      "reason": "Clamp the Bedrock growth value to the maximum Java age."
+    },
+    "minecraft:underwater_torch[torch_facing_direction=top]": {
+      "javaState": "minecraft:torch",
+      "reason": "Use a Java torch for the unsupported underwater torch, matching the reference."
+    },
+    "minecraft:unpowered_comparator[minecraft:cardinal_direction=east,output_lit_bit=true,output_subtract_bit=false]": {
+      "javaState": "minecraft:comparator[facing=east,mode=compare,powered=true]",
+      "reason": "Preserve facing, mode and power using the current Java comparator state. Bedrock lighting and block names can differ."
+    },
+    "minecraft:unpowered_comparator[minecraft:cardinal_direction=east,output_lit_bit=true,output_subtract_bit=true]": {
+      "javaState": "minecraft:comparator[facing=east,mode=subtract,powered=true]",
+      "reason": "Preserve facing, mode and power using the current Java comparator state. Bedrock lighting and block names can differ."
+    },
+    "minecraft:unpowered_comparator[minecraft:cardinal_direction=north,output_lit_bit=true,output_subtract_bit=false]": {
+      "javaState": "minecraft:comparator[facing=north,mode=compare,powered=true]",
+      "reason": "Preserve facing, mode and power using the current Java comparator state. Bedrock lighting and block names can differ."
+    },
+    "minecraft:unpowered_comparator[minecraft:cardinal_direction=north,output_lit_bit=true,output_subtract_bit=true]": {
+      "javaState": "minecraft:comparator[facing=north,mode=subtract,powered=true]",
+      "reason": "Preserve facing, mode and power using the current Java comparator state. Bedrock lighting and block names can differ."
+    },
+    "minecraft:unpowered_comparator[minecraft:cardinal_direction=south,output_lit_bit=true,output_subtract_bit=false]": {
+      "javaState": "minecraft:comparator[facing=south,mode=compare,powered=true]",
+      "reason": "Preserve facing, mode and power using the current Java comparator state. Bedrock lighting and block names can differ."
+    },
+    "minecraft:unpowered_comparator[minecraft:cardinal_direction=south,output_lit_bit=true,output_subtract_bit=true]": {
+      "javaState": "minecraft:comparator[facing=south,mode=subtract,powered=true]",
+      "reason": "Preserve facing, mode and power using the current Java comparator state. Bedrock lighting and block names can differ."
+    },
+    "minecraft:unpowered_comparator[minecraft:cardinal_direction=west,output_lit_bit=true,output_subtract_bit=false]": {
+      "javaState": "minecraft:comparator[facing=west,mode=compare,powered=true]",
+      "reason": "Preserve facing, mode and power using the current Java comparator state. Bedrock lighting and block names can differ."
+    },
+    "minecraft:unpowered_comparator[minecraft:cardinal_direction=west,output_lit_bit=true,output_subtract_bit=true]": {
+      "javaState": "minecraft:comparator[facing=west,mode=subtract,powered=true]",
+      "reason": "Preserve facing, mode and power using the current Java comparator state. Bedrock lighting and block names can differ."
+    },
+    "minecraft:water[liquid_depth=10]": {
+      "javaState": "minecraft:water[level=10]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:water[liquid_depth=11]": {
+      "javaState": "minecraft:water[level=11]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:water[liquid_depth=12]": {
+      "javaState": "minecraft:water[level=12]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:water[liquid_depth=13]": {
+      "javaState": "minecraft:water[level=13]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:water[liquid_depth=14]": {
+      "javaState": "minecraft:water[level=14]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:water[liquid_depth=15]": {
+      "javaState": "minecraft:water[level=15]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:water[liquid_depth=1]": {
+      "javaState": "minecraft:water[level=1]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:water[liquid_depth=2]": {
+      "javaState": "minecraft:water[level=2]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:water[liquid_depth=3]": {
+      "javaState": "minecraft:water[level=3]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:water[liquid_depth=4]": {
+      "javaState": "minecraft:water[level=4]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:water[liquid_depth=5]": {
+      "javaState": "minecraft:water[level=5]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:water[liquid_depth=6]": {
+      "javaState": "minecraft:water[level=6]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:water[liquid_depth=7]": {
+      "javaState": "minecraft:water[level=7]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:water[liquid_depth=8]": {
+      "javaState": "minecraft:water[level=8]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    },
+    "minecraft:water[liquid_depth=9]": {
+      "javaState": "minecraft:water[level=9]",
+      "reason": "Preserve the liquid level in Java. The reverse target can encode to a different flowing block name."
+    }
+  }
+}
