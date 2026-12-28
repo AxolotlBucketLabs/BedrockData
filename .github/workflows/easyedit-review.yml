@@ -15,6 +15,15 @@ on:
       - docs/easyedit-differential.json
       - docs/easyedit-suite-validation.json
       - .github/workflows/easyedit-review.yml
+  pull_request:
+    paths:
+      - scripts/easyedit/**
+      - sources/easyedit/**
+      - integration/easyedit/**
+      - tests/easyedit/**
+      - docs/easyedit-differential.json
+      - docs/easyedit-suite-validation.json
+      - .github/workflows/easyedit-review.yml
   workflow_dispatch:
     inputs:
       publish:
