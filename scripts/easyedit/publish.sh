@@ -8,7 +8,7 @@ fi
 
 candidate=$1
 approval=$2
-branch=easyedit-v3.1
+branch=easyedit
 checkout=$(mktemp -d "$RUNNER_TEMP/easyedit-branch.XXXXXX")
 output="$RUNNER_TEMP/easyedit-export"
 git -C "$checkout" init --initial-branch="$branch"
@@ -49,6 +49,16 @@ fi
 python scripts/easyedit/verify_published.py --index "$output/dataRepo.json"
 cp -R "$output/." "$checkout/"
 git -C "$checkout" add --all
-if git -C "$checkout" diff --cached --quiet; then exit 0; fi
-git -C "$checkout" commit -m 'Publish reviewed EasyEdit index'
-git -C "$checkout" push origin "HEAD:refs/heads/$branch"
+if ! git -C "$checkout" diff --cached --quiet; then
+  git -C "$checkout" commit -m 'Publish reviewed EasyEdit index'
+  git -C "$checkout" push origin "HEAD:refs/heads/$branch"
+fi
+
+# Keep old URLs usable while the legacy branch is present. Never force a divergent mirror.
+legacy=easyedit-v3.1
+if git -C "$checkout" ls-remote --exit-code --heads origin "$legacy" >/dev/null; then
+  git -C "$checkout" push origin "HEAD:refs/heads/$legacy"
+else
+  status=$?
+  if [[ "$status" -ne 2 ]]; then exit "$status"; fi
+fi

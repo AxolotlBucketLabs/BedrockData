@@ -3,11 +3,17 @@
 BedrockData can build a review export for the pinned
 [AxolotlBucketLabs/EasyEdit](https://github.com/AxolotlBucketLabs/EasyEdit)
 and [Axolotl-PM](https://github.com/axolotl-pm/PocketMine-MP) revisions.
-The [stable export](https://github.com/AxolotlBucketLabs/BedrockData/tree/easyedit-v3.1)
+The [stable export](https://github.com/AxolotlBucketLabs/BedrockData/tree/easyedit)
 is published and integrated through
 [EasyEdit PR 1](https://github.com/AxolotlBucketLabs/EasyEdit/pull/1).
 The default source now points to the BedrockData index.
 See [ROADMAP.md](../ROADMAP.md) for the remaining work.
+
+The published index is now available on `easyedit`. The former
+`easyedit-v3.1` branch remains a compatibility mirror for older installations.
+The publisher advances it after verifying the new index. Both branches retain
+previously published version directories. Remove the legacy branch only after
+clients using its URL have migrated.
 
 ## Sources and contract
 
@@ -261,8 +267,8 @@ and never publishes it. The synthetic check does not establish runtime acceptanc
 ## Rollback
 
 Keep the previous index and its immutable version directories. To roll back
-an index promotion, revert the commit that changed the root index on
-`easyedit-v3.1` and verify the restored index with
+an index promotion, restore the root index on
+`easyedit`, verify it, and advance the legacy mirror if it still exists. Verify the index with
 `scripts/easyedit/verify_published.py`. Keep the staged version directories
 available for clients that already downloaded their URLs. For the plugin,
 revert the migration commit to restore its previous submodule pin and
@@ -310,7 +316,7 @@ schematic appearance, container contents after reconnect, historical behavior,
 preview versions and unclassified tile behavior still require verification.
 The published default covers the pinned stable version. Existing operator
 configuration remains unchanged. To opt in, set `data-source` to
-`https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit-v3.1/dataRepo.json`
+`https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit/dataRepo.json`
 and enable `download-data` in the existing configuration, then restart the server.
 Historical versions are not in the published index. Operators who need them
 can retain their previous data source.

@@ -16,7 +16,7 @@ import prepare_integration
 import promote
 import verify_published
 
-BASE = "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit-v3.1"
+BASE = "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit"
 
 
 def git(directory: Path, *args: str) -> bytes:
@@ -36,7 +36,7 @@ def verify(plugin: Path, source: Path) -> None:
         provenance = generate.build(source, published, BASE, allow_unverified=True, approval=review)
         promote.attach_reports(source, published, provenance)
         (published / ".gitattributes").write_text("* -text\n", encoding="utf-8", newline="\n")
-        git(published, "init", "--initial-branch=easyedit-v3.1")
+        git(published, "init", "--initial-branch=easyedit")
         git(published, "config", "core.autocrlf", "false")
         git(published, "config", "user.name", "Local fixture")
         git(published, "config", "user.email", "fixture@example.invalid")
@@ -47,7 +47,7 @@ def verify(plugin: Path, source: Path) -> None:
 
         def local_git(directory, *args):
             if args and args[0] == "ls-remote":
-                return (commit + "\trefs/heads/easyedit-v3.1\n").encode()
+                return (commit + "\trefs/heads/easyedit\n").encode()
             return real_git(directory, *args)
 
         def local_fetch(url, *args, **kwargs):
@@ -60,7 +60,7 @@ def verify(plugin: Path, source: Path) -> None:
             prepare_integration.prepare(plugin, published, source, approval, output)
         migration = output.read_bytes()
         if b"diff --git a/README.md b/README.md" not in migration or \
-                b"https://github.com/AxolotlBucketLabs/BedrockData/tree/easyedit-v3.1" not in migration:
+                b"https://github.com/AxolotlBucketLabs/BedrockData/tree/easyedit" not in migration:
             raise ValueError("Migration does not update the plugin README")
         clean = root / "clean"
         subprocess.run(["git", "clone", "--quiet", "--no-hardlinks", str(plugin), str(clean)], check=True)

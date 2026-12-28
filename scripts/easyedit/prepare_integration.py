@@ -15,7 +15,7 @@ from promote import PATCHES, ROOT, verify_approval
 from verify_published import verify
 
 REPOSITORY = "https://github.com/AxolotlBucketLabs/BedrockData.git"
-BRANCH = "easyedit-v3.1"
+BRANCH = "easyedit"
 INDEX_URL = f"https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/{BRANCH}/dataRepo.json"
 
 
@@ -65,7 +65,7 @@ def prepare(plugin: Path, published: Path, source: Path, approval_path: Path, ou
         if original.count(old) != 1:
             raise ValueError("Could not locate the expected default data source")
         old_docs = b"https://github.com/platz1de/EasyEdit-Data/tree/format-v3.1"
-        new_docs = b"https://github.com/AxolotlBucketLabs/BedrockData/tree/easyedit-v3.1"
+        new_docs = b"https://github.com/AxolotlBucketLabs/BedrockData/tree/easyedit"
         config.write_bytes(original.replace(old, INDEX_URL.encode()).replace(old_docs, new_docs))
         readme = work / "README.md"
         text = readme.read_bytes()

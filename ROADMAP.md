@@ -11,7 +11,7 @@ The compatibility export is a separate output. The existing BDS snapshots remain
 The pinned stable candidate builds reproducibly and passes the local
 translation, manipulation and Golem connection checks described in
 [the compatibility guide](docs/easyedit.md). The stable export is published on
-[`easyedit-v3.1`](https://github.com/AxolotlBucketLabs/BedrockData/tree/easyedit-v3.1)
+[`easyedit`](https://github.com/AxolotlBucketLabs/BedrockData/tree/easyedit)
 and integrated through [EasyEdit PR 1](https://github.com/AxolotlBucketLabs/EasyEdit/pull/1).
 The [runtime comparison](docs/easyedit-differential.json) records differences
 against the same-version reference, 2,121 intentional reverse fallbacks and
@@ -65,7 +65,7 @@ Validate every file against the target consumer. Compare with EasyEdit-Data only
 ## 4. Publish an index and versioned data
 
 - [x] Generate `dataRepo.json` with a cache version, `latest`, exact block state version keys and URLs for all seven files. Obtain the state version from the target server's data contract.
-- [x] Publish a generated `easyedit-v3.1` branch with the index and seven files at its root for use as the `resources/repo` submodule. Include provenance and license notices with the export.
+- [x] Publish a generated `easyedit` branch with the index and seven files at its root for use as the `resources/repo` submodule. Include provenance and license notices with the export.
 - [x] Give each published data revision versioned URLs. Keep older URLs available when the branch advances and avoid replacing published bytes under the same revision.
 - [x] Upload the data files before updating the rolling index. Download and verify every indexed file before promoting the index and branch. Change the cache version when the indexed data changes.
 - [x] Keep stable and preview selection explicit. The pinned candidate contains only the stable version.
@@ -74,7 +74,7 @@ Verify that a clean checkout can read the bundled files and that the target plug
 
 ## 5. Integrate with AxolotlBucketLabs/EasyEdit
 
-- [x] Change `resources/repo` in `.gitmodules` to BedrockData and pin a verified export commit. Update the submodule branch setting to `easyedit-v3.1`.
+- [x] Change `resources/repo` in `.gitmodules` to BedrockData and pin a verified export commit. Update the submodule branch setting to `easyedit`.
 - [x] Change the default `data-source` to the published BedrockData index after it is available. Preserve operator configuration and document how existing installations can opt in.
 - [x] Run `tests/conversion-data.php`, `tests/item-conversion.php`, `tests/repo-manifest.php` and `tests/offline-repo-version.php` with the pinned Axolotl-PM checkout.
 - [x] Add behavior tests for both block conversion directions, tile data, legacy IDs, item damage, rotation, mirroring and tag lookup. Test representative states and documented exceptions.

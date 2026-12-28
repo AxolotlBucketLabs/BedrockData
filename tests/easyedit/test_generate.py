@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SPEC = importlib.util.spec_from_file_location("easyedit_generate", ROOT / "scripts/easyedit/generate.py")
 generator = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(generator)
-BASE_URL = "https://example.org/easyedit-v3.1"
+BASE_URL = "https://example.org/easyedit"
 
 
 class ExportTests(unittest.TestCase):

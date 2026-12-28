@@ -174,7 +174,7 @@ jobs:
         run: |
           python scripts/easyedit/promote.py --source "$RUNNER_TEMP/first" \
             --approval sources/easyedit/approval.json --output "$RUNNER_TEMP/approved-export" \
-            --public-base-url https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit-v3.1
+            --public-base-url https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: steps.gate.outputs.publish == 'true'
         with:
