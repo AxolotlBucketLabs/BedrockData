@@ -1,0 +1,226 @@
+diff --git a/src/platz1de/EasyEdit/utils/RepoDataset.php b/src/platz1de/EasyEdit/utils/RepoDataset.php
+new file mode 100644
+index 00000000..b0fabb8c
+--- /dev/null
++++ b/src/platz1de/EasyEdit/utils/RepoDataset.php
+@@ -0,0 +1,69 @@
++<?php
++
++namespace platz1de\EasyEdit\utils;
++
++use pocketmine\utils\InternetException;
++
++/** Load and validate a complete dataset before activating any of its files. */
++final class RepoDataset
++{
++	public const FILES = [
++		"java-to-bedrock", "bedrock-to-java", "legacy-conversion-map", "item-conversion-map",
++		"bedrock-defaults", "manipulation-data", "block-tags"
++	];
++
++	/**
++	 * @param array<array-key, mixed> $urls
++	 * @param callable(string, string): string $read
++	 * @return array<string, string>
++	 */
++	public static function load(array $urls, callable $read): array
++	{
++		$files = [];
++		foreach (self::FILES as $name) {
++			if (!isset($urls[$name]) || !is_string($urls[$name])) {
++				throw new InternetException("Missing data URL for $name");
++			}
++			$data = $read($name, $urls[$name]);
++			try {
++				$decoded = MixedUtils::decodeJson($data, 32);
++			} catch (\UnexpectedValueException) {
++				throw new InternetException("Invalid data file $name");
++			}
++			if ($decoded === [] || !self::validEntries($name, $decoded)) {
++				throw new InternetException("Invalid entries in $name");
++			}
++			$files[$name] = $data;
++		}
++		return $files;
++	}
++
++	/** @param array<array-key, mixed> $entries */
++	private static function validEntries(string $name, array $entries): bool
++	{
++		foreach ($entries as $key => $value) {
++			if (!is_string($key)) {
++				return false;
++			}
++			$valid = match ($name) {
++				"java-to-bedrock", "bedrock-to-java" => is_array($value) &&
++					(!isset($value["identifier"]) || (is_array($value["identifier"]) && is_array($value["mapping"] ?? null))) &&
++					(!isset($value["name"]) || is_string($value["name"])),
++				"legacy-conversion-map" => preg_match('/^\d+:\d+$/D', $key) === 1 &&
++					is_string($value) && str_starts_with($value, "minecraft:"),
++				"item-conversion-map" => is_array($value) && is_string($value["name"] ?? null) &&
++					is_int($value["damage"] ?? null),
++				"bedrock-defaults" => is_array($value) && count(array_filter($value, "is_string")) === count($value),
++				"block-tags" => is_array($value) && array_is_list($value) &&
++					count(array_filter($value, "is_string")) === count($value),
++				"manipulation-data" => is_array($value) &&
++					array_diff(array_keys($value), ["rotate", "flip-x", "flip-y", "flip-z"]) === [],
++				default => false
++			};
++			if (!$valid) {
++				return false;
++			}
++		}
++		return true;
++	}
++}
+diff --git a/src/platz1de/EasyEdit/utils/RepoManager.php b/src/platz1de/EasyEdit/utils/RepoManager.php
+index 94cc8480..60a66b87 100644
+--- a/src/platz1de/EasyEdit/utils/RepoManager.php
++++ b/src/platz1de/EasyEdit/utils/RepoManager.php
+@@ -11,20 +11,13 @@ class RepoManager
+ {
+ 	private const CACHE_PREFIX = "repo_cache_";
+ 
+-	/**
+-	 * @var array<string, mixed>
+-	 */
+-	private static array $repoData;
+-	private static bool $available = false;
+-	private static string $cacheVersion = "";
++	/** @var array<string, string> */
++	private static array $files = [];
+ 	private static int $version = 0;
+ 
+ 	public static function init(string $repo): void
+ 	{
+-		// Bundled conversion files have their own version even when downloads are disabled or fail.
+-		self::$available = false;
+-		self::$repoData = [];
+-		self::$cacheVersion = "";
++		self::$files = [];
+ 		$bundled = self::getJson("dataRepo", 4);
+ 		$current = BlockStateData::current("dummy", [])->getVersionAsString();
+ 		$latest = $bundled["latest"] ?? null;
+@@ -33,81 +26,61 @@ class RepoManager
+ 			throw new UnexpectedValueException("Bundled dataRepo is missing its state version");
+ 		}
+ 		self::$version = isset($bundled[$current]) ? BlockStateData::CURRENT_VERSION : $bundledVersion;
+-
+-		if ($repo !== "") {
+-			try {
+-				$repoData = MixedUtils::decodeJson(MixedUtils::downloadData($repo), 4); //leave room for more complex structures later on
+-				[$urls, $stateVersion, $cacheVersion, $fallback] = RepoManifest::select($repoData, $current, BlockStateData::CURRENT_VERSION);
+-				self::$repoData = $urls;
+-				self::$version = $stateVersion;
+-				if ($fallback) {
+-					EditThread::getInstance()->getLogger()->notice("Couldn't find data for this pocketmine version, using latest (" . (new BlockStateData("dummy", [], self::$version))->getVersionAsString() . ")");
+-				}
+-				self::$available = true;
+-
+-				if (ConfigManager::useCache()) {
+-					self::$cacheVersion = $cacheVersion . "-" . (new BlockStateData("dummy", [], self::$version))->getVersionAsString();
+-					$cache = scandir(ConfigManager::getCachePath());
+-					if ($cache !== false) {
+-						foreach (array_diff($cache, ['.', '..']) as $file) {
+-							//only delete files that are known to us
+-							if (str_starts_with($file, self::CACHE_PREFIX) && !str_ends_with($file, "_" . self::$cacheVersion . ".json")) {
+-								EditThread::getInstance()->getLogger()->debug("Deleting old cache file " . $file);
+-								unlink(ConfigManager::getCachePath() . $file);
+-							}
+-						}
+-					}
+-				}
+-			} catch (InternetException $e) {
+-				EditThread::getInstance()->getLogger()->error("Failed to load repo data: " . $e->getMessage());
+-			}
++		if ($repo === "") {
++			return;
+ 		}
+-	}
+ 
+-	/**
+-	 * @param string $file
+-	 * @param int    $depth
+-	 * @return array<string, mixed>
+-	 */
+-	public static function getJson(string $file, int $depth): array
+-	{
+-		if (self::$available) {
++		try {
++			$manifest = MixedUtils::decodeJson(MixedUtils::downloadData($repo), 4);
++			[$urls, $version, $cacheVersion, $fallback] = RepoManifest::select($manifest, $current, BlockStateData::CURRENT_VERSION);
++			$cacheKey = $cacheVersion . "-" . (new BlockStateData("dummy", [], $version))->getVersionAsString();
++			$files = null;
+ 			if (ConfigManager::useCache()) {
+-				$cache = self::CACHE_PREFIX . $file . "_" . self::$cacheVersion . ".json";
+-				if (is_file(ConfigManager::getCachePath() . $cache)) {
++				$cached = [];
++				foreach (RepoDataset::FILES as $name) {
++					$path = ConfigManager::getCachePath() . self::CACHE_PREFIX . $name . "_" . $cacheKey . ".json";
++					if (!is_file($path) || ($data = file_get_contents($path)) === false) {
++						$cached = [];
++						break;
++					}
++					$cached[$name] = $data;
++				}
++				if ($cached !== []) {
+ 					try {
+-						return MixedUtils::decodeJson((string) file_get_contents(ConfigManager::getCachePath() . $cache), $depth);
+-					} catch (InternetException $e) {
+-						EditThread::getInstance()->getLogger()->warning("Failed to read cache " . $cache . ": " . $e->getMessage());
+-						unlink(ConfigManager::getCachePath() . $cache);
++						$files = RepoDataset::load($urls, static fn(string $name, string $url): string => $cached[$name]);
++					} catch (InternetException) {
++						// An incomplete or invalid cache must be replaced as a whole.
+ 					}
+ 				}
+ 			}
+-			try {
+-				$url = self::$repoData[$file] ?? null;
+-				if (is_string($url)) {
+-					$data = MixedUtils::downloadData($url);
+-					if (ConfigManager::useCache()) {
+-						EditThread::getInstance()->getLogger()->debug("Caching " . $file . " to " . ConfigManager::getCachePath() . self::CACHE_PREFIX . $file . "_" . self::$cacheVersion . ".json");
+-						file_put_contents(ConfigManager::getCachePath() . self::CACHE_PREFIX . $file . "_" . self::$cacheVersion . ".json", $data);
++			if ($files === null) {
++				$files = RepoDataset::load($urls, static fn(string $name, string $url): string => MixedUtils::downloadData($url));
++				if (ConfigManager::useCache()) {
++					foreach ($files as $name => $data) {
++						file_put_contents(ConfigManager::getCachePath() . self::CACHE_PREFIX . $name . "_" . $cacheKey . ".json", $data);
+ 					}
+-					return MixedUtils::decodeJson($data, $depth);
+ 				}
+-				EditThread::getInstance()->getLogger()->error("Repo data does not contain $file");
+-			} catch (InternetException $e) {
+-				EditThread::getInstance()->getLogger()->warning("Failed to download datafile " . $file . ": " . $e->getMessage());
+ 			}
++			self::$files = $files;
++			self::$version = $version;
++			if ($fallback) {
++				EditThread::getInstance()->getLogger()->notice("Using latest conversion data for a different server version");
++			}
++		} catch (InternetException $e) {
++			EditThread::getInstance()->getLogger()->warning("Using bundled conversion data: " . $e->getMessage());
+ 		}
++	}
+ 
+-		$path = ConfigManager::getResourcePath() . "/repo/$file.json";
+-		if (!is_file($path)) {
+-			throw new UnexpectedValueException("Missing bundled EasyEdit data file: $path. Initialize resources/repo or use a complete PHAR.");
++	/** @return array<string, mixed> */
++	public static function getJson(string $file, int $depth): array
++	{
++		if (isset(self::$files[$file])) {
++			return MixedUtils::decodeJson(self::$files[$file], $depth);
+ 		}
+-		$data = file_get_contents($path);
+-		if ($data === false) {
+-			throw new UnexpectedValueException("Couldn't read fallback datafile " . $file);
++		$path = ConfigManager::getResourcePath() . "/repo/$file.json";
++		if (!is_file($path) || ($data = file_get_contents($path)) === false) {
++			throw new UnexpectedValueException("Missing bundled EasyEdit data file: $path");
+ 		}
+-
+ 		return MixedUtils::decodeJson($data, $depth);
+ 	}
+ 

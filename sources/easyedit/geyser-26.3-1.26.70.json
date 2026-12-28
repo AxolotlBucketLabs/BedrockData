@@ -1,0 +1,44 @@
+{
+  "bdsVersion": "1.26.70.3",
+  "blockStateVersion": "1.21.60.33",
+  "javaVersion": "26.3",
+  "localRules": {
+    "path": "sources/easyedit/rules/1.21.60.33.json",
+    "sha256": "25c0f9a1a2d716044100086b03684c2bed572fb40c13b549f1e47b48a2595d1a"
+  },
+  "reverseFallbacks": {
+    "path": "sources/easyedit/rules/reverse-fallbacks-1.21.60.33.json",
+    "sha256": "39494c585e580b73911b4679cbf1f3249f3b478aa801e91cf1c7462a8a3f1b11"
+  },
+  "reverseRecoveries": {
+    "path": "sources/easyedit/rules/reverse-recoveries-1.21.60.33.json",
+    "sha256": "20ffa3dbc0245dbfb7c89309bf88b99e96ddd991db7ed13da5e7976dc192e4c5"
+  },
+  "schemaVersion": 1,
+  "sha256": {
+    "bdsAddon": "418d24ab92bfca063f940f508160ea6f55e9b6bd450e13df82888a0907f68828",
+    "bdsArchive": "fcefa0439b64d9a425ee376783e3345cebda82aee02124cf5595ce14c604213a",
+    "canonicalPalette": "51dd86845922794a3973aeed9b84a88be596b048255757dd9f880112aac9c9d6",
+    "geyserArchive": "5b47d9e34fb2a4b89258f5330ab1768b722c375a2496e647788f2b76b4916d8d",
+    "geyserBlocks": "7f4ade890fc79c0a13e27cfbe5e0b5821ade9082be3a68e38300e973b57fa3b8",
+    "geyserItems": "89ec17a95b005e5dac170d7834a18da79952c914e8f29201f6fe9a1cdb992179",
+    "javaBlockTags": "e54d7609fc0f02d8d48f3534feb276baebc7029eeb03e9a5b49287cf35cf78ae",
+    "javaLegacy": "0d7aec9a3107a62e322f8839ea2b96d24e2945c461c7aa29c6a77f854609a2e9",
+    "javaReport": "7a0de8aaf7b04d00c40b8ffdc4cfe75184cff2e821d336a020573201867105a4",
+    "palette": "5b60859ea80933bb54cafc5cfb38bdfda5acc6117a78c73cdab7ea2a0e9f7b9a"
+  },
+  "sources": {
+    "bedrockArchive": "https://github.com/AxolotlBucketLabs/BedrockData/releases/download/stable-1.26.70.3/bedrockdata-stable-1.26.70.3.zip",
+    "bedrockSnapshot": "https://github.com/AxolotlBucketLabs/BedrockData/releases/tag/stable-1.26.70.3",
+    "canonicalPalette": "https://raw.githubusercontent.com/axolotl-pm/BedrockData/f02aa5bd4d07417e04e51f51ab0f21a7b6785263/canonical_block_states.nbt",
+    "geyser": "https://github.com/GeyserMC/mappings-generator/releases/tag/3.0.0-build.1",
+    "geyserArchive": "https://github.com/GeyserMC/mappings-generator/releases/download/3.0.0-build.1/mappings-v3.0.0-full.zip",
+    "javaLegacy": "https://raw.githubusercontent.com/PrismarineJS/minecraft-data/0472b895985a7be903a86dfd8ce814c1edb8d8d2/data/pc/common/legacy.json",
+    "javaServer": "https://piston-data.mojang.com/v1/objects/33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c/server.jar",
+    "javaServerSha1": "33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c"
+  },
+  "targets": {
+    "axolotlPm": "6f76778a7bed75ca75046d2f0c185bef1ed59ae9",
+    "easyEdit": "f7f4b5c93c01976d5f61e90ab240a8c6318c2746"
+  }
+}

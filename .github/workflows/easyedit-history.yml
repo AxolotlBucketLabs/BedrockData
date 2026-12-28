@@ -1,0 +1,44 @@
+name: Verify historical EasyEdit data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.x'
+      - uses: axolotl-pm/setup-php-action@b8c3f9add4f2ad4a5e2624a1112aba899ee8db0e # 1.0.0
+        with:
+          php-version: '8.4'
+          pm-version-major: '5'
+          install-path: .php-bin
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: AxolotlBucketLabs/EasyEdit
+          ref: f7f4b5c93c01976d5f61e90ab240a8c6318c2746
+          path: .easyedit-check
+          persist-credentials: false
+      - name: Check historical libraries
+        run: |
+          set -euo pipefail
+          for patch in canonical-tile-names coherent-dataset legacy-item-name; do
+            git -C .easyedit-check apply "$GITHUB_WORKSPACE/integration/easyedit/$patch.patch"
+          done
+          python scripts/easyedit/verify_historical.py --prepare \
+            --servers "$RUNNER_TEMP/historical-servers" --plugin .easyedit-check \
+            --output "$RUNNER_TEMP/history-validation.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: easyedit-history-validation
+          path: ${{ runner.temp }}/history-validation.json
+          if-no-files-found: error
+          retention-days: 7

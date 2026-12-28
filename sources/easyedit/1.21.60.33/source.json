@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "kind": "upstream-seed",
+  "repository": "https://github.com/platz1de/EasyEdit-Data",
+  "revision": "270c97608f713689001679b6f7fb610060737169",
+  "stateVersion": "1.21.60.33",
+  "stateVersionInt": 18168865,
+  "license": "MIT",
+  "files": {
+    "java-to-bedrock.json": "c4840f5b4dc80022c22c04436345682830a88a67fd4f279a86b711d7ad0f3584",
+    "bedrock-to-java.json": "509d190da978b4a79abef777653693071b054a118a4a0948cd6c31b2d9f25296",
+    "legacy-conversion-map.json": "6c5f86d97c8009732331fda3cbe8e77567904c80e7dd5fffc5eae82e90f016e8",
+    "item-conversion-map.json": "9b792fa50614b1525281f9a387afcbc9f2ae7845a5ecc9aad5ad3388849e6aa7",
+    "bedrock-defaults.json": "754d22a2527dd0971020a522b9dfc1cf29f7534cf80c8b71d49d7082ceb57972",
+    "manipulation-data.json": "e9aa95cb69330788eba978887aa8ea667ddb5cba48ca3387ce5f91a811511f41",
+    "block-tags.json": "fb3a0ede792925d54beb73e83e91e83b346e62984c5d427e9b17f124855fcf5e",
+    "dataRepo.json": "cd508835978364ba1152ba5d191550e2cf16abc08b629633b0610c9f42843c0e",
+    "LICENSE": "92bb3db8c537f700e29dfff69d9c99b63dcac772f605816fded1249c7a3505b8"
+  }
+}

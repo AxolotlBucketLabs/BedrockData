@@ -1,0 +1,60 @@
+{
+  "addedTagMembers": 12003,
+  "candidateManifestSha256": "6f489309b84f1750c03531f4fbe3924f6c19d280f7910ae02c5d3f814e3f72c9",
+  "changedTags": 177,
+  "counts": {
+    "forward": {
+      "added": 7799,
+      "changed": 7926,
+      "lost": 0,
+      "same": 19998,
+      "unsupported": 0
+    },
+    "itemForward": {
+      "added": 243,
+      "changed": 1,
+      "lost": 0,
+      "same": 1415,
+      "unsupported": 0
+    },
+    "itemReverse": {
+      "added": 227,
+      "changed": 4,
+      "lost": 0,
+      "same": 1406,
+      "unsupported": 0
+    },
+    "legacy": {
+      "added": 0,
+      "changed": 216,
+      "lost": 0,
+      "same": 1466,
+      "unsupported": 0
+    },
+    "reverse": {
+      "added": 8683,
+      "changed": 3859,
+      "lost": 0,
+      "same": 7473,
+      "unsupported": 5032
+    },
+    "rotation": {
+      "added": 0,
+      "changed": 0,
+      "lost": 0,
+      "same": 58072,
+      "unsupported": 0
+    }
+  },
+  "fullReportSha256": "d69b8a76bc70c002494818a588b30cd60329dd7e28d508f77a07ca017afaea8b",
+  "referenceManifestSha256": "54ff02b9299cb85d27fc251a09bb599466abd598f731bd25b734ac1958993c66",
+  "referenceOnlyReverseStates": [],
+  "referenceRevision": "270c97608f713689001679b6f7fb610060737169",
+  "removedTagMembers": 11,
+  "rotationRulesAdded": 134,
+  "rotationRulesRemoved": [
+    "minecraft:chain"
+  ],
+  "schemaVersion": 1,
+  "scope": "Pinned target translators with current Java inputs and canonical Bedrock palette. Differences require review."
+}

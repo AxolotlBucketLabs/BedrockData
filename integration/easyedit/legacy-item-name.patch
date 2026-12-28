@@ -1,0 +1,26 @@
+diff --git a/src/platz1de/EasyEdit/convert/ItemConvertor.php b/src/platz1de/EasyEdit/convert/ItemConvertor.php
+index 49dca8e..8ab8895 100644
+--- a/src/platz1de/EasyEdit/convert/ItemConvertor.php
++++ b/src/platz1de/EasyEdit/convert/ItemConvertor.php
+@@ -19,6 +19,9 @@ use Throwable;
+ 
+ class ItemConvertor
+ {
++	private const LEGACY_BEDROCK_NAMES = [
++		"minecraft:chain" => "minecraft:iron_chain",
++	];
+ 	/**
+ 	 * @var array<string, array{string, int}>
+ 	 */
+@@ -96,7 +99,10 @@ class ItemConvertor
+ 			return $item;
+ 		}
+ 		try {
+-			$i = self::$itemTranslationJava[$item->getString(SavedItemData::TAG_NAME)][$item->getShort(SavedItemData::TAG_DAMAGE)] ?? null;
++			$name = $item->getString(SavedItemData::TAG_NAME);
++			$damage = $item->getShort(SavedItemData::TAG_DAMAGE);
++			$i = self::$itemTranslationJava[$name][$damage]
++				?? self::$itemTranslationJava[self::LEGACY_BEDROCK_NAMES[$name] ?? $name][$damage] ?? null;
+ 		} catch (Throwable) {
+ 			return null;
+ 		}

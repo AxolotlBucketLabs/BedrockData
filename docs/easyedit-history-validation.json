@@ -1,0 +1,429 @@
+{
+  "auditSha256": "137e6fec80bdd842b26d3985fb595353ad4534c1640ef8ba02c593a6de3d9cf9",
+  "easyEdit": "f7f4b5c93c01976d5f61e90ab240a8c6318c2746",
+  "patchSha256": {
+    "canonical-tile-names.patch": "2b5031c5fb7d63d1948691d5f2059f5afbdc146a46c881e2ba7caa5b084d0241",
+    "coherent-dataset.patch": "6b0205e71c62c5af59137e4ee881146eb6c10c7761a057eee0b3e9138d9e4b35",
+    "legacy-item-name.patch": "db6d78d0c2863e95b24a59c38a73a97ddad75fd1b78dc08682d5159260f23f56"
+  },
+  "schemaVersion": 1,
+  "scope": "Historical server libraries with pinned current EasyEdit translators. Diagnostic differences and errors require review. No live historical server or client was tested.",
+  "serverPinsSha256": "94c1f8b1d17856e67a67fa7bca008a8fea971ad957692f8aa4cedcf204a18a08",
+  "testSha256": "00a6365a3533c3e7c8c00827a9e2f6e031dd1a09de9a88a1d1f50b6d55e97eae",
+  "versions": {
+    "1.19.80.11": {
+      "archiveSha256": "39736c1a9cb6f56a2c12ccb3a2a54da89d3388ab1c31765257fed4199e40f443",
+      "diagnostics": {
+        "itemBedrockRoundTrip": {
+          "different": 0,
+          "errors": 0,
+          "examples": [],
+          "passed": 1228
+        },
+        "legacyRoundTrip": {
+          "different": 8,
+          "errors": 48,
+          "examples": [
+            "50:1: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:2: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:3: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:4: Unknown state \"facing\" for block minecraft:wall_torch",
+            "69:8",
+            "69:9",
+            "69:10",
+            "69:11",
+            "69:12",
+            "69:13",
+            "69:14",
+            "69:15",
+            "75:1: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:2: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:3: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:4: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:1: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:2: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:3: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:4: Unknown state \"facing\" for block minecraft:redstone_wall_torch"
+          ],
+          "passed": 1626
+        },
+        "rotationDefaultCycles": {
+          "different": 0,
+          "errors": 0,
+          "examples": [],
+          "passed": 242
+        }
+      },
+      "representativeChecksPassed": true,
+      "serverCommit": "b16cc69974d4e805d21e6328ab77c0e17cd7116d"
+    },
+    "1.20.0.33": {
+      "archiveSha256": "7da9614d7a79c4eea56821c5f1c0fa0ada13a49ec4247d60bf3bc2c16c3cf982",
+      "diagnostics": {
+        "itemBedrockRoundTrip": {
+          "different": 0,
+          "errors": 0,
+          "examples": [],
+          "passed": 1255
+        },
+        "legacyRoundTrip": {
+          "different": 8,
+          "errors": 52,
+          "examples": [
+            "50:1: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:2: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:3: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:4: Unknown state \"facing\" for block minecraft:wall_torch",
+            "69:8",
+            "69:9",
+            "69:10",
+            "69:11",
+            "69:12",
+            "69:13",
+            "69:14",
+            "69:15",
+            "75:1: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:2: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:3: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:4: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:1: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:2: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:3: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:4: Unknown state \"facing\" for block minecraft:redstone_wall_torch"
+          ],
+          "passed": 1622
+        },
+        "rotationDefaultCycles": {
+          "different": 0,
+          "errors": 0,
+          "examples": [],
+          "passed": 269
+        }
+      },
+      "representativeChecksPassed": true,
+      "serverCommit": "4a3b17546823fa2c220ddc3b19291700a7aded78"
+    },
+    "1.20.10.32": {
+      "archiveSha256": "b78b5542f325826191c0a604cdc07c2ce982d525cfc96c9f30318babb0dfb065",
+      "diagnostics": {
+        "itemBedrockRoundTrip": {
+          "different": 0,
+          "errors": 0,
+          "examples": [],
+          "passed": 1255
+        },
+        "legacyRoundTrip": {
+          "different": 8,
+          "errors": 52,
+          "examples": [
+            "50:1: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:2: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:3: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:4: Unknown state \"facing\" for block minecraft:wall_torch",
+            "69:8",
+            "69:9",
+            "69:10",
+            "69:11",
+            "69:12",
+            "69:13",
+            "69:14",
+            "69:15",
+            "75:1: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:2: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:3: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:4: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:1: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:2: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:3: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:4: Unknown state \"facing\" for block minecraft:redstone_wall_torch"
+          ],
+          "passed": 1622
+        },
+        "rotationDefaultCycles": {
+          "different": 0,
+          "errors": 0,
+          "examples": [],
+          "passed": 280
+        }
+      },
+      "representativeChecksPassed": true,
+      "serverCommit": "d630b3af7bbdd5754dedd1ca4dd6e486fd3012ef"
+    },
+    "1.20.30.50": {
+      "archiveSha256": "7f8378f77f6d2c3aac149c0b8a83068eabbfbaba108f61cfb2d06205a233fabc",
+      "diagnostics": {
+        "itemBedrockRoundTrip": {
+          "different": 0,
+          "errors": 0,
+          "examples": [],
+          "passed": 1255
+        },
+        "legacyRoundTrip": {
+          "different": 8,
+          "errors": 52,
+          "examples": [
+            "50:1: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:2: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:3: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:4: Unknown state \"facing\" for block minecraft:wall_torch",
+            "69:8",
+            "69:9",
+            "69:10",
+            "69:11",
+            "69:12",
+            "69:13",
+            "69:14",
+            "69:15",
+            "75:1: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:2: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:3: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:4: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:1: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:2: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:3: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:4: Unknown state \"facing\" for block minecraft:redstone_wall_torch"
+          ],
+          "passed": 1622
+        },
+        "rotationDefaultCycles": {
+          "different": 0,
+          "errors": 0,
+          "examples": [],
+          "passed": 280
+        }
+      },
+      "representativeChecksPassed": true,
+      "serverCommit": "338bb3fe6d70f093fc8dc01d1d3c3b4b3656fcf8"
+    },
+    "1.20.40.3": {
+      "archiveSha256": "45ad5fb64dbe495a32ef34e48ea9eff40c25b5215072ee02bd28490437809b22",
+      "diagnostics": {
+        "itemBedrockRoundTrip": {
+          "different": 0,
+          "errors": 0,
+          "examples": [],
+          "passed": 1255
+        },
+        "legacyRoundTrip": {
+          "different": 8,
+          "errors": 52,
+          "examples": [
+            "50:1: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:2: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:3: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:4: Unknown state \"facing\" for block minecraft:wall_torch",
+            "69:8",
+            "69:9",
+            "69:10",
+            "69:11",
+            "69:12",
+            "69:13",
+            "69:14",
+            "69:15",
+            "75:1: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:2: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:3: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:4: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:1: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:2: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:3: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:4: Unknown state \"facing\" for block minecraft:redstone_wall_torch"
+          ],
+          "passed": 1622
+        },
+        "rotationDefaultCycles": {
+          "different": 0,
+          "errors": 0,
+          "examples": [],
+          "passed": 280
+        }
+      },
+      "representativeChecksPassed": true,
+      "serverCommit": "22b9e70372ff1c766a7c90af7ef1ecdcc6d920d1"
+    },
+    "1.20.50.1": {
+      "archiveSha256": "c2e1a8281bcc1fdf9ff69c8a11402609eeee2ea1839d4c39aead4fb81f84887c",
+      "diagnostics": {
+        "itemBedrockRoundTrip": {
+          "different": 0,
+          "errors": 0,
+          "examples": [],
+          "passed": 1312
+        },
+        "legacyRoundTrip": {
+          "different": 8,
+          "errors": 52,
+          "examples": [
+            "50:1: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:2: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:3: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:4: Unknown state \"facing\" for block minecraft:wall_torch",
+            "69:8",
+            "69:9",
+            "69:10",
+            "69:11",
+            "69:12",
+            "69:13",
+            "69:14",
+            "69:15",
+            "75:1: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:2: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:3: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:4: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:1: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:2: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:3: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:4: Unknown state \"facing\" for block minecraft:redstone_wall_torch"
+          ],
+          "passed": 1622
+        },
+        "rotationDefaultCycles": {
+          "different": 0,
+          "errors": 0,
+          "examples": [],
+          "passed": 302
+        }
+      },
+      "representativeChecksPassed": true,
+      "serverCommit": "46307973e33e569e3730117a6a0a976c11438fe5"
+    },
+    "1.20.60.1": {
+      "archiveSha256": "2959d73162604d5d63b421ce6ba72c84c83f9472bfc31cfde19cceade30de473",
+      "diagnostics": {
+        "itemBedrockRoundTrip": {
+          "different": 0,
+          "errors": 0,
+          "examples": [],
+          "passed": 1312
+        },
+        "legacyRoundTrip": {
+          "different": 8,
+          "errors": 52,
+          "examples": [
+            "50:1: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:2: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:3: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:4: Unknown state \"facing\" for block minecraft:wall_torch",
+            "69:8",
+            "69:9",
+            "69:10",
+            "69:11",
+            "69:12",
+            "69:13",
+            "69:14",
+            "69:15",
+            "75:1: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:2: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:3: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:4: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:1: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:2: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:3: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:4: Unknown state \"facing\" for block minecraft:redstone_wall_torch"
+          ],
+          "passed": 1622
+        },
+        "rotationDefaultCycles": {
+          "different": 0,
+          "errors": 0,
+          "examples": [],
+          "passed": 302
+        }
+      },
+      "representativeChecksPassed": true,
+      "serverCommit": "ce8fecc6ecd62433d28090f4bae1b5cb3e6b9710"
+    },
+    "1.20.70.4": {
+      "archiveSha256": "3e0e74295f3b15c5f42fb11498537b14b5452f76b50a175cf41ffde2fa0215cc",
+      "diagnostics": {
+        "itemBedrockRoundTrip": {
+          "different": 0,
+          "errors": 0,
+          "examples": [],
+          "passed": 1312
+        },
+        "legacyRoundTrip": {
+          "different": 8,
+          "errors": 52,
+          "examples": [
+            "50:1: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:2: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:3: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:4: Unknown state \"facing\" for block minecraft:wall_torch",
+            "69:8",
+            "69:9",
+            "69:10",
+            "69:11",
+            "69:12",
+            "69:13",
+            "69:14",
+            "69:15",
+            "75:1: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:2: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:3: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:4: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:1: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:2: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:3: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:4: Unknown state \"facing\" for block minecraft:redstone_wall_torch"
+          ],
+          "passed": 1622
+        },
+        "rotationDefaultCycles": {
+          "different": 0,
+          "errors": 0,
+          "examples": [],
+          "passed": 313
+        }
+      },
+      "representativeChecksPassed": true,
+      "serverCommit": "f193a990b0bae8892637cb7fb2bdf862c8a1a759"
+    },
+    "1.20.80.3": {
+      "archiveSha256": "87d5e35ed81c3e2c303820f3f307df8c7c1fe6bde9996569367916852abc7578",
+      "diagnostics": {
+        "itemBedrockRoundTrip": {
+          "different": 0,
+          "errors": 0,
+          "examples": [],
+          "passed": 1312
+        },
+        "legacyRoundTrip": {
+          "different": 8,
+          "errors": 52,
+          "examples": [
+            "50:1: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:2: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:3: Unknown state \"facing\" for block minecraft:wall_torch",
+            "50:4: Unknown state \"facing\" for block minecraft:wall_torch",
+            "69:8",
+            "69:9",
+            "69:10",
+            "69:11",
+            "69:12",
+            "69:13",
+            "69:14",
+            "69:15",
+            "75:1: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:2: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:3: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "75:4: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:1: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:2: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:3: Unknown state \"facing\" for block minecraft:redstone_wall_torch",
+            "76:4: Unknown state \"facing\" for block minecraft:redstone_wall_torch"
+          ],
+          "passed": 1622
+        },
+        "rotationDefaultCycles": {
+          "different": 0,
+          "errors": 0,
+          "examples": [],
+          "passed": 313
+        }
+      },
+      "representativeChecksPassed": true,
+      "serverCommit": "d273ccf87ca2e7ac52b4c6091576336930720edc"
+    }
+  }
+}

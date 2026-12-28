@@ -1,0 +1,755 @@
+{
+  "golem": {
+    "identity": {
+      "patchSha256": {
+        "canonical-tile-names.patch": "2b5031c5fb7d63d1948691d5f2059f5afbdc146a46c881e2ba7caa5b084d0241",
+        "coherent-dataset.patch": "6b0205e71c62c5af59137e4ee881146eb6c10c7761a057eee0b3e9138d9e4b35",
+        "legacy-item-name.patch": "db6d78d0c2863e95b24a59c38a73a97ddad75fd1b78dc08682d5159260f23f56"
+      },
+      "pharSha256": "2dd93b2ac9f8c946ecc6ff2b17d16d5943e81cfb30e237facb75e87d5975fffa",
+      "sourceManifestSha256": "6f489309b84f1750c03531f4fbe3924f6c19d280f7910ae02c5d3f814e3f72c9",
+      "suite": "BedrockEngineeringSuite v0.10.0",
+      "suiteSha256": "63c00ea9eb0780d4f698ec8bd146128a10445b0a2f605474b9cba94fdb1ed081",
+      "targets": {
+        "axolotlPm": "6f76778a7bed75ca75046d2f0c185bef1ed59ae9",
+        "easyEdit": "f7f4b5c93c01976d5f61e90ab240a8c6318c2746"
+      }
+    },
+    "limitations": [
+      "Golem does not render the game or verify visual appearance."
+    ],
+    "results": {
+      "fallback": {
+        "clients": [
+          {
+            "attempts": 1,
+            "clientInputPackets": 39,
+            "closed": true,
+            "spawned": true,
+            "transport": "raknet"
+          },
+          {
+            "attempts": 1,
+            "clientInputPackets": 40,
+            "closed": true,
+            "spawned": true,
+            "transport": "raknet"
+          }
+        ],
+        "httpPaths": [
+          "/fallback/dataRepo.json",
+          "/fallback/missing.json",
+          "/fallback/versions/1.21.60.33/898cc787320aad4ce7d5f43d1a847740eda76f94a458365c00dc93be04789302/bedrock-defaults.json",
+          "/fallback/versions/1.21.60.33/898cc787320aad4ce7d5f43d1a847740eda76f94a458365c00dc93be04789302/bedrock-to-java.json",
+          "/fallback/versions/1.21.60.33/898cc787320aad4ce7d5f43d1a847740eda76f94a458365c00dc93be04789302/item-conversion-map.json",
+          "/fallback/versions/1.21.60.33/898cc787320aad4ce7d5f43d1a847740eda76f94a458365c00dc93be04789302/java-to-bedrock.json",
+          "/fallback/versions/1.21.60.33/898cc787320aad4ce7d5f43d1a847740eda76f94a458365c00dc93be04789302/legacy-conversion-map.json",
+          "/fallback/versions/1.21.60.33/898cc787320aad4ce7d5f43d1a847740eda76f94a458365c00dc93be04789302/manipulation-data.json"
+        ]
+      },
+      "offline": {
+        "clients": [
+          {
+            "attempts": 1,
+            "clientInputPackets": 40,
+            "closed": true,
+            "spawned": true,
+            "transport": "raknet"
+          },
+          {
+            "attempts": 1,
+            "clientInputPackets": 39,
+            "closed": true,
+            "spawned": true,
+            "transport": "raknet"
+          }
+        ],
+        "httpPaths": []
+      },
+      "online": {
+        "clients": [
+          {
+            "attempts": 1,
+            "clientInputPackets": 39,
+            "closed": true,
+            "spawned": true,
+            "transport": "raknet"
+          },
+          {
+            "attempts": 1,
+            "clientInputPackets": 40,
+            "closed": true,
+            "spawned": true,
+            "transport": "raknet"
+          }
+        ],
+        "httpPaths": [
+          "/online/dataRepo.json",
+          "/online/versions/1.21.60.33/898cc787320aad4ce7d5f43d1a847740eda76f94a458365c00dc93be04789302/bedrock-defaults.json",
+          "/online/versions/1.21.60.33/898cc787320aad4ce7d5f43d1a847740eda76f94a458365c00dc93be04789302/bedrock-to-java.json",
+          "/online/versions/1.21.60.33/898cc787320aad4ce7d5f43d1a847740eda76f94a458365c00dc93be04789302/block-tags.json",
+          "/online/versions/1.21.60.33/898cc787320aad4ce7d5f43d1a847740eda76f94a458365c00dc93be04789302/item-conversion-map.json",
+          "/online/versions/1.21.60.33/898cc787320aad4ce7d5f43d1a847740eda76f94a458365c00dc93be04789302/java-to-bedrock.json",
+          "/online/versions/1.21.60.33/898cc787320aad4ce7d5f43d1a847740eda76f94a458365c00dc93be04789302/legacy-conversion-map.json",
+          "/online/versions/1.21.60.33/898cc787320aad4ce7d5f43d1a847740eda76f94a458365c00dc93be04789302/manipulation-data.json"
+        ]
+      }
+    },
+    "schemaVersion": 2,
+    "suite": "BedrockEngineeringSuite v0.10.0"
+  },
+  "identity": {
+    "patchSha256": {
+      "canonical-tile-names.patch": "2b5031c5fb7d63d1948691d5f2059f5afbdc146a46c881e2ba7caa5b084d0241",
+      "coherent-dataset.patch": "6b0205e71c62c5af59137e4ee881146eb6c10c7761a057eee0b3e9138d9e4b35",
+      "legacy-item-name.patch": "db6d78d0c2863e95b24a59c38a73a97ddad75fd1b78dc08682d5159260f23f56"
+    },
+    "pharSha256": "2dd93b2ac9f8c946ecc6ff2b17d16d5943e81cfb30e237facb75e87d5975fffa",
+    "sourceManifestSha256": "6f489309b84f1750c03531f4fbe3924f6c19d280f7910ae02c5d3f814e3f72c9",
+    "suite": "BedrockEngineeringSuite v0.10.0",
+    "suiteSha256": "63c00ea9eb0780d4f698ec8bd146128a10445b0a2f605474b9cba94fdb1ed081",
+    "targets": {
+      "axolotlPm": "6f76778a7bed75ca75046d2f0c185bef1ed59ae9",
+      "easyEdit": "f7f4b5c93c01976d5f61e90ab240a8c6318c2746"
+    }
+  },
+  "limitations": [
+    "Golem verifies protocol and serialized schematic data. It does not render the game or verify in-world persistence."
+  ],
+  "schemaVersion": 1,
+  "schematics": {
+    "fallback": {
+      "httpRequests": 8,
+      "identity": {
+        "patchSha256": {
+          "canonical-tile-names.patch": "2b5031c5fb7d63d1948691d5f2059f5afbdc146a46c881e2ba7caa5b084d0241",
+          "coherent-dataset.patch": "6b0205e71c62c5af59137e4ee881146eb6c10c7761a057eee0b3e9138d9e4b35",
+          "legacy-item-name.patch": "db6d78d0c2863e95b24a59c38a73a97ddad75fd1b78dc08682d5159260f23f56"
+        },
+        "pharSha256": "2dd93b2ac9f8c946ecc6ff2b17d16d5943e81cfb30e237facb75e87d5975fffa",
+        "sourceManifestSha256": "6f489309b84f1750c03531f4fbe3924f6c19d280f7910ae02c5d3f814e3f72c9",
+        "suite": "BedrockEngineeringSuite v0.10.0",
+        "suiteSha256": "63c00ea9eb0780d4f698ec8bd146128a10445b0a2f605474b9cba94fdb1ed081",
+        "targets": {
+          "axolotlPm": "6f76778a7bed75ca75046d2f0c185bef1ed59ae9",
+          "easyEdit": "f7f4b5c93c01976d5f61e90ab240a8c6318c2746"
+        }
+      },
+      "mode": "fallback",
+      "schemaVersion": 2,
+      "schematics": {
+        "baseline": {
+          "blocks": [
+            "minecraft:oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:chest[facing=north,type=single,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "height": 1,
+          "items": [
+            [
+              "minecraft:diamond",
+              3
+            ]
+          ],
+          "length": 1,
+          "palette": [
+            "minecraft:chest[facing=north,type=single,waterlogged=false]",
+            "minecraft:oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "tilePositions": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "width": 3
+        },
+        "restored": {
+          "blocks": [
+            "minecraft:oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:chest[facing=north,type=single,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "height": 1,
+          "items": [
+            [
+              "minecraft:diamond",
+              3
+            ]
+          ],
+          "length": 1,
+          "palette": [
+            "minecraft:chest[facing=north,type=single,waterlogged=false]",
+            "minecraft:oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "tilePositions": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "width": 3
+        },
+        "rotated": {
+          "blocks": [
+            "minecraft:oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:chest[facing=east,type=single,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "height": 1,
+          "items": [
+            [
+              "minecraft:diamond",
+              3
+            ]
+          ],
+          "length": 3,
+          "palette": [
+            "minecraft:chest[facing=east,type=single,waterlogged=false]",
+            "minecraft:oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "tilePositions": [
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "width": 1
+        },
+        "tag": {
+          "blocks": [
+            "minecraft:trapped_chest[facing=west,type=single,waterlogged=false]"
+          ],
+          "height": 1,
+          "items": [],
+          "length": 1,
+          "palette": [
+            "minecraft:trapped_chest[facing=west,type=single,waterlogged=false]"
+          ],
+          "tilePositions": [],
+          "width": 1
+        },
+        "transformed": {
+          "blocks": [
+            "minecraft:oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:chest[facing=west,type=single,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "height": 1,
+          "items": [
+            [
+              "minecraft:diamond",
+              3
+            ]
+          ],
+          "length": 3,
+          "palette": [
+            "minecraft:chest[facing=west,type=single,waterlogged=false]",
+            "minecraft:oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "tilePositions": [
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "width": 1
+        },
+        "visual": {
+          "blocks": [
+            "minecraft:oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:red_bed[facing=east,part=foot,occupied=false]",
+            "minecraft:red_bed[facing=east,part=head,occupied=false]",
+            "minecraft:red_banner[rotation=4]",
+            "minecraft:red_wall_banner[facing=east]",
+            "minecraft:blue_shulker_box[facing=up]",
+            "minecraft:potted_dandelion",
+            "minecraft:chest[facing=north,type=single,waterlogged=false]"
+          ],
+          "height": 1,
+          "items": [
+            [
+              "minecraft:diamond",
+              3
+            ]
+          ],
+          "length": 1,
+          "palette": [
+            "minecraft:blue_shulker_box[facing=up]",
+            "minecraft:chest[facing=north,type=single,waterlogged=false]",
+            "minecraft:oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:potted_dandelion",
+            "minecraft:red_banner[rotation=4]",
+            "minecraft:red_bed[facing=east,part=foot,occupied=false]",
+            "minecraft:red_bed[facing=east,part=head,occupied=false]",
+            "minecraft:red_wall_banner[facing=east]"
+          ],
+          "tilePositions": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0
+            ],
+            [
+              7,
+              0,
+              0
+            ]
+          ],
+          "width": 8
+        }
+      },
+      "suite": "BedrockEngineeringSuite v0.10.0"
+    },
+    "offline": {
+      "httpRequests": 0,
+      "identity": {
+        "patchSha256": {
+          "canonical-tile-names.patch": "2b5031c5fb7d63d1948691d5f2059f5afbdc146a46c881e2ba7caa5b084d0241",
+          "coherent-dataset.patch": "6b0205e71c62c5af59137e4ee881146eb6c10c7761a057eee0b3e9138d9e4b35",
+          "legacy-item-name.patch": "db6d78d0c2863e95b24a59c38a73a97ddad75fd1b78dc08682d5159260f23f56"
+        },
+        "pharSha256": "2dd93b2ac9f8c946ecc6ff2b17d16d5943e81cfb30e237facb75e87d5975fffa",
+        "sourceManifestSha256": "6f489309b84f1750c03531f4fbe3924f6c19d280f7910ae02c5d3f814e3f72c9",
+        "suite": "BedrockEngineeringSuite v0.10.0",
+        "suiteSha256": "63c00ea9eb0780d4f698ec8bd146128a10445b0a2f605474b9cba94fdb1ed081",
+        "targets": {
+          "axolotlPm": "6f76778a7bed75ca75046d2f0c185bef1ed59ae9",
+          "easyEdit": "f7f4b5c93c01976d5f61e90ab240a8c6318c2746"
+        }
+      },
+      "mode": "offline",
+      "schemaVersion": 2,
+      "schematics": {
+        "baseline": {
+          "blocks": [
+            "minecraft:oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:chest[facing=north,type=single,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "height": 1,
+          "items": [
+            [
+              "minecraft:diamond",
+              3
+            ]
+          ],
+          "length": 1,
+          "palette": [
+            "minecraft:chest[facing=north,type=single,waterlogged=false]",
+            "minecraft:oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "tilePositions": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "width": 3
+        },
+        "restored": {
+          "blocks": [
+            "minecraft:oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:chest[facing=north,type=single,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "height": 1,
+          "items": [
+            [
+              "minecraft:diamond",
+              3
+            ]
+          ],
+          "length": 1,
+          "palette": [
+            "minecraft:chest[facing=north,type=single,waterlogged=false]",
+            "minecraft:oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "tilePositions": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "width": 3
+        },
+        "rotated": {
+          "blocks": [
+            "minecraft:oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:chest[facing=east,type=single,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "height": 1,
+          "items": [
+            [
+              "minecraft:diamond",
+              3
+            ]
+          ],
+          "length": 3,
+          "palette": [
+            "minecraft:chest[facing=east,type=single,waterlogged=false]",
+            "minecraft:oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "tilePositions": [
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "width": 1
+        },
+        "tag": {
+          "blocks": [
+            "minecraft:chest[facing=south,type=single,waterlogged=false]"
+          ],
+          "height": 1,
+          "items": [],
+          "length": 1,
+          "palette": [
+            "minecraft:chest[facing=south,type=single,waterlogged=false]"
+          ],
+          "tilePositions": [],
+          "width": 1
+        },
+        "transformed": {
+          "blocks": [
+            "minecraft:oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:chest[facing=west,type=single,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "height": 1,
+          "items": [
+            [
+              "minecraft:diamond",
+              3
+            ]
+          ],
+          "length": 3,
+          "palette": [
+            "minecraft:chest[facing=west,type=single,waterlogged=false]",
+            "minecraft:oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "tilePositions": [
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "width": 1
+        },
+        "visual": {
+          "blocks": [
+            "minecraft:oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:red_bed[facing=east,part=foot,occupied=false]",
+            "minecraft:red_bed[facing=east,part=head,occupied=false]",
+            "minecraft:red_banner[rotation=4]",
+            "minecraft:red_wall_banner[facing=east]",
+            "minecraft:blue_shulker_box[facing=up]",
+            "minecraft:potted_dandelion",
+            "minecraft:chest[facing=north,type=single,waterlogged=false]"
+          ],
+          "height": 1,
+          "items": [
+            [
+              "minecraft:diamond",
+              3
+            ]
+          ],
+          "length": 1,
+          "palette": [
+            "minecraft:blue_shulker_box[facing=up]",
+            "minecraft:chest[facing=north,type=single,waterlogged=false]",
+            "minecraft:oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:potted_dandelion",
+            "minecraft:red_banner[rotation=4]",
+            "minecraft:red_bed[facing=east,part=foot,occupied=false]",
+            "minecraft:red_bed[facing=east,part=head,occupied=false]",
+            "minecraft:red_wall_banner[facing=east]"
+          ],
+          "tilePositions": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0
+            ],
+            [
+              7,
+              0,
+              0
+            ]
+          ],
+          "width": 8
+        }
+      },
+      "suite": "BedrockEngineeringSuite v0.10.0"
+    },
+    "online": {
+      "httpRequests": 8,
+      "identity": {
+        "patchSha256": {
+          "canonical-tile-names.patch": "2b5031c5fb7d63d1948691d5f2059f5afbdc146a46c881e2ba7caa5b084d0241",
+          "coherent-dataset.patch": "6b0205e71c62c5af59137e4ee881146eb6c10c7761a057eee0b3e9138d9e4b35",
+          "legacy-item-name.patch": "db6d78d0c2863e95b24a59c38a73a97ddad75fd1b78dc08682d5159260f23f56"
+        },
+        "pharSha256": "2dd93b2ac9f8c946ecc6ff2b17d16d5943e81cfb30e237facb75e87d5975fffa",
+        "sourceManifestSha256": "6f489309b84f1750c03531f4fbe3924f6c19d280f7910ae02c5d3f814e3f72c9",
+        "suite": "BedrockEngineeringSuite v0.10.0",
+        "suiteSha256": "63c00ea9eb0780d4f698ec8bd146128a10445b0a2f605474b9cba94fdb1ed081",
+        "targets": {
+          "axolotlPm": "6f76778a7bed75ca75046d2f0c185bef1ed59ae9",
+          "easyEdit": "f7f4b5c93c01976d5f61e90ab240a8c6318c2746"
+        }
+      },
+      "mode": "online",
+      "schemaVersion": 2,
+      "schematics": {
+        "baseline": {
+          "blocks": [
+            "minecraft:oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:chest[facing=north,type=single,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "height": 1,
+          "items": [
+            [
+              "minecraft:diamond",
+              3
+            ]
+          ],
+          "length": 1,
+          "palette": [
+            "minecraft:chest[facing=north,type=single,waterlogged=false]",
+            "minecraft:oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "tilePositions": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "width": 3
+        },
+        "restored": {
+          "blocks": [
+            "minecraft:oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:chest[facing=north,type=single,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "height": 1,
+          "items": [
+            [
+              "minecraft:diamond",
+              3
+            ]
+          ],
+          "length": 1,
+          "palette": [
+            "minecraft:chest[facing=north,type=single,waterlogged=false]",
+            "minecraft:oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "tilePositions": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "width": 3
+        },
+        "rotated": {
+          "blocks": [
+            "minecraft:oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:chest[facing=east,type=single,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "height": 1,
+          "items": [
+            [
+              "minecraft:diamond",
+              3
+            ]
+          ],
+          "length": 3,
+          "palette": [
+            "minecraft:chest[facing=east,type=single,waterlogged=false]",
+            "minecraft:oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "tilePositions": [
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "width": 1
+        },
+        "tag": {
+          "blocks": [
+            "minecraft:ender_chest[facing=north,waterlogged=false]"
+          ],
+          "height": 1,
+          "items": [],
+          "length": 1,
+          "palette": [
+            "minecraft:ender_chest[facing=north,waterlogged=false]"
+          ],
+          "tilePositions": [],
+          "width": 1
+        },
+        "transformed": {
+          "blocks": [
+            "minecraft:oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:chest[facing=west,type=single,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "height": 1,
+          "items": [
+            [
+              "minecraft:diamond",
+              3
+            ]
+          ],
+          "length": 3,
+          "palette": [
+            "minecraft:chest[facing=west,type=single,waterlogged=false]",
+            "minecraft:oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:stone"
+          ],
+          "tilePositions": [
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "width": 1
+        },
+        "visual": {
+          "blocks": [
+            "minecraft:oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:red_bed[facing=east,part=foot,occupied=false]",
+            "minecraft:red_bed[facing=east,part=head,occupied=false]",
+            "minecraft:red_banner[rotation=4]",
+            "minecraft:red_wall_banner[facing=east]",
+            "minecraft:blue_shulker_box[facing=up]",
+            "minecraft:potted_dandelion",
+            "minecraft:chest[facing=north,type=single,waterlogged=false]"
+          ],
+          "height": 1,
+          "items": [
+            [
+              "minecraft:diamond",
+              3
+            ]
+          ],
+          "length": 1,
+          "palette": [
+            "minecraft:blue_shulker_box[facing=up]",
+            "minecraft:chest[facing=north,type=single,waterlogged=false]",
+            "minecraft:oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]",
+            "minecraft:potted_dandelion",
+            "minecraft:red_banner[rotation=4]",
+            "minecraft:red_bed[facing=east,part=foot,occupied=false]",
+            "minecraft:red_bed[facing=east,part=head,occupied=false]",
+            "minecraft:red_wall_banner[facing=east]"
+          ],
+          "tilePositions": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0
+            ],
+            [
+              7,
+              0,
+              0
+            ]
+          ],
+          "width": 8
+        }
+      },
+      "suite": "BedrockEngineeringSuite v0.10.0"
+    }
+  }
+}

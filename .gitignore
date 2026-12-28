@@ -2,6 +2,7 @@ __pycache__/
 *.py[cod]
 *.exe
 *.zip
+!sources/easyedit/history/*.zip
 .venv/
 data/.staging/
 cmd/registry-dump/.token-cache/

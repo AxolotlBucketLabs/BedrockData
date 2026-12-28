@@ -4,9 +4,17 @@
 *.md text eol=lf
 *.ps1 text eol=lf
 *.py text eol=lf
+*.php text eol=lf
+*.sh text eol=lf
+*.patch text eol=lf
+# Patch context lines contain a leading space before the original indentation.
+integration/easyedit/*.patch whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
 *.sum text eol=lf
 *.yml text eol=lf
 *.yaml text eol=lf
 
 # Preserve exact BDS module bytes because the vanilla exports store their checksums.
 data/versions/**/docs/vanilladata_modules/*.json -text -eol whitespace=cr-at-eol
+
+# The imported EasyEdit seed is checked against the upstream Git blob bytes.
+sources/easyedit/** -text -eol
