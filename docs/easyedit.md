@@ -9,11 +9,6 @@ is published and integrated through
 The default source now points to the BedrockData index.
 See [ROADMAP.md](../ROADMAP.md) for the remaining work.
 
-The published index is available on `easyedit`. Current EasyEdit versions
-replace the former default source URL at runtime. Older installations that
-still use `easyedit-v3.1` must update their plugin or change `data-source` to
-the current URL.
-
 ## Sources and contract
 
 The lock in `sources/easyedit/geyser-26.3-1.26.70.json` identifies Java 26.3,

@@ -52,10 +52,12 @@
     },
     "phpStan": "passed",
     "publicRelease": {
-      "bedrockDataBranch": "easyedit-v3.1",
-      "bedrockDataCommit": "c955513c4c81e1a85aa2da00587845381cc465f8",
-      "bedrockDataWorkflow": "https://github.com/AxolotlBucketLabs/BedrockData/actions/runs/52284230289",
+      "bedrockDataBranch": "easyedit",
+      "bedrockDataCommit": "60d19de95495e0f13a111767ef3b20633fa04538",
+      "bedrockDataWorkflow": "https://github.com/AxolotlBucketLabs/BedrockData/actions/runs/52290024391",
       "defaultRuntime": {
+        "testedBedrockDataCommit": "c955513c4c81e1a85aa2da00587845381cc465f8",
+        "testedEasyEditCommit": "980aeccd1f34ae0b43b3685e4b52180d649d5e6e",
         "cachedFilesVerified": 7,
         "golemConnections": 2,
         "pharSha256": "bcfbc4441edf59a270daf16432cddde807ab45855360768189673f19c1097ad7",
