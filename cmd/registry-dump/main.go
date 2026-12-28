@@ -23,6 +23,7 @@ import (
 	"github.com/sandertv/gophertunnel/minecraft/auth"
 	"github.com/sandertv/gophertunnel/minecraft/nbt"
 	"github.com/sandertv/gophertunnel/minecraft/protocol"
+	"github.com/sandertv/gophertunnel/minecraft/protocol/login"
 	"github.com/sandertv/gophertunnel/minecraft/protocol/packet"
 	"golang.org/x/oauth2"
 )
@@ -132,7 +133,8 @@ func main() {
 			fatalf("server reports Bedrock %s protocol %d, but Gophertunnel %s supports Bedrock %s protocol %d", serverVersion, serverProtocol, gophertunnelVersion(), protocol.CurrentVersion, protocol.CurrentProtocol)
 		}
 	}
-	dialer := minecraft.Dialer{}
+	// Axolotl-PM requires a valid arm size and skin colour during login.
+	dialer := minecraft.Dialer{ClientData: login.ClientData{ArmSize: "wide", SkinColour: "#000000"}}
 	if *useAuth {
 		if refreshToken := strings.TrimSpace(os.Getenv(microsoftRefreshTokenEnvironmentVariable)); refreshToken != "" {
 			if *refreshTokenOutput == "" {
