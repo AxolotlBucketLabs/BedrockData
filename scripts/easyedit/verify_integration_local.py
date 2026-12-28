@@ -58,6 +58,10 @@ def verify(plugin: Path, source: Path) -> None:
         output = root / "migration.patch"
         with patch.object(prepare_integration, "git", local_git), patch.object(verify_published, "fetch", local_fetch):
             prepare_integration.prepare(plugin, published, source, approval, output)
+        migration = output.read_bytes()
+        if b"diff --git a/README.md b/README.md" not in migration or \
+                b"https://github.com/AxolotlBucketLabs/BedrockData/tree/easyedit-v3.1" not in migration:
+            raise ValueError("Migration does not update the plugin README")
         clean = root / "clean"
         subprocess.run(["git", "clone", "--quiet", "--no-hardlinks", str(plugin), str(clean)], check=True)
         git(clean, "apply", "--check", str(output))
