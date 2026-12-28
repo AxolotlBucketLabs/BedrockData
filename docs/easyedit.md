@@ -3,8 +3,10 @@
 BedrockData can build a review export for the pinned
 [AxolotlBucketLabs/EasyEdit](https://github.com/AxolotlBucketLabs/EasyEdit)
 and [Axolotl-PM](https://github.com/axolotl-pm/PocketMine-MP) revisions.
-The current candidate is unpublished. The plugin still uses its existing
-default source until a reviewed export and suite verification are available.
+The [stable export](https://github.com/AxolotlBucketLabs/BedrockData/tree/easyedit-v3.1)
+is published and integrated through
+[EasyEdit PR 1](https://github.com/AxolotlBucketLabs/EasyEdit/pull/1).
+The default source now points to the BedrockData index.
 See [ROADMAP.md](../ROADMAP.md) for the remaining work.
 
 ## Sources and contract
@@ -291,6 +293,12 @@ error up to twice and records the attempt count.
 The measured candidate hashes and results are recorded in
 [`easyedit-validation.json`](easyedit-validation.json).
 
+The [published commit](https://github.com/AxolotlBucketLabs/BedrockData/tree/c955513c4c81e1a85aa2da00587845381cc465f8)
+was verified through its public URLs. A disposable server using the migrated
+plugin's default URL cached all seven files with matching checksums.
+BedrockEngineeringSuite joined and reconnected. The merged EasyEdit build
+and PHP quality workflows passed.
+
 The schematic checks exercise offline, online and fallback modes. The
 historical archives passed representative checks using the corresponding
 pinned server libraries. The historical audit also records round trip
@@ -300,7 +308,12 @@ compatibility.
 No retail Minecraft client was available for visual inspection. In-world
 schematic appearance, container contents after reconnect, historical behavior,
 preview versions and unclassified tile behavior still require verification.
-The default source has not been switched.
+The published default covers the pinned stable version. Existing operator
+configuration remains unchanged. To opt in, set `data-source` to
+`https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit-v3.1/dataRepo.json`
+and enable `download-data` in the existing configuration, then restart the server.
+Historical versions are not in the published index. Operators who need them
+can retain their previous data source.
 
 ## Historical data
 
