@@ -67,7 +67,13 @@ def prepare(plugin: Path, published: Path, source: Path, approval_path: Path, ou
         old_docs = b"https://github.com/platz1de/EasyEdit-Data/tree/format-v3.1"
         new_docs = b"https://github.com/AxolotlBucketLabs/BedrockData/tree/easyedit-v3.1"
         config.write_bytes(original.replace(old, INDEX_URL.encode()).replace(old_docs, new_docs))
-        git(work, "add", "--", ".gitmodules", "resources/config.yml")
+        readme = work / "README.md"
+        text = readme.read_bytes()
+        old_repository = b"https://github.com/platz1de/EasyEdit-Data"
+        if text.count(old_repository) != 1:
+            raise ValueError("Could not locate the expected data repository link in the plugin README")
+        readme.write_bytes(text.replace(old_repository, new_docs))
+        git(work, "add", "--", ".gitmodules", "resources/config.yml", "README.md")
         git(work, "update-index", "--cacheinfo", f"160000,{commit},resources/repo")
         patch = git(work, "diff", "--cached", "--binary", "HEAD")
         with output.open("xb") as file:
