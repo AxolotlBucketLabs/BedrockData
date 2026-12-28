@@ -1,23 +1,23 @@
 {
   "1.21.60.33": {
-    "bedrock-defaults": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit-v3.1/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/bedrock-defaults.json",
-    "bedrock-to-java": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit-v3.1/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/bedrock-to-java.json",
-    "block-tags": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit-v3.1/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/block-tags.json",
-    "item-conversion-map": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit-v3.1/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/item-conversion-map.json",
-    "java-to-bedrock": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit-v3.1/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/java-to-bedrock.json",
-    "legacy-conversion-map": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit-v3.1/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/legacy-conversion-map.json",
-    "manipulation-data": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit-v3.1/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/manipulation-data.json",
+    "bedrock-defaults": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/bedrock-defaults.json",
+    "bedrock-to-java": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/bedrock-to-java.json",
+    "block-tags": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/block-tags.json",
+    "item-conversion-map": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/item-conversion-map.json",
+    "java-to-bedrock": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/java-to-bedrock.json",
+    "legacy-conversion-map": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/legacy-conversion-map.json",
+    "manipulation-data": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/manipulation-data.json",
     "state-version": 18168865
   },
   "latest": {
-    "bedrock-defaults": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit-v3.1/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/bedrock-defaults.json",
-    "bedrock-to-java": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit-v3.1/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/bedrock-to-java.json",
-    "block-tags": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit-v3.1/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/block-tags.json",
-    "item-conversion-map": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit-v3.1/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/item-conversion-map.json",
-    "java-to-bedrock": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit-v3.1/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/java-to-bedrock.json",
-    "legacy-conversion-map": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit-v3.1/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/legacy-conversion-map.json",
-    "manipulation-data": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit-v3.1/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/manipulation-data.json",
+    "bedrock-defaults": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/bedrock-defaults.json",
+    "bedrock-to-java": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/bedrock-to-java.json",
+    "block-tags": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/block-tags.json",
+    "item-conversion-map": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/item-conversion-map.json",
+    "java-to-bedrock": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/java-to-bedrock.json",
+    "legacy-conversion-map": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/legacy-conversion-map.json",
+    "manipulation-data": "https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit/versions/1.21.60.33/514d9f1089516814a0abfc006abb09c8ec8d1407045191e7199259bf1e01d87c/manipulation-data.json",
     "state-version": 18168865
   },
-  "version": "d96afd92e0057860b8728829ae3924f5167543461bfe5b27775c893fb4ff7132"
+  "version": "f393f09896d4f9069d57305261b912ee85a431ecfec604921cd0d292bee60e8e"
 }
