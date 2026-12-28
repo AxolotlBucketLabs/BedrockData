@@ -9,11 +9,10 @@ is published and integrated through
 The default source now points to the BedrockData index.
 See [ROADMAP.md](../ROADMAP.md) for the remaining work.
 
-The published index is now available on `easyedit`. The former
-`easyedit-v3.1` branch remains a compatibility mirror for older installations.
-The publisher advances it after verifying the new index. Both branches retain
-previously published version directories. Remove the legacy branch only after
-clients using its URL have migrated.
+The published index is available on `easyedit`. Current EasyEdit versions
+replace the former default source URL at runtime. Older installations that
+still use `easyedit-v3.1` must update their plugin or change `data-source` to
+the current URL.
 
 ## Sources and contract
 
@@ -268,8 +267,7 @@ and never publishes it. The synthetic check does not establish runtime acceptanc
 
 Keep the previous index and its immutable version directories. To roll back
 an index promotion, restore the root index on
-`easyedit`, verify it, and advance the legacy mirror if it still exists. Verify the index with
-`scripts/easyedit/verify_published.py`. Keep the staged version directories
+`easyedit` and verify it with `scripts/easyedit/verify_published.py`. Keep the staged version directories
 available for clients that already downloaded their URLs. For the plugin,
 revert the migration commit to restore its previous submodule pin and
 `data-source` default. Existing operator configuration remains unchanged.

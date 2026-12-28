@@ -53,12 +53,3 @@ if ! git -C "$checkout" diff --cached --quiet; then
   git -C "$checkout" commit -m 'Publish reviewed EasyEdit index'
   git -C "$checkout" push origin "HEAD:refs/heads/$branch"
 fi
-
-# Keep old URLs usable while the legacy branch is present. Never force a divergent mirror.
-legacy=easyedit-v3.1
-if git -C "$checkout" ls-remote --exit-code --heads origin "$legacy" >/dev/null; then
-  git -C "$checkout" push origin "HEAD:refs/heads/$legacy"
-else
-  status=$?
-  if [[ "$status" -ne 2 ]]; then exit "$status"; fi
-fi
