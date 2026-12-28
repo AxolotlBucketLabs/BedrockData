@@ -41,7 +41,6 @@
     "javaStates": 35723,
     "localIntegration": {
       "patchAppliesToCleanTarget": true,
-      "publicPublication": false,
       "syntheticPublication": true
     },
     "manipulationStates": 19636,
@@ -52,7 +51,22 @@
       "xboxAuthenticationEnabled": true
     },
     "phpStan": "passed",
-    "published": false,
+    "publicRelease": {
+      "bedrockDataBranch": "easyedit-v3.1",
+      "bedrockDataCommit": "c955513c4c81e1a85aa2da00587845381cc465f8",
+      "bedrockDataWorkflow": "https://github.com/AxolotlBucketLabs/BedrockData/actions/runs/52284230289",
+      "defaultRuntime": {
+        "cachedFilesVerified": 7,
+        "golemConnections": 2,
+        "pharSha256": "bcfbc4441edf59a270daf16432cddde807ab45855360768189673f19c1097ad7",
+        "transport": "raknet"
+      },
+      "easyEditBuildWorkflow": "https://github.com/AxolotlBucketLabs/EasyEdit/actions/runs/52285312462",
+      "easyEditMergeCommit": "980aeccd1f34ae0b43b3685e4b52180d649d5e6e",
+      "easyEditQualityWorkflow": "https://github.com/AxolotlBucketLabs/EasyEdit/actions/runs/52285312575",
+      "publishedUrlsVerified": true
+    },
+    "published": true,
     "pythonTests": 46,
     "referenceReportSha256": "194b114c439eeea3585b16274eb4b6b424765dc5e4883f77e84c9e4925d0ba30",
     "repeatedBuildIdentical": true,
