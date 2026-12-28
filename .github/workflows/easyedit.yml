@@ -1,0 +1,80 @@
+name: Validate EasyEdit data
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - scripts/easyedit/**
+      - sources/easyedit/**
+      - tests/easyedit/**
+      - integration/easyedit/**
+      - .gitattributes
+      - .github/workflows/easyedit.yml
+  pull_request:
+    paths:
+      - scripts/easyedit/**
+      - sources/easyedit/**
+      - tests/easyedit/**
+      - integration/easyedit/**
+      - .gitattributes
+      - .github/workflows/easyedit.yml
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: easyedit-data-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.x'
+      - name: Test and build the export
+        run: |
+          python -m unittest discover -s tests/easyedit -v
+          python scripts/easyedit/history.py verify
+          python scripts/easyedit/generate.py --source sources/easyedit/1.21.60.33 --output "$RUNNER_TEMP/easyedit-export" \
+            --public-base-url https://raw.githubusercontent.com/AxolotlBucketLabs/BedrockData/easyedit-v3.1
+      - uses: axolotl-pm/setup-php-action@b8c3f9add4f2ad4a5e2624a1112aba899ee8db0e # 1.0.0
+        with:
+          php-version: '8.4'
+          pm-version-major: '5'
+          install-path: .php-bin
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: axolotl-pm/PocketMine-MP
+          ref: 6f76778a7bed75ca75046d2f0c185bef1ed59ae9
+          path: .axolotl-pm-check
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: AxolotlBucketLabs/EasyEdit
+          ref: f7f4b5c93c01976d5f61e90ab240a8c6318c2746
+          path: .easyedit-check
+          persist-credentials: false
+      - name: Install server analysis dependencies
+        run: composer install --working-dir=.axolotl-pm-check --no-interaction --prefer-dist --no-scripts
+      - name: Check the export with the target plugin
+        env:
+          AXOLOTL_PM_DIR: ${{ github.workspace }}/.axolotl-pm-check
+        run: |
+          mkdir -p .easyedit-check/resources/repo
+          python scripts/easyedit/history.py check-target --server .axolotl-pm-check --plugin .easyedit-check
+          cp -R "$RUNNER_TEMP/easyedit-export/." .easyedit-check/resources/repo/
+          git -C .easyedit-check apply "$GITHUB_WORKSPACE/integration/easyedit/canonical-tile-names.patch"
+          git -C .easyedit-check apply "$GITHUB_WORKSPACE/integration/easyedit/coherent-dataset.patch"
+          git -C .easyedit-check apply "$GITHUB_WORKSPACE/integration/easyedit/legacy-item-name.patch"
+          php -d memory_limit=1G tests/easyedit/verify_dataset.php .axolotl-pm-check .easyedit-check "$RUNNER_TEMP/easyedit-export"
+          for test in conversion-data item-conversion repo-manifest offline-repo-version; do
+            php ".easyedit-check/tests/$test.php"
+          done

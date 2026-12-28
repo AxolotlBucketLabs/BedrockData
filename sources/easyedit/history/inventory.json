@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "upstream": "https://github.com/platz1de/EasyEdit-Data",
+  "versions": {
+    "1.18.10.1": {
+      "commit": "9941d0ecea67bab3bb524fa9aa44dca0fc65419c",
+      "missing": [
+        "block-tags.json",
+        "LICENSE"
+      ],
+      "status": "blocked",
+      "tag": "1.18.10.1"
+    },
+    "1.19.70.15": {
+      "commit": "eda5fed5151431f7aa58bdf6ee1ca0daee7cecc1",
+      "missing": [
+        "block-tags.json",
+        "LICENSE"
+      ],
+      "status": "blocked",
+      "tag": "1.19.70.15"
+    },
+    "1.19.80.11": {
+      "archiveSha256": "39736c1a9cb6f56a2c12ccb3a2a54da89d3388ab1c31765257fed4199e40f443",
+      "commit": "9b4a2d1444769cf683c6fdb6816b55a33aa33e11",
+      "files": {
+        "LICENSE": "92bb3db8c537f700e29dfff69d9c99b63dcac772f605816fded1249c7a3505b8",
+        "bedrock-defaults.json": "fb3f3d4a7f3d3e51798241a13c80f9b2f6046854e87cba1e617205c3f79b85c9",
+        "bedrock-to-java.json": "e7c5fdf28dd6b438e595f8a585013fdac7b2a8206690d2700452e5646fdf0a37",
+        "block-tags.json": "d8c037966189f7385a013b40c710ac15c4eac44a15b4950e9efec56e8f71d90e",
+        "item-conversion-map.json": "8ec3103adb29c17b64fe12d7a8c9c3f870fdb115580453d70fcc89be74ad1a4d",
+        "java-to-bedrock.json": "5a5853e8741bb5f345350338331b7204de42213882a1d0ffa92cbb6bbfc65d7d",
+        "legacy-conversion-map.json": "e958d78b4a184b542dc25cb9cb9d571d9ceff9efeace57a5af6df2ea763dd5d8",
+        "manipulation-data.json": "fa5bdea04c10859c8a02e895fbba70428a830a22c061cf71479ace35e8d23222"
+      },
+      "status": "available",
+      "tag": "1.19.80.11"
+    },
+    "1.20.0.33": {
+      "archiveSha256": "7da9614d7a79c4eea56821c5f1c0fa0ada13a49ec4247d60bf3bc2c16c3cf982",
+      "commit": "707c0dccc76667acfe96cfac5bc72271700a6d11",
+      "files": {
+        "LICENSE": "92bb3db8c537f700e29dfff69d9c99b63dcac772f605816fded1249c7a3505b8",
+        "bedrock-defaults.json": "796760bfbdf572140762f36544bfb1b0096b9fc6dc6589f80fa435a212847253",
+        "bedrock-to-java.json": "d1d317f558f718db868a80f28ec3deee979bb777d7e7d60b9b79667d3342a265",
+        "block-tags.json": "af725e9e9ca46f655cf3f3b076ed7b10fc5f2da63ea3a8a46ebf6be9d1b6e914",
+        "item-conversion-map.json": "ea922169b9648a1eb14cfb146044a9a768cf13ec823db560724f67739587440c",
+        "java-to-bedrock.json": "fb3f779a46fa9a277e1f4196966f0846799dceb0b40da2c931461f6e7417b451",
+        "legacy-conversion-map.json": "387419aa01f3bc99eccc7738f485f99ed9161c7befb8dc8d77cbd86d3d4fd260",
+        "manipulation-data.json": "62df73dbfd8fb2329f57d2db5293b0d637aa42e1dd90d36643117fa0410e6533"
+      },
+      "status": "available",
+      "tag": "1.20.0.33"
+    },
+    "1.20.10.32": {
+      "archiveSha256": "b78b5542f325826191c0a604cdc07c2ce982d525cfc96c9f30318babb0dfb065",
+      "commit": "9f846930b8ab3cc051e87e60395b519bdc8c119d",
+      "files": {
+        "LICENSE": "92bb3db8c537f700e29dfff69d9c99b63dcac772f605816fded1249c7a3505b8",
+        "bedrock-defaults.json": "b23723f2bbda657c6471abcbfc040dad233ea64e24a39dc4c27b13138f34c272",
+        "bedrock-to-java.json": "e1dc2b44dd253e410371870498478fc04e4f94f5494733f381ddff50106a68e1",
+        "block-tags.json": "8423d929239b052927a74fa07553561132403ecbc34d75149b710cb42ba08091",
+        "item-conversion-map.json": "4806c5bb2b90c4d9a3358035393920ebeaec76e2b74ea5bc44dd877b354e575e",
+        "java-to-bedrock.json": "584153477fa2b3dee4a38cfda26c204973b9ea3fe368c834f65429bdd43b9440",
+        "legacy-conversion-map.json": "130565ea55dc5d2e520a61485a0d69f59c884c2b34910ccc8cc45a7d91afe92a",
+        "manipulation-data.json": "627043855cf933c3bc1d2b191d46c7c174369c42ef4b36616200a1b047d9d589"
+      },
+      "status": "available",
+      "tag": "1.20.10.32"
+    },
+    "1.20.30.50": {
+      "archiveSha256": "7f8378f77f6d2c3aac149c0b8a83068eabbfbaba108f61cfb2d06205a233fabc",
+      "commit": "ba8fb262dcd0aaef1514cddb31388eae3a47a73a",
+      "files": {
+        "LICENSE": "92bb3db8c537f700e29dfff69d9c99b63dcac772f605816fded1249c7a3505b8",
+        "bedrock-defaults.json": "b9e0ed3a72b9839a9d9856b5a24570c3c64fddaf25d433d14f206623c29a581a",
+        "bedrock-to-java.json": "59f21bb08f56f0fd6d7012932eadf7b21356ab9a7921923e2f2c09042d9ae819",
+        "block-tags.json": "d504b8f96b768163b18c60e0ed7ab9ac86cc6afc52dd6f4237782e3c88dec71b",
+        "item-conversion-map.json": "4806c5bb2b90c4d9a3358035393920ebeaec76e2b74ea5bc44dd877b354e575e",
+        "java-to-bedrock.json": "a90b69cf8dccadcec995ff5d1e5ff8156ca5b676e3436e3d7eee3fe24c579dbb",
+        "legacy-conversion-map.json": "0e33e76634a51197992418e89b3abe3a9b526f0bad819066050012947cfda685",
+        "manipulation-data.json": "e36a8375a915307a6b3a77496e3636ccc05e25e4833f6058b8f68a10f583b63d"
+      },
+      "status": "available",
+      "tag": "1.20.30.50"
+    },
+    "1.20.40.3": {
+      "archiveSha256": "45ad5fb64dbe495a32ef34e48ea9eff40c25b5215072ee02bd28490437809b22",
+      "commit": "9690086f7a820191897fcc0122c6e0cbb7231a83",
+      "files": {
+        "LICENSE": "92bb3db8c537f700e29dfff69d9c99b63dcac772f605816fded1249c7a3505b8",
+        "bedrock-defaults.json": "98785b04102582cd0114ed1c4ddf643d9f68a06b2846f1503a7b9e86b2d9b049",
+        "bedrock-to-java.json": "8d3c05d35fc225091cc1641f97658500fbfbb24e3acb02c2ecce6b1d45d5a5e1",
+        "block-tags.json": "d504b8f96b768163b18c60e0ed7ab9ac86cc6afc52dd6f4237782e3c88dec71b",
+        "item-conversion-map.json": "4806c5bb2b90c4d9a3358035393920ebeaec76e2b74ea5bc44dd877b354e575e",
+        "java-to-bedrock.json": "053151a50758b00ffac974dd9c5f73c3db634019fd3082845735706c9a332916",
+        "legacy-conversion-map.json": "1a028bfa24dbf4a240180768a805f8cca3da82650c1dac8a2fb1abbebd32c7fb",
+        "manipulation-data.json": "459323d0f9d7764bf247bbab6b296db7e148820d4fd71cb4942f0d5b5b3317b7"
+      },
+      "status": "available",
+      "tag": "1.20.40.3"
+    },
+    "1.20.50.1": {
+      "archiveSha256": "c2e1a8281bcc1fdf9ff69c8a11402609eeee2ea1839d4c39aead4fb81f84887c",
+      "commit": "43d48a50a9e9aff71c3227e5f63c2186665600de",
+      "files": {
+        "LICENSE": "92bb3db8c537f700e29dfff69d9c99b63dcac772f605816fded1249c7a3505b8",
+        "bedrock-defaults.json": "03a8e6cdc878914e4eafbd23fa6a954a1615b06831b09b4bbe2e7b3b38b4287d",
+        "bedrock-to-java.json": "0adbbe7acdcf188b99768e7bee2173425ec04fc995e1124a371b853a8825850e",
+        "block-tags.json": "ce8ec4589bd4ef14531d5af394d1597ab8452c16905df5e138d5c3b9a8ee819f",
+        "item-conversion-map.json": "7aae8fb230c1b56c062cbf5121b50a191ab852ec202fa484b54e5eb281fc4a08",
+        "java-to-bedrock.json": "d19e24e67dd1a0dccb48b453e49c33c40b9c04bf8e3a5e9df434bb49496c4477",
+        "legacy-conversion-map.json": "7d5735730c377aff948ccdb1aa90b9ef04c1a819f8740796aa234d373586a9ef",
+        "manipulation-data.json": "d257aa77b245c198efbaa891f19964793e381c84cea8e7b04ab9bb368ac9c7de"
+      },
+      "status": "available",
+      "tag": "1.20.50.1"
+    },
+    "1.20.60.1": {
+      "archiveSha256": "2959d73162604d5d63b421ce6ba72c84c83f9472bfc31cfde19cceade30de473",
+      "commit": "f2c75c3b9fa2ffabb855038875301957ece3428c",
+      "files": {
+        "LICENSE": "92bb3db8c537f700e29dfff69d9c99b63dcac772f605816fded1249c7a3505b8",
+        "bedrock-defaults.json": "03a8e6cdc878914e4eafbd23fa6a954a1615b06831b09b4bbe2e7b3b38b4287d",
+        "bedrock-to-java.json": "bc011d8297a19df0a2bcf91897de64136b2cff7a1b9920823c29292f52f22b26",
+        "block-tags.json": "ce8ec4589bd4ef14531d5af394d1597ab8452c16905df5e138d5c3b9a8ee819f",
+        "item-conversion-map.json": "7aae8fb230c1b56c062cbf5121b50a191ab852ec202fa484b54e5eb281fc4a08",
+        "java-to-bedrock.json": "d464da0cd7d7aba31e1cdce331572093f016c8b9699a81c4a306875e8fdba742",
+        "legacy-conversion-map.json": "7d5735730c377aff948ccdb1aa90b9ef04c1a819f8740796aa234d373586a9ef",
+        "manipulation-data.json": "1f2784eeb96c46de3d3bedda08b3786facad775b3d41dad2859180179bc2bfff"
+      },
+      "status": "available",
+      "tag": "1.20.60.1"
+    },
+    "1.20.70.4": {
+      "archiveSha256": "3e0e74295f3b15c5f42fb11498537b14b5452f76b50a175cf41ffde2fa0215cc",
+      "commit": "43808caa78b025d5a9fc86b2e615753a75d4898e",
+      "files": {
+        "LICENSE": "92bb3db8c537f700e29dfff69d9c99b63dcac772f605816fded1249c7a3505b8",
+        "bedrock-defaults.json": "97e4ebab42ac307a2e4663236bf7f70d16a0f5764454721af4db3951960101e7",
+        "bedrock-to-java.json": "0772666e092e801279adfd4f0ece8d8ef940c4cf5cf8cb5ee9c9c39418e30b1c",
+        "block-tags.json": "7352650cf440174e84dfe26fcc337ee925572a8d4b01c2602540806feda4dc9e",
+        "item-conversion-map.json": "0f98f1a26de8017419172eac1d35a68d0cda469129a5961290eadc6592d36a19",
+        "java-to-bedrock.json": "5a9aa298642b9ca595bccf888f05014058b601f0666d0253eefd0e2a62223b26",
+        "legacy-conversion-map.json": "cba861ef853187a58ab97f59971c846c456157a83108ff2eaa57002528b0a41c",
+        "manipulation-data.json": "e5841a55aaa01a7270b4707bad6776e67e57d786341a21534ebcecb9ba81afb8"
+      },
+      "status": "available",
+      "tag": "1.20.70.4"
+    },
+    "1.20.80.3": {
+      "archiveSha256": "87d5e35ed81c3e2c303820f3f307df8c7c1fe6bde9996569367916852abc7578",
+      "commit": "2914acf34584bdbec83412159d31f1d0aafbe5d7",
+      "files": {
+        "LICENSE": "92bb3db8c537f700e29dfff69d9c99b63dcac772f605816fded1249c7a3505b8",
+        "bedrock-defaults.json": "9ab206ffd8eccfd1c188e1f541a9685301e5d321946e340761141ecd2dc0fa53",
+        "bedrock-to-java.json": "b501b595c486164864fefb489ed0c333a8f235520c16c82be13816af17af56ef",
+        "block-tags.json": "e5d10f9cac97acd1ddc55ce1e48ddf2fa16d6aec27211a3b47224abb18a0f799",
+        "item-conversion-map.json": "5303e682b4f2fce047047d0ca89c6a80133a58511da48ad38a5729bf50e3079e",
+        "java-to-bedrock.json": "e771ba7cad7a6dda8ee09cca76df08267e7008a9b52001d3bc664efac4a5bdf2",
+        "legacy-conversion-map.json": "f2f58be3464e856ae49bb205ff43d829f2235846674942a688f7853d27322819",
+        "manipulation-data.json": "e5841a55aaa01a7270b4707bad6776e67e57d786341a21534ebcecb9ba81afb8"
+      },
+      "status": "available",
+      "tag": "1.20.80.3"
+    }
+  }
+}
