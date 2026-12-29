@@ -297,19 +297,6 @@ jobs:
         run: |
           set -euo pipefail
           gh auth setup-git --hostname github.com
-          for channel in stable preview; do
-            branch="latest-$channel"
-            branch_repo="$RUNNER_TEMP/bedrockdata-$branch-git"
-            mkdir -p "$branch_repo"
-            cp -R "$RUNNER_TEMP/bedrockdata-latest/catalog" "$branch_repo/catalog"
-            cp "$RUNNER_TEMP/bedrockdata-latest/.gitattributes" "$branch_repo/.gitattributes"
-            mkdir -p "$branch_repo/data/versions/$channel"
-            cp -R "$RUNNER_TEMP/bedrockdata-latest/data/versions/$channel/." "$branch_repo/data/versions/$channel/"
-            git -C "$branch_repo" init --initial-branch="$branch"
-            git -C "$branch_repo" config user.name 'github-actions[bot]'
-            git -C "$branch_repo" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git -C "$branch_repo" add --all
-            git -C "$branch_repo" commit -m "Update $branch Bedrock data"
-            git -C "$branch_repo" remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
-            git -C "$branch_repo" push --force origin "HEAD:refs/heads/$branch"
-          done
+          python scripts/publish_channels.py \
+            --source "$RUNNER_TEMP/bedrockdata-latest" \
+            --remote "https://github.com/$GITHUB_REPOSITORY.git"
