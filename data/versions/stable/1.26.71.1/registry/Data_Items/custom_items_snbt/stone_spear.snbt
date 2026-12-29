@@ -1,0 +1,143 @@
+{ // Compound
+	components: { // Compound
+		item_properties: { // Compound
+			allow_off_hand: 0b // Byte,
+			can_destroy_in_creative: 1b // Byte,
+			creative_category: 3 // Int,
+			creative_group: "" // String,
+			damage: 2 // Int,
+			enchantable_slot: "melee_spear" // String,
+			enchantable_value: 5 // Int,
+			foil: 0b // Byte,
+			frame_count: 1 // Int,
+			hand_equipped: 1b // Byte,
+			hidden_in_commands: 2b // Byte,
+			liquid_clipped: 0b // Byte,
+			max_stack_size: 1 // Int,
+			minecraft:icon: { // Compound
+				textures: { // Compound
+					default: "stone_spear" // String
+				}
+			},
+			mining_speed: 1f // Float,
+			should_despawn: 1b // Byte,
+			stacked_by_data: 0b // Byte,
+			use_animation: 0 // Int,
+			use_duration: 1440000 // Int
+		},
+		item_tags: [ // List<String>
+			"minecraft:stone_tier" // String,
+			"minecraft:is_spear" // String
+		],
+		minecraft:cooldown: { // Compound
+			category: "spear" // String,
+			duration: 0.75f // Float,
+			type: "attack" // String
+		},
+		minecraft:damage: { // Compound
+			value: 2s // Short
+		},
+		minecraft:display_name: { // Compound
+			value: "item.stone_spear.name" // String
+		},
+		minecraft:durability: { // Compound
+			damage_chance: { // Compound
+				max: 100 // Int,
+				min: 0 // Int
+			},
+			max_durability: 130 // Int
+		},
+		minecraft:enchantable: { // Compound
+			slot: "melee_spear" // String,
+			value: 5b // Byte
+		},
+		minecraft:hand_equipped: { // Compound
+			value: 1b // Byte
+		},
+		minecraft:kinetic_weapon: { // Compound
+			minecraft:kinetic_weapon: { // Compound
+				creative_reach: { // Compound
+					max: 7.5f // Float,
+					min: 2f // Float
+				},
+				damage_conditions: { // Compound
+					max_duration: 275s // Short,
+					min_relative_speed: 4.6f // Float,
+					min_speed: 0f // Float
+				},
+				damage_modifier: 0f // Float,
+				damage_multiplier: 0.82f // Float,
+				delay: 14s // Short,
+				dismount_conditions: { // Compound
+					max_duration: 90s // Short,
+					min_relative_speed: 0f // Float,
+					min_speed: 13f // Float
+				},
+				hitbox_margin: 0.25f // Float,
+				knockback_conditions: { // Compound
+					max_duration: 180s // Short,
+					min_relative_speed: 0f // Float,
+					min_speed: 5.1f // Float
+				},
+				reach: { // Compound
+					max: 4.5f // Float,
+					min: 2f // Float
+				}
+			}
+		},
+		minecraft:max_stack_size: { // Compound
+			value: 1b // Byte
+		},
+		minecraft:piercing_weapon: { // Compound
+			creative_reach: { // Compound
+				max: 7.5f // Float,
+				min: 2f // Float
+			},
+			hitbox_margin: 0.25f // Float,
+			reach: { // Compound
+				max: 4.5f // Float,
+				min: 2f // Float
+			}
+		},
+		minecraft:repairable: { // Compound
+			repair_items: [ // List<Compound>
+				{ // Compound
+					items: [ // List<Compound>
+						{ // Compound
+							name: "minecraft:stone_spear" // String
+						}
+					],
+					repair_amount: "context.other->query.remaining_durability" // String
+				},
+				{ // Compound
+					items: [ // List<Compound>
+						{ // Compound
+							tags: "q.all_tags('minecraft:stone_tool_materials')" // String
+						}
+					],
+					repair_amount: "query.max_durability * 0.25" // String
+				}
+			]
+		},
+		minecraft:swing_duration: { // Compound
+			value: 0.75f // Float
+		},
+		minecraft:swing_sounds: { // Compound
+			attack_hit: "item.stone_spear.attack_hit" // String,
+			attack_miss: "item.stone_spear.attack_miss" // String
+		},
+		minecraft:tags: { // Compound
+			tags: [ // List<String>
+				"minecraft:stone_tier" // String,
+				"minecraft:is_spear" // String
+			]
+		},
+		minecraft:use_modifiers: { // Compound
+			emit_vibrations: 0b // Byte,
+			movement_modifier: 1f // Float,
+			start_sound: "item.stone_spear.use" // String,
+			start_using: "always" // String,
+			use_duration: 72000f // Float
+		}
+	}
+}

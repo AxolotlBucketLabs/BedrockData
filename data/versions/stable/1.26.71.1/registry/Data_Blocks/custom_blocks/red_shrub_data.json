@@ -1,0 +1,92 @@
+{
+  "components": {
+    "minecraft:collision_box": {
+      "boxes": [],
+      "enabled": 0,
+      "shape": "",
+      "useVoxelShapes": 0
+    },
+    "minecraft:connection_rule": {
+      "accepts_connections_from": "none",
+      "enabled_directions": [
+        "south",
+        "north",
+        "east",
+        "west"
+      ]
+    },
+    "minecraft:destructible_by_mining": {
+      "value": 0
+    },
+    "minecraft:destruction_particles": {
+      "particle_count": 48,
+      "texture": "",
+      "tint_method": "none"
+    },
+    "minecraft:geometry": {
+      "bone_visibility": {},
+      "culling": "",
+      "culling_layer": "minecraft:culling_layer.undefined",
+      "culling_shape": "",
+      "identifier": "minecraft:geometry.cross",
+      "ignoreGeometryForIsSolid": 0,
+      "isV1Fullblock": 0,
+      "needsLegacyTopRotation": 0,
+      "useBlockTypeLightAbsorption": 0,
+      "uv_lock": 0
+    },
+    "minecraft:liquid_detection": {
+      "detectionRules": [
+        {
+          "canContainLiquid": 0,
+          "liquidType": "water",
+          "onLiquidTouches": "popped",
+          "stopsLiquidFromDirection": 0,
+          "use_liquid_clipping": 0
+        }
+      ]
+    },
+    "minecraft:material_instances": {
+      "mappings": {},
+      "materials": {
+        "*": {
+          "ambient_occlusion": 0,
+          "packed_bools": 5,
+          "render_method": "alpha_test_single_sided",
+          "texture": "red_shrub",
+          "tint_method": "none"
+        }
+      }
+    },
+    "minecraft:precipitation_interactions": {
+      "precipitation_behavior": "snowlogging"
+    },
+    "minecraft:replaceable": {},
+    "minecraft:selection_box": {
+      "enabled": 1,
+      "origin": [
+        -8,
+        0,
+        -8
+      ],
+      "size": [
+        16,
+        16,
+        16
+      ]
+    }
+  },
+  "menu_category": {
+    "category": "nature",
+    "group": "",
+    "is_hidden_in_commands": 0
+  },
+  "molangVersion": 13,
+  "vanilla_block_data": {
+    "block_archetype": {
+      "type": "bush_block"
+    },
+    "block_id": 1403,
+    "material": "plant"
+  }
+}

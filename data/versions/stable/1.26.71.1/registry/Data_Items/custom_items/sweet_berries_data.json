@@ -1,0 +1,36 @@
+{
+  "components": {
+    "minecraft:food": {
+      "can_always_eat": 0,
+      "cooldown_time": 0,
+      "cooldown_type": "",
+      "nutrition": 2,
+      "on_use_action": -1,
+      "on_use_range": [
+        8,
+        8,
+        8
+      ],
+      "saturation_modifier": 0.3,
+      "using_converts_to": ""
+    },
+    "minecraft:seed": {
+      "crop_result": "minecraft:sweet_berry_bush",
+      "plant_at": [
+        "farmland",
+        "grass",
+        "dirt",
+        "coarse_dirt",
+        "podzol",
+        "moss_block",
+        "mycelium",
+        "mud",
+        "muddy_mangrove_roots",
+        "dirt_with_roots"
+      ],
+      "plant_at_any_solid_surface": 0,
+      "plant_at_face": "up"
+    },
+    "minecraft:use_duration": 32
+  }
+}

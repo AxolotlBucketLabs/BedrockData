@@ -1,0 +1,28 @@
+{
+  "components": {
+    "minecraft:food": {
+      "can_always_eat": 0,
+      "cooldown_time": 0,
+      "cooldown_type": "",
+      "nutrition": 2,
+      "on_use_action": -1,
+      "on_use_range": [
+        8,
+        8,
+        8
+      ],
+      "saturation_modifier": 0.3,
+      "using_converts_to": ""
+    },
+    "minecraft:seed": {
+      "crop_result": "minecraft:cave_vines",
+      "plant_at": [
+        "cave_vines",
+        "cave_vines_head_with_berries"
+      ],
+      "plant_at_any_solid_surface": 1,
+      "plant_at_face": "down"
+    },
+    "minecraft:use_duration": 32
+  }
+}

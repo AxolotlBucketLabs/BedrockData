@@ -1,0 +1,12 @@
+{
+  "components": {
+    "minecraft:seed": {
+      "crop_result": "minecraft:nether_wart",
+      "plant_at": [
+        "soul_sand"
+      ],
+      "plant_at_any_solid_surface": 0,
+      "plant_at_face": "up"
+    }
+  }
+}

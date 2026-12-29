@@ -1,0 +1,55 @@
+{ // Compound
+	components: { // Compound
+		minecraft:foil: 1b // Byte,
+		minecraft:food: { // Compound
+			can_always_eat: 1b // Byte,
+			cooldown_time: 0 // Int,
+			cooldown_type: "" // String,
+			effects: [ // List<Compound>
+				{ // Compound
+					amplifier: 1 // Int,
+					chance: 1f // Float,
+					descriptionId: "potion.regeneration" // String,
+					duration: 30 // Int,
+					id: 10 // Int,
+					name: "regeneration" // String
+				},
+				{ // Compound
+					amplifier: 3 // Int,
+					chance: 1f // Float,
+					descriptionId: "potion.absorption" // String,
+					duration: 120 // Int,
+					id: 22 // Int,
+					name: "absorption" // String
+				},
+				{ // Compound
+					amplifier: 0 // Int,
+					chance: 1f // Float,
+					descriptionId: "potion.resistance" // String,
+					duration: 300 // Int,
+					id: 11 // Int,
+					name: "resistance" // String
+				},
+				{ // Compound
+					amplifier: 0 // Int,
+					chance: 1f // Float,
+					descriptionId: "potion.fireResistance" // String,
+					duration: 300 // Int,
+					id: 12 // Int,
+					name: "fire_resistance" // String
+				}
+			],
+			nutrition: 4 // Int,
+			on_use_action: -1 // Int,
+			on_use_range: [ // List<Float>
+				8f // Float,
+				8f // Float,
+				8f // Float
+			],
+			saturation_modifier: 1.2f // Float,
+			using_converts_to: "" // String
+		},
+		minecraft:stacked_by_data: 1b // Byte,
+		minecraft:use_duration: 32 // Int
+	}
+}

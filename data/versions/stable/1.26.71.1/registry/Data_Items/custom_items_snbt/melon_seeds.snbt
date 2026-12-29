@@ -1,0 +1,12 @@
+{ // Compound
+	components: { // Compound
+		minecraft:seed: { // Compound
+			crop_result: "minecraft:melon_stem" // String,
+			plant_at: [ // List<String>
+				"minecraft:farmland" // String
+			],
+			plant_at_any_solid_surface: 0b // Byte,
+			plant_at_face: "up" // String
+		}
+	}
+}

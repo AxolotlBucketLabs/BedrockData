@@ -1,0 +1,28 @@
+{ // Compound
+	components: { // Compound
+		minecraft:food: { // Compound
+			can_always_eat: 0b // Byte,
+			cooldown_time: 0 // Int,
+			cooldown_type: "" // String,
+			nutrition: 2 // Int,
+			on_use_action: -1 // Int,
+			on_use_range: [ // List<Float>
+				8f // Float,
+				8f // Float,
+				8f // Float
+			],
+			saturation_modifier: 0.3f // Float,
+			using_converts_to: "" // String
+		},
+		minecraft:seed: { // Compound
+			crop_result: "minecraft:cave_vines" // String,
+			plant_at: [ // List<String>
+				"cave_vines" // String,
+				"cave_vines_head_with_berries" // String
+			],
+			plant_at_any_solid_surface: 1b // Byte,
+			plant_at_face: "down" // String
+		},
+		minecraft:use_duration: 32 // Int
+	}
+}

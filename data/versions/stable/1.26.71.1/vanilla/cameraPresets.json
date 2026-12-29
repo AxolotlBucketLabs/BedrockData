@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "vanillaDataType": "cameraPresets",
+  "sourceVersion": "1.26.71",
+  "source": {
+    "file": "docs/vanilladata_modules/mojang-camera-presets.json",
+    "sha256": "478f27d626c598d56d8bfcc8f737f920928502cebdc439897547bfdc08eae3bb"
+  },
+  "metadata": {
+    "minecraft_version": "1.26.71",
+    "module_type": "vanilla_data",
+    "name": "mojang-cameraPresets"
+  },
+  "records": [
+    {
+      "name": "minecraft:control_scheme_camera"
+    },
+    {
+      "name": "minecraft:first_person"
+    },
+    {
+      "name": "minecraft:fixed_boom"
+    },
+    {
+      "name": "minecraft:follow_orbit"
+    },
+    {
+      "name": "minecraft:free"
+    },
+    {
+      "name": "minecraft:third_person"
+    },
+    {
+      "name": "minecraft:third_person_front"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "blockTags": [
+    "minecraft:is_pickaxe_item_destructible"
+  ],
+  "components": {
+    "minecraft:destructible_by_mining": {
+      "value": 1.8
+    },
+    "minecraft:redstone_conductivity": {
+      "allowsWireToStepDown": 1,
+      "redstoneConductor": 1
+    }
+  },
+  "menu_category": {
+    "category": "none",
+    "group": "",
+    "is_hidden_in_commands": 1
+  },
+  "molangVersion": 13,
+  "vanilla_block_data": {
+    "block_archetype": {
+      "double_slab_block": "minecraft:black_concrete_slab",
+      "is_double": 1,
+      "type": "slab_block"
+    },
+    "block_id": 1489,
+    "material": "solid",
+    "requires_correct_tool_for_drops": 1
+  }
+}
