@@ -1,0 +1,17 @@
+{
+    "title": "EffectDuration",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/server/entity/1.26.50/EffectDuration.json",
+    "x-format-version": "1.26.50",
+    "x-minecraft-version": "1.27.0-beta.22",
+    "oneOf": [
+        {
+            "type": "integer",
+            "x-underlying-type": "int32",
+            "minimum": 0.0
+        },
+        {
+            "type": "string"
+        }
+    ]
+}

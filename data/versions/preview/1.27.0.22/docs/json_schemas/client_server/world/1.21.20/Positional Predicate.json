@@ -1,0 +1,16 @@
+{
+    "title": "Positional Predicate",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/client_server/world/1.21.20/Positional%20Predicate.json",
+    "x-format-version": "1.21.20",
+    "x-minecraft-version": "1.27.0-beta.22",
+    "oneOf": [
+        {
+            "$ref": "./AlwaysTruePos.json"
+        },
+        {
+            "$ref": "./AxisAlignedLinear.json"
+        }
+    ],
+    "x-control-value-type": "uint32"
+}

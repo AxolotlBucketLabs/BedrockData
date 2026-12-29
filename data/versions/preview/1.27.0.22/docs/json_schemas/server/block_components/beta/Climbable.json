@@ -1,0 +1,32 @@
+{
+    "title": "Climbable",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "/server/block_components/beta/Climbable.json",
+    "x-format-version": "beta",
+    "x-minecraft-version": "1.27.0-beta.22",
+    "type": "object",
+    "properties": {
+        "can_climb": {
+            "type": "boolean",
+            "x-underlying-type": "boolean",
+            "x-ordinal-index": 0
+        },
+        "can_hold_position_while_sneaking": {
+            "type": "boolean",
+            "default": false,
+            "x-underlying-type": "boolean",
+            "x-ordinal-index": 1
+        },
+        "speed_modifier": {
+            "type": "number",
+            "default": 1.0,
+            "x-underlying-type": "float",
+            "x-ordinal-index": 2,
+            "minimum": 0.10000000149011612,
+            "maximum": 10.0
+        }
+    },
+    "required": [
+        "can_climb"
+    ]
+}
