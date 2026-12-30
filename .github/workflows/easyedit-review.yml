@@ -152,6 +152,10 @@ jobs:
             "$RUNNER_TEMP/first" "$RUNNER_TEMP/inputs/geyser-blocks.json"
           php -d memory_limit=1G tests/easyedit/verify_manipulation.php .axolotl-pm-check .easyedit-check \
             "$RUNNER_TEMP/first" "$RUNNER_TEMP/inputs/palette.json"
+          python scripts/easyedit/prepare_wall_candidate.py --source "$RUNNER_TEMP/first" \
+            --palette "$RUNNER_TEMP/inputs/palette.json" --output "$RUNNER_TEMP/wall-review"
+          php -d memory_limit=1G tests/easyedit/verify_manipulation.php .axolotl-pm-check .easyedit-check \
+            "$RUNNER_TEMP/wall-review" "$RUNNER_TEMP/inputs/palette.json" --wall-semantics
           php -d memory_limit=1G tests/easyedit/verify_compatibility_rules.php .axolotl-pm-check .easyedit-check \
             "$RUNNER_TEMP/first" sources/easyedit/rules/1.21.60.33.json \
             sources/easyedit/rules/reverse-fallbacks-1.21.60.33.json \
@@ -163,6 +167,12 @@ jobs:
             --output "$RUNNER_TEMP/reference-summary.json"
           diff -u docs/easyedit-differential.json "$RUNNER_TEMP/reference-summary.json"
           echo 'Review checks passed. Recorded suite evidence and an approved reference review are required before promotion.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: easyedit-wall-review-candidate
+          path: ${{ runner.temp }}/wall-review
+          if-no-files-found: error
+          retention-days: 7
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: easyedit-reference-differences
