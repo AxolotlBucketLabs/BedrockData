@@ -43,6 +43,10 @@ points into an immutable revision directory. Older index entries and their
 files are retained when publishing.
 The [data contract](easyedit-contract.md) describes the file shapes and
 version selection.
+The [Java bridge guide](easyedit-java-bridge.md) covers review of block states
+across Java versions before changing the published data.
+The [wall review guide](easyedit-wall-review.md) covers directional connection
+checks and the separate corrected candidate.
 
 The integration patches target the EasyEdit commit in the lock.
 `canonical-tile-names.patch` registers the Bedrock banner and shulker box
